@@ -2,6 +2,7 @@
 
 import { AppSidebar } from "@/components/app-sidebar";
 import { SidebarProvider } from "@/components/ui/sidebar";
+import { DemoBanner } from "@/components/DemoBanner";
 
 /**
  * Shared layout for all main app pages.
@@ -16,7 +17,10 @@ export default function DashboardLayout({
   return (
     <SidebarProvider>
       <AppSidebar />
-      {children}
+      <div className="flex flex-col flex-1 min-w-0 min-h-screen">
+        <DemoBanner />
+        {children}
+      </div>
     </SidebarProvider>
   );
 }

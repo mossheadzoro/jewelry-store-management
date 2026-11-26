@@ -2,8 +2,16 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/authOptions";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { checkTenantFeatureAccess, TenantGatedAction } from "@/lib/tenantGuard";
 
-export async function requireAuth(req: Request, options?: { module?: string, requireBranch?: boolean }) {
+export async function requireAuth(
+  req: Request,
+  options?: {
+    module?: string;
+    requireBranch?: boolean;
+    tenantAction?: TenantGatedAction;
+  }
+) {
   const session = await getServerSession(authOptions);
   
   if (!session?.user?.id) {
@@ -16,12 +24,29 @@ export async function requireAuth(req: Request, options?: { module?: string, req
     where: { id: userId },
     include: {
       role: true,
-      userBranches: true
+      userBranches: true,
+      tenant: true,
     }
   });
 
   if (!user) {
     return { error: "User not found", status: 404 };
+  }
+
+  // 0. Tenant Subscription & Trial Expiration Validation
+  const tenantId = user.tenantId || "default-tenant";
+  const actionToCheck: TenantGatedAction | undefined =
+    options?.tenantAction || (req.method !== "GET" ? "GENERAL_WRITE" : undefined);
+
+  if (actionToCheck) {
+    const tenantCheck = await checkTenantFeatureAccess(tenantId, actionToCheck);
+    if (!tenantCheck.allowed) {
+      return {
+        error: tenantCheck.reason || "Action restricted by subscription",
+        status: 403,
+        isExpired: tenantCheck.isExpired || false,
+      };
+    }
   }
 
   // 1. Branch Validation
@@ -107,6 +132,6 @@ export async function requireAuth(req: Request, options?: { module?: string, req
     }
   }
 
-  return { session, user, branchId };
+  return { session, user, branchId, tenant: user.tenant };
 }
 

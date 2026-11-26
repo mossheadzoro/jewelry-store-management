@@ -131,7 +131,9 @@ exports.Prisma.BranchScalarFieldEnum = {
   phone: 'phone',
   email: 'email',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  isDemoBranch: 'isDemoBranch',
+  tenantId: 'tenantId'
 };
 
 exports.Prisma.BranchSettingsScalarFieldEnum = {
@@ -194,7 +196,8 @@ exports.Prisma.UserScalarFieldEnum = {
   loginTimeStart: 'loginTimeStart',
   loginTimeEnd: 'loginTimeEnd',
   allowedIps: 'allowedIps',
-  maxFailedAttempts: 'maxFailedAttempts'
+  maxFailedAttempts: 'maxFailedAttempts',
+  tenantId: 'tenantId'
 };
 
 exports.Prisma.TransactionScalarFieldEnum = {
@@ -2460,6 +2463,41 @@ exports.Prisma.PurchaseDocumentScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.TenantSubscriptionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  businessName: 'businessName',
+  contactEmail: 'contactEmail',
+  contactPhone: 'contactPhone',
+  tier: 'tier',
+  status: 'status',
+  isDemo: 'isDemo',
+  trialStartedAt: 'trialStartedAt',
+  trialExpiresAt: 'trialExpiresAt',
+  licensedUntil: 'licensedUntil',
+  licenseKey: 'licenseKey',
+  maxBranches: 'maxBranches',
+  maxInvoicesPerDay: 'maxInvoicesPerDay',
+  canExportData: 'canExportData',
+  enableRFIDLive: 'enableRFIDLive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.DemoLeadScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  shopName: 'shopName',
+  phone: 'phone',
+  source: 'source',
+  isConvertedToPaid: 'isConvertedToPaid',
+  convertedAt: 'convertedAt',
+  tenantSubscriptionId: 'tenantSubscriptionId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2479,15 +2517,15 @@ exports.Prisma.QueryMode = {
   insensitive: 'insensitive'
 };
 
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
+};
+
 exports.Prisma.JsonNullValueFilter = {
   DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull,
   AnyNull: Prisma.AnyNull
-};
-
-exports.Prisma.NullsOrder = {
-  first: 'first',
-  last: 'last'
 };
 exports.SystemRole = exports.$Enums.SystemRole = {
   ADMIN: 'ADMIN',
@@ -3216,6 +3254,21 @@ exports.DocumentVerificationStatus = exports.$Enums.DocumentVerificationStatus =
   REJECTED: 'REJECTED'
 };
 
+exports.SubscriptionTier = exports.$Enums.SubscriptionTier = {
+  DEMO_TRIAL: 'DEMO_TRIAL',
+  STARTER: 'STARTER',
+  PROFESSIONAL: 'PROFESSIONAL',
+  ENTERPRISE: 'ENTERPRISE'
+};
+
+exports.SubscriptionStatus = exports.$Enums.SubscriptionStatus = {
+  TRIAL_ACTIVE: 'TRIAL_ACTIVE',
+  TRIAL_EXPIRED: 'TRIAL_EXPIRED',
+  ACTIVE_PAID: 'ACTIVE_PAID',
+  SUSPENDED: 'SUSPENDED',
+  CANCELLED: 'CANCELLED'
+};
+
 exports.Prisma.ModelName = {
   Branch: 'Branch',
   BranchSettings: 'BranchSettings',
@@ -3348,7 +3401,9 @@ exports.Prisma.ModelName = {
   PurchaseDebitNote: 'PurchaseDebitNote',
   PurchaseGSTRecord: 'PurchaseGSTRecord',
   PurchaseGSTPeriod: 'PurchaseGSTPeriod',
-  PurchaseDocument: 'PurchaseDocument'
+  PurchaseDocument: 'PurchaseDocument',
+  TenantSubscription: 'TenantSubscription',
+  DemoLead: 'DemoLead'
 };
 
 /**

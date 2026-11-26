@@ -673,6 +673,16 @@ export type PurchaseGSTPeriod = $Result.DefaultSelection<Prisma.$PurchaseGSTPeri
  * 
  */
 export type PurchaseDocument = $Result.DefaultSelection<Prisma.$PurchaseDocumentPayload>
+/**
+ * Model TenantSubscription
+ * 
+ */
+export type TenantSubscription = $Result.DefaultSelection<Prisma.$TenantSubscriptionPayload>
+/**
+ * Model DemoLead
+ * 
+ */
+export type DemoLead = $Result.DefaultSelection<Prisma.$DemoLeadPayload>
 
 /**
  * Enums
@@ -1650,6 +1660,27 @@ export const DocumentVerificationStatus: {
 
 export type DocumentVerificationStatus = (typeof DocumentVerificationStatus)[keyof typeof DocumentVerificationStatus]
 
+
+export const SubscriptionTier: {
+  DEMO_TRIAL: 'DEMO_TRIAL',
+  STARTER: 'STARTER',
+  PROFESSIONAL: 'PROFESSIONAL',
+  ENTERPRISE: 'ENTERPRISE'
+};
+
+export type SubscriptionTier = (typeof SubscriptionTier)[keyof typeof SubscriptionTier]
+
+
+export const SubscriptionStatus: {
+  TRIAL_ACTIVE: 'TRIAL_ACTIVE',
+  TRIAL_EXPIRED: 'TRIAL_EXPIRED',
+  ACTIVE_PAID: 'ACTIVE_PAID',
+  SUSPENDED: 'SUSPENDED',
+  CANCELLED: 'CANCELLED'
+};
+
+export type SubscriptionStatus = (typeof SubscriptionStatus)[keyof typeof SubscriptionStatus]
+
 }
 
 export type KarigarDepartment = $Enums.KarigarDepartment
@@ -1979,6 +2010,14 @@ export const OCRProcessingStatus: typeof $Enums.OCRProcessingStatus
 export type DocumentVerificationStatus = $Enums.DocumentVerificationStatus
 
 export const DocumentVerificationStatus: typeof $Enums.DocumentVerificationStatus
+
+export type SubscriptionTier = $Enums.SubscriptionTier
+
+export const SubscriptionTier: typeof $Enums.SubscriptionTier
+
+export type SubscriptionStatus = $Enums.SubscriptionStatus
+
+export const SubscriptionStatus: typeof $Enums.SubscriptionStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -3424,6 +3463,26 @@ export class PrismaClient<
     * ```
     */
   get purchaseDocument(): Prisma.PurchaseDocumentDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.tenantSubscription`: Exposes CRUD operations for the **TenantSubscription** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TenantSubscriptions
+    * const tenantSubscriptions = await prisma.tenantSubscription.findMany()
+    * ```
+    */
+  get tenantSubscription(): Prisma.TenantSubscriptionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.demoLead`: Exposes CRUD operations for the **DemoLead** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DemoLeads
+    * const demoLeads = await prisma.demoLead.findMany()
+    * ```
+    */
+  get demoLead(): Prisma.DemoLeadDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -3995,7 +4054,9 @@ export namespace Prisma {
     PurchaseDebitNote: 'PurchaseDebitNote',
     PurchaseGSTRecord: 'PurchaseGSTRecord',
     PurchaseGSTPeriod: 'PurchaseGSTPeriod',
-    PurchaseDocument: 'PurchaseDocument'
+    PurchaseDocument: 'PurchaseDocument',
+    TenantSubscription: 'TenantSubscription',
+    DemoLead: 'DemoLead'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -4014,7 +4075,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "branch" | "branchSettings" | "user" | "transaction" | "category" | "subCategory" | "productItem" | "stoneDetail" | "customer" | "purchase" | "invoice" | "invoiceItem" | "invoicePayment" | "order" | "orderItem" | "advance" | "karigar" | "karigarJob" | "karigarJobJewellery" | "karigarHeldMetal" | "metalExchangeSession" | "metalExchangeItem" | "metalExchangeAudit" | "wholesaler" | "wholesalerTransaction" | "wholesalerCashItem" | "wholesalerLedgerEntry" | "inventoryLedger" | "inventoryTransfer" | "inventoryTransferItem" | "stockAudit" | "stockAuditItem" | "companySettings" | "metalRateHistory" | "productBranchCost" | "inventoryCostLayer" | "backupLog" | "tagDefinition" | "customerTag" | "tagAssignmentHistory" | "customerDocument" | "kycUploadToken" | "bookingAdvance" | "bookingAuditLog" | "bookingItem" | "bookingLedger" | "bookingTransfer" | "customerWallet" | "customerWalletLedger" | "deliverySession" | "productBooking" | "rateLockPlan" | "draftInvoice" | "savingScheme" | "schemeDeposit" | "schemeRedemption" | "role" | "userBranch" | "userActivityLog" | "approvalMatrix" | "globalProductSettings" | "orderBookSettings" | "orderVersion" | "orderApproval" | "orderDelayReason" | "karigarCapacity" | "branchApprovalMatrix" | "sequenceTracker" | "returnRequest" | "replacementRequest" | "exchangeRequest" | "creditNote" | "debitNote" | "huidHistory" | "auditLog" | "rFIDTag" | "rFIDReader" | "rFIDAntenna" | "rFIDZone" | "rFIDScanSession" | "rFIDReadEvent" | "rFIDObservation" | "rFIDException" | "rFIDAssignmentHistory" | "rFIDSettings" | "backupRecord" | "backupSettings" | "restoreAudit" | "systemMaintenanceState" | "emailSettings" | "emailJob" | "emailAuditLog" | "userSecurity" | "recoveryCode" | "tenantSecurityPolicy" | "securityIntegrationConfig" | "ipWhitelistRule" | "securityAuditLog" | "userSessionRecord" | "trustedDevice" | "securityChallenge" | "enterpriseAuditLog" | "technicalRequestLog" | "auditRetentionPolicy" | "goldRateHistoryLedger" | "returnExchangePolicySettings" | "returnExchangeTransaction" | "returnExchangeItem" | "returnItemPhoto" | "returnInspection" | "taxDocument" | "refundTransaction" | "oldGoldSettlement" | "verificationRequest" | "verificationItem" | "verificationApproval" | "verificationAudit" | "bullionSupplier" | "supplierLedgerEntry" | "purchaseBooking" | "purchaseRateSnapshot" | "purchaseInvoice" | "purchaseInvoiceItem" | "purchasePayment" | "purchaseMetalReceipt" | "purchaseMetalTransfer" | "purchaseReturn" | "purchaseCreditNote" | "purchaseDebitNote" | "purchaseGSTRecord" | "purchaseGSTPeriod" | "purchaseDocument"
+      modelProps: "branch" | "branchSettings" | "user" | "transaction" | "category" | "subCategory" | "productItem" | "stoneDetail" | "customer" | "purchase" | "invoice" | "invoiceItem" | "invoicePayment" | "order" | "orderItem" | "advance" | "karigar" | "karigarJob" | "karigarJobJewellery" | "karigarHeldMetal" | "metalExchangeSession" | "metalExchangeItem" | "metalExchangeAudit" | "wholesaler" | "wholesalerTransaction" | "wholesalerCashItem" | "wholesalerLedgerEntry" | "inventoryLedger" | "inventoryTransfer" | "inventoryTransferItem" | "stockAudit" | "stockAuditItem" | "companySettings" | "metalRateHistory" | "productBranchCost" | "inventoryCostLayer" | "backupLog" | "tagDefinition" | "customerTag" | "tagAssignmentHistory" | "customerDocument" | "kycUploadToken" | "bookingAdvance" | "bookingAuditLog" | "bookingItem" | "bookingLedger" | "bookingTransfer" | "customerWallet" | "customerWalletLedger" | "deliverySession" | "productBooking" | "rateLockPlan" | "draftInvoice" | "savingScheme" | "schemeDeposit" | "schemeRedemption" | "role" | "userBranch" | "userActivityLog" | "approvalMatrix" | "globalProductSettings" | "orderBookSettings" | "orderVersion" | "orderApproval" | "orderDelayReason" | "karigarCapacity" | "branchApprovalMatrix" | "sequenceTracker" | "returnRequest" | "replacementRequest" | "exchangeRequest" | "creditNote" | "debitNote" | "huidHistory" | "auditLog" | "rFIDTag" | "rFIDReader" | "rFIDAntenna" | "rFIDZone" | "rFIDScanSession" | "rFIDReadEvent" | "rFIDObservation" | "rFIDException" | "rFIDAssignmentHistory" | "rFIDSettings" | "backupRecord" | "backupSettings" | "restoreAudit" | "systemMaintenanceState" | "emailSettings" | "emailJob" | "emailAuditLog" | "userSecurity" | "recoveryCode" | "tenantSecurityPolicy" | "securityIntegrationConfig" | "ipWhitelistRule" | "securityAuditLog" | "userSessionRecord" | "trustedDevice" | "securityChallenge" | "enterpriseAuditLog" | "technicalRequestLog" | "auditRetentionPolicy" | "goldRateHistoryLedger" | "returnExchangePolicySettings" | "returnExchangeTransaction" | "returnExchangeItem" | "returnItemPhoto" | "returnInspection" | "taxDocument" | "refundTransaction" | "oldGoldSettlement" | "verificationRequest" | "verificationItem" | "verificationApproval" | "verificationAudit" | "bullionSupplier" | "supplierLedgerEntry" | "purchaseBooking" | "purchaseRateSnapshot" | "purchaseInvoice" | "purchaseInvoiceItem" | "purchasePayment" | "purchaseMetalReceipt" | "purchaseMetalTransfer" | "purchaseReturn" | "purchaseCreditNote" | "purchaseDebitNote" | "purchaseGSTRecord" | "purchaseGSTPeriod" | "purchaseDocument" | "tenantSubscription" | "demoLead"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -13786,6 +13847,154 @@ export namespace Prisma {
           }
         }
       }
+      TenantSubscription: {
+        payload: Prisma.$TenantSubscriptionPayload<ExtArgs>
+        fields: Prisma.TenantSubscriptionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TenantSubscriptionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantSubscriptionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TenantSubscriptionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantSubscriptionPayload>
+          }
+          findFirst: {
+            args: Prisma.TenantSubscriptionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantSubscriptionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TenantSubscriptionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantSubscriptionPayload>
+          }
+          findMany: {
+            args: Prisma.TenantSubscriptionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantSubscriptionPayload>[]
+          }
+          create: {
+            args: Prisma.TenantSubscriptionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantSubscriptionPayload>
+          }
+          createMany: {
+            args: Prisma.TenantSubscriptionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TenantSubscriptionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantSubscriptionPayload>[]
+          }
+          delete: {
+            args: Prisma.TenantSubscriptionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantSubscriptionPayload>
+          }
+          update: {
+            args: Prisma.TenantSubscriptionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantSubscriptionPayload>
+          }
+          deleteMany: {
+            args: Prisma.TenantSubscriptionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TenantSubscriptionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TenantSubscriptionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantSubscriptionPayload>[]
+          }
+          upsert: {
+            args: Prisma.TenantSubscriptionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantSubscriptionPayload>
+          }
+          aggregate: {
+            args: Prisma.TenantSubscriptionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTenantSubscription>
+          }
+          groupBy: {
+            args: Prisma.TenantSubscriptionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TenantSubscriptionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TenantSubscriptionCountArgs<ExtArgs>
+            result: $Utils.Optional<TenantSubscriptionCountAggregateOutputType> | number
+          }
+        }
+      }
+      DemoLead: {
+        payload: Prisma.$DemoLeadPayload<ExtArgs>
+        fields: Prisma.DemoLeadFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DemoLeadFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemoLeadPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DemoLeadFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemoLeadPayload>
+          }
+          findFirst: {
+            args: Prisma.DemoLeadFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemoLeadPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DemoLeadFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemoLeadPayload>
+          }
+          findMany: {
+            args: Prisma.DemoLeadFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemoLeadPayload>[]
+          }
+          create: {
+            args: Prisma.DemoLeadCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemoLeadPayload>
+          }
+          createMany: {
+            args: Prisma.DemoLeadCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DemoLeadCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemoLeadPayload>[]
+          }
+          delete: {
+            args: Prisma.DemoLeadDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemoLeadPayload>
+          }
+          update: {
+            args: Prisma.DemoLeadUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemoLeadPayload>
+          }
+          deleteMany: {
+            args: Prisma.DemoLeadDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DemoLeadUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DemoLeadUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemoLeadPayload>[]
+          }
+          upsert: {
+            args: Prisma.DemoLeadUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemoLeadPayload>
+          }
+          aggregate: {
+            args: Prisma.DemoLeadAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDemoLead>
+          }
+          groupBy: {
+            args: Prisma.DemoLeadGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DemoLeadGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DemoLeadCountArgs<ExtArgs>
+            result: $Utils.Optional<DemoLeadCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -14002,6 +14211,8 @@ export namespace Prisma {
     purchaseGSTRecord?: PurchaseGSTRecordOmit
     purchaseGSTPeriod?: PurchaseGSTPeriodOmit
     purchaseDocument?: PurchaseDocumentOmit
+    tenantSubscription?: TenantSubscriptionOmit
+    demoLead?: DemoLeadOmit
   }
 
   /* Types for Logging */
@@ -17172,6 +17383,46 @@ export namespace Prisma {
 
 
   /**
+   * Count Type TenantSubscriptionCountOutputType
+   */
+
+  export type TenantSubscriptionCountOutputType = {
+    branches: number
+    users: number
+  }
+
+  export type TenantSubscriptionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    branches?: boolean | TenantSubscriptionCountOutputTypeCountBranchesArgs
+    users?: boolean | TenantSubscriptionCountOutputTypeCountUsersArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TenantSubscriptionCountOutputType without action
+   */
+  export type TenantSubscriptionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscriptionCountOutputType
+     */
+    select?: TenantSubscriptionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TenantSubscriptionCountOutputType without action
+   */
+  export type TenantSubscriptionCountOutputTypeCountBranchesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BranchWhereInput
+  }
+
+  /**
+   * TenantSubscriptionCountOutputType without action
+   */
+  export type TenantSubscriptionCountOutputTypeCountUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -17207,6 +17458,8 @@ export namespace Prisma {
     email: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    isDemoBranch: boolean | null
+    tenantId: string | null
   }
 
   export type BranchMaxAggregateOutputType = {
@@ -17221,6 +17474,8 @@ export namespace Prisma {
     email: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    isDemoBranch: boolean | null
+    tenantId: string | null
   }
 
   export type BranchCountAggregateOutputType = {
@@ -17235,6 +17490,8 @@ export namespace Prisma {
     email: number
     createdAt: number
     updatedAt: number
+    isDemoBranch: number
+    tenantId: number
     _all: number
   }
 
@@ -17259,6 +17516,8 @@ export namespace Prisma {
     email?: true
     createdAt?: true
     updatedAt?: true
+    isDemoBranch?: true
+    tenantId?: true
   }
 
   export type BranchMaxAggregateInputType = {
@@ -17273,6 +17532,8 @@ export namespace Prisma {
     email?: true
     createdAt?: true
     updatedAt?: true
+    isDemoBranch?: true
+    tenantId?: true
   }
 
   export type BranchCountAggregateInputType = {
@@ -17287,6 +17548,8 @@ export namespace Prisma {
     email?: true
     createdAt?: true
     updatedAt?: true
+    isDemoBranch?: true
+    tenantId?: true
     _all?: true
   }
 
@@ -17388,6 +17651,8 @@ export namespace Prisma {
     email: string
     createdAt: Date
     updatedAt: Date
+    isDemoBranch: boolean
+    tenantId: string | null
     _count: BranchCountAggregateOutputType | null
     _avg: BranchAvgAggregateOutputType | null
     _sum: BranchSumAggregateOutputType | null
@@ -17421,6 +17686,8 @@ export namespace Prisma {
     email?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    isDemoBranch?: boolean
+    tenantId?: boolean
     DraftInvoice?: boolean | Branch$DraftInvoiceArgs<ExtArgs>
     BookingAdvance?: boolean | Branch$BookingAdvanceArgs<ExtArgs>
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: boolean | Branch$BookingTransfer_BookingTransfer_fromBranchIdToBranchArgs<ExtArgs>
@@ -17469,6 +17736,7 @@ export namespace Prisma {
     purchaseGSTRecords?: boolean | Branch$purchaseGSTRecordsArgs<ExtArgs>
     purchaseGSTPeriods?: boolean | Branch$purchaseGSTPeriodsArgs<ExtArgs>
     verificationRequests?: boolean | Branch$verificationRequestsArgs<ExtArgs>
+    tenant?: boolean | Branch$tenantArgs<ExtArgs>
     _count?: boolean | BranchCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["branch"]>
 
@@ -17484,6 +17752,9 @@ export namespace Prisma {
     email?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    isDemoBranch?: boolean
+    tenantId?: boolean
+    tenant?: boolean | Branch$tenantArgs<ExtArgs>
   }, ExtArgs["result"]["branch"]>
 
   export type BranchSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -17498,6 +17769,9 @@ export namespace Prisma {
     email?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    isDemoBranch?: boolean
+    tenantId?: boolean
+    tenant?: boolean | Branch$tenantArgs<ExtArgs>
   }, ExtArgs["result"]["branch"]>
 
   export type BranchSelectScalar = {
@@ -17512,9 +17786,11 @@ export namespace Prisma {
     email?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    isDemoBranch?: boolean
+    tenantId?: boolean
   }
 
-  export type BranchOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "address" | "city" | "state" | "pincode" | "country" | "phone" | "email" | "createdAt" | "updatedAt", ExtArgs["result"]["branch"]>
+  export type BranchOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "address" | "city" | "state" | "pincode" | "country" | "phone" | "email" | "createdAt" | "updatedAt" | "isDemoBranch" | "tenantId", ExtArgs["result"]["branch"]>
   export type BranchInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     DraftInvoice?: boolean | Branch$DraftInvoiceArgs<ExtArgs>
     BookingAdvance?: boolean | Branch$BookingAdvanceArgs<ExtArgs>
@@ -17564,10 +17840,15 @@ export namespace Prisma {
     purchaseGSTRecords?: boolean | Branch$purchaseGSTRecordsArgs<ExtArgs>
     purchaseGSTPeriods?: boolean | Branch$purchaseGSTPeriodsArgs<ExtArgs>
     verificationRequests?: boolean | Branch$verificationRequestsArgs<ExtArgs>
+    tenant?: boolean | Branch$tenantArgs<ExtArgs>
     _count?: boolean | BranchCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type BranchIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type BranchIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type BranchIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | Branch$tenantArgs<ExtArgs>
+  }
+  export type BranchIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | Branch$tenantArgs<ExtArgs>
+  }
 
   export type $BranchPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Branch"
@@ -17620,6 +17901,7 @@ export namespace Prisma {
       purchaseGSTRecords: Prisma.$PurchaseGSTRecordPayload<ExtArgs>[]
       purchaseGSTPeriods: Prisma.$PurchaseGSTPeriodPayload<ExtArgs>[]
       verificationRequests: Prisma.$VerificationRequestPayload<ExtArgs>[]
+      tenant: Prisma.$TenantSubscriptionPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -17633,6 +17915,8 @@ export namespace Prisma {
       email: string
       createdAt: Date
       updatedAt: Date
+      isDemoBranch: boolean
+      tenantId: string | null
     }, ExtArgs["result"]["branch"]>
     composites: {}
   }
@@ -18075,6 +18359,7 @@ export namespace Prisma {
     purchaseGSTRecords<T extends Branch$purchaseGSTRecordsArgs<ExtArgs> = {}>(args?: Subset<T, Branch$purchaseGSTRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchaseGSTRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     purchaseGSTPeriods<T extends Branch$purchaseGSTPeriodsArgs<ExtArgs> = {}>(args?: Subset<T, Branch$purchaseGSTPeriodsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchaseGSTPeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     verificationRequests<T extends Branch$verificationRequestsArgs<ExtArgs> = {}>(args?: Subset<T, Branch$verificationRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tenant<T extends Branch$tenantArgs<ExtArgs> = {}>(args?: Subset<T, Branch$tenantArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18115,6 +18400,8 @@ export namespace Prisma {
     readonly email: FieldRef<"Branch", 'String'>
     readonly createdAt: FieldRef<"Branch", 'DateTime'>
     readonly updatedAt: FieldRef<"Branch", 'DateTime'>
+    readonly isDemoBranch: FieldRef<"Branch", 'Boolean'>
+    readonly tenantId: FieldRef<"Branch", 'String'>
   }
     
 
@@ -18364,6 +18651,10 @@ export namespace Prisma {
      */
     data: BranchCreateManyInput | BranchCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BranchIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -18434,6 +18725,10 @@ export namespace Prisma {
      * Limit how many Branches to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BranchIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -19632,6 +19927,25 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: VerificationRequestScalarFieldEnum | VerificationRequestScalarFieldEnum[]
+  }
+
+  /**
+   * Branch.tenant
+   */
+  export type Branch$tenantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    where?: TenantSubscriptionWhereInput
   }
 
   /**
@@ -21035,6 +21349,7 @@ export namespace Prisma {
     loginTimeStart: string | null
     loginTimeEnd: string | null
     maxFailedAttempts: number | null
+    tenantId: string | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -21072,6 +21387,7 @@ export namespace Prisma {
     loginTimeStart: string | null
     loginTimeEnd: string | null
     maxFailedAttempts: number | null
+    tenantId: string | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -21110,6 +21426,7 @@ export namespace Prisma {
     loginTimeEnd: number
     allowedIps: number
     maxFailedAttempts: number
+    tenantId: number
     _all: number
   }
 
@@ -21171,6 +21488,7 @@ export namespace Prisma {
     loginTimeStart?: true
     loginTimeEnd?: true
     maxFailedAttempts?: true
+    tenantId?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -21208,6 +21526,7 @@ export namespace Prisma {
     loginTimeStart?: true
     loginTimeEnd?: true
     maxFailedAttempts?: true
+    tenantId?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -21246,6 +21565,7 @@ export namespace Prisma {
     loginTimeEnd?: true
     allowedIps?: true
     maxFailedAttempts?: true
+    tenantId?: true
     _all?: true
   }
 
@@ -21371,6 +21691,7 @@ export namespace Prisma {
     loginTimeEnd: string | null
     allowedIps: string[]
     maxFailedAttempts: number
+    tenantId: string | null
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
     _sum: UserSumAggregateOutputType | null
@@ -21428,6 +21749,7 @@ export namespace Prisma {
     loginTimeEnd?: boolean
     allowedIps?: boolean
     maxFailedAttempts?: boolean
+    tenantId?: boolean
     role?: boolean | User$roleArgs<ExtArgs>
     BookingAdvance?: boolean | User$BookingAdvanceArgs<ExtArgs>
     BookingAuditLog?: boolean | User$BookingAuditLogArgs<ExtArgs>
@@ -21494,6 +21816,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: boolean | User$purchaseDebitNotesCreatedArgs<ExtArgs>
     gstPeriodsLocked?: boolean | User$gstPeriodsLockedArgs<ExtArgs>
     purchaseDocumentsUploaded?: boolean | User$purchaseDocumentsUploadedArgs<ExtArgs>
+    tenant?: boolean | User$tenantArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -21533,9 +21856,11 @@ export namespace Prisma {
     loginTimeEnd?: boolean
     allowedIps?: boolean
     maxFailedAttempts?: boolean
+    tenantId?: boolean
     role?: boolean | User$roleArgs<ExtArgs>
     branch?: boolean | User$branchArgs<ExtArgs>
     createdBy?: boolean | User$createdByArgs<ExtArgs>
+    tenant?: boolean | User$tenantArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -21574,9 +21899,11 @@ export namespace Prisma {
     loginTimeEnd?: boolean
     allowedIps?: boolean
     maxFailedAttempts?: boolean
+    tenantId?: boolean
     role?: boolean | User$roleArgs<ExtArgs>
     branch?: boolean | User$branchArgs<ExtArgs>
     createdBy?: boolean | User$createdByArgs<ExtArgs>
+    tenant?: boolean | User$tenantArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -21615,9 +21942,10 @@ export namespace Prisma {
     loginTimeEnd?: boolean
     allowedIps?: boolean
     maxFailedAttempts?: boolean
+    tenantId?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "image" | "name" | "email" | "password" | "systemRole" | "roleId" | "gender" | "branchId" | "createdById" | "createdAt" | "phone" | "address" | "aadharNumber" | "panNumber" | "salary" | "bankAccount" | "ifscCode" | "isCommissionBased" | "commissionRate" | "totalSales" | "lastSaleDate" | "photo" | "signature" | "emergencyContact" | "department" | "joiningDate" | "status" | "lastLogin" | "twoFactorEnabled" | "forcePasswordReset" | "loginTimeStart" | "loginTimeEnd" | "allowedIps" | "maxFailedAttempts", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "image" | "name" | "email" | "password" | "systemRole" | "roleId" | "gender" | "branchId" | "createdById" | "createdAt" | "phone" | "address" | "aadharNumber" | "panNumber" | "salary" | "bankAccount" | "ifscCode" | "isCommissionBased" | "commissionRate" | "totalSales" | "lastSaleDate" | "photo" | "signature" | "emergencyContact" | "department" | "joiningDate" | "status" | "lastLogin" | "twoFactorEnabled" | "forcePasswordReset" | "loginTimeStart" | "loginTimeEnd" | "allowedIps" | "maxFailedAttempts" | "tenantId", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     role?: boolean | User$roleArgs<ExtArgs>
     BookingAdvance?: boolean | User$BookingAdvanceArgs<ExtArgs>
@@ -21685,17 +22013,20 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: boolean | User$purchaseDebitNotesCreatedArgs<ExtArgs>
     gstPeriodsLocked?: boolean | User$gstPeriodsLockedArgs<ExtArgs>
     purchaseDocumentsUploaded?: boolean | User$purchaseDocumentsUploadedArgs<ExtArgs>
+    tenant?: boolean | User$tenantArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     role?: boolean | User$roleArgs<ExtArgs>
     branch?: boolean | User$branchArgs<ExtArgs>
     createdBy?: boolean | User$createdByArgs<ExtArgs>
+    tenant?: boolean | User$tenantArgs<ExtArgs>
   }
   export type UserIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     role?: boolean | User$roleArgs<ExtArgs>
     branch?: boolean | User$branchArgs<ExtArgs>
     createdBy?: boolean | User$createdByArgs<ExtArgs>
+    tenant?: boolean | User$tenantArgs<ExtArgs>
   }
 
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -21767,6 +22098,7 @@ export namespace Prisma {
       purchaseDebitNotesCreated: Prisma.$PurchaseDebitNotePayload<ExtArgs>[]
       gstPeriodsLocked: Prisma.$PurchaseGSTPeriodPayload<ExtArgs>[]
       purchaseDocumentsUploaded: Prisma.$PurchaseDocumentPayload<ExtArgs>[]
+      tenant: Prisma.$TenantSubscriptionPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -21804,6 +22136,7 @@ export namespace Prisma {
       loginTimeEnd: string | null
       allowedIps: string[]
       maxFailedAttempts: number
+      tenantId: string | null
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -22264,6 +22597,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated<T extends User$purchaseDebitNotesCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$purchaseDebitNotesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchaseDebitNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     gstPeriodsLocked<T extends User$gstPeriodsLockedArgs<ExtArgs> = {}>(args?: Subset<T, User$gstPeriodsLockedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchaseGSTPeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     purchaseDocumentsUploaded<T extends User$purchaseDocumentsUploadedArgs<ExtArgs> = {}>(args?: Subset<T, User$purchaseDocumentsUploadedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchaseDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tenant<T extends User$tenantArgs<ExtArgs> = {}>(args?: Subset<T, User$tenantArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -22328,6 +22662,7 @@ export namespace Prisma {
     readonly loginTimeEnd: FieldRef<"User", 'String'>
     readonly allowedIps: FieldRef<"User", 'String[]'>
     readonly maxFailedAttempts: FieldRef<"User", 'Int'>
+    readonly tenantId: FieldRef<"User", 'String'>
   }
     
 
@@ -24285,6 +24620,25 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PurchaseDocumentScalarFieldEnum | PurchaseDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * User.tenant
+   */
+  export type User$tenantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    where?: TenantSubscriptionWhereInput
   }
 
   /**
@@ -188630,6 +188984,2531 @@ export namespace Prisma {
 
 
   /**
+   * Model TenantSubscription
+   */
+
+  export type AggregateTenantSubscription = {
+    _count: TenantSubscriptionCountAggregateOutputType | null
+    _avg: TenantSubscriptionAvgAggregateOutputType | null
+    _sum: TenantSubscriptionSumAggregateOutputType | null
+    _min: TenantSubscriptionMinAggregateOutputType | null
+    _max: TenantSubscriptionMaxAggregateOutputType | null
+  }
+
+  export type TenantSubscriptionAvgAggregateOutputType = {
+    id: number | null
+    maxBranches: number | null
+    maxInvoicesPerDay: number | null
+  }
+
+  export type TenantSubscriptionSumAggregateOutputType = {
+    id: number | null
+    maxBranches: number | null
+    maxInvoicesPerDay: number | null
+  }
+
+  export type TenantSubscriptionMinAggregateOutputType = {
+    id: number | null
+    tenantId: string | null
+    businessName: string | null
+    contactEmail: string | null
+    contactPhone: string | null
+    tier: $Enums.SubscriptionTier | null
+    status: $Enums.SubscriptionStatus | null
+    isDemo: boolean | null
+    trialStartedAt: Date | null
+    trialExpiresAt: Date | null
+    licensedUntil: Date | null
+    licenseKey: string | null
+    maxBranches: number | null
+    maxInvoicesPerDay: number | null
+    canExportData: boolean | null
+    enableRFIDLive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TenantSubscriptionMaxAggregateOutputType = {
+    id: number | null
+    tenantId: string | null
+    businessName: string | null
+    contactEmail: string | null
+    contactPhone: string | null
+    tier: $Enums.SubscriptionTier | null
+    status: $Enums.SubscriptionStatus | null
+    isDemo: boolean | null
+    trialStartedAt: Date | null
+    trialExpiresAt: Date | null
+    licensedUntil: Date | null
+    licenseKey: string | null
+    maxBranches: number | null
+    maxInvoicesPerDay: number | null
+    canExportData: boolean | null
+    enableRFIDLive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TenantSubscriptionCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    businessName: number
+    contactEmail: number
+    contactPhone: number
+    tier: number
+    status: number
+    isDemo: number
+    trialStartedAt: number
+    trialExpiresAt: number
+    licensedUntil: number
+    licenseKey: number
+    maxBranches: number
+    maxInvoicesPerDay: number
+    canExportData: number
+    enableRFIDLive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TenantSubscriptionAvgAggregateInputType = {
+    id?: true
+    maxBranches?: true
+    maxInvoicesPerDay?: true
+  }
+
+  export type TenantSubscriptionSumAggregateInputType = {
+    id?: true
+    maxBranches?: true
+    maxInvoicesPerDay?: true
+  }
+
+  export type TenantSubscriptionMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    businessName?: true
+    contactEmail?: true
+    contactPhone?: true
+    tier?: true
+    status?: true
+    isDemo?: true
+    trialStartedAt?: true
+    trialExpiresAt?: true
+    licensedUntil?: true
+    licenseKey?: true
+    maxBranches?: true
+    maxInvoicesPerDay?: true
+    canExportData?: true
+    enableRFIDLive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TenantSubscriptionMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    businessName?: true
+    contactEmail?: true
+    contactPhone?: true
+    tier?: true
+    status?: true
+    isDemo?: true
+    trialStartedAt?: true
+    trialExpiresAt?: true
+    licensedUntil?: true
+    licenseKey?: true
+    maxBranches?: true
+    maxInvoicesPerDay?: true
+    canExportData?: true
+    enableRFIDLive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TenantSubscriptionCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    businessName?: true
+    contactEmail?: true
+    contactPhone?: true
+    tier?: true
+    status?: true
+    isDemo?: true
+    trialStartedAt?: true
+    trialExpiresAt?: true
+    licensedUntil?: true
+    licenseKey?: true
+    maxBranches?: true
+    maxInvoicesPerDay?: true
+    canExportData?: true
+    enableRFIDLive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TenantSubscriptionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TenantSubscription to aggregate.
+     */
+    where?: TenantSubscriptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TenantSubscriptions to fetch.
+     */
+    orderBy?: TenantSubscriptionOrderByWithRelationInput | TenantSubscriptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TenantSubscriptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TenantSubscriptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TenantSubscriptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TenantSubscriptions
+    **/
+    _count?: true | TenantSubscriptionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TenantSubscriptionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TenantSubscriptionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TenantSubscriptionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TenantSubscriptionMaxAggregateInputType
+  }
+
+  export type GetTenantSubscriptionAggregateType<T extends TenantSubscriptionAggregateArgs> = {
+        [P in keyof T & keyof AggregateTenantSubscription]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTenantSubscription[P]>
+      : GetScalarType<T[P], AggregateTenantSubscription[P]>
+  }
+
+
+
+
+  export type TenantSubscriptionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TenantSubscriptionWhereInput
+    orderBy?: TenantSubscriptionOrderByWithAggregationInput | TenantSubscriptionOrderByWithAggregationInput[]
+    by: TenantSubscriptionScalarFieldEnum[] | TenantSubscriptionScalarFieldEnum
+    having?: TenantSubscriptionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TenantSubscriptionCountAggregateInputType | true
+    _avg?: TenantSubscriptionAvgAggregateInputType
+    _sum?: TenantSubscriptionSumAggregateInputType
+    _min?: TenantSubscriptionMinAggregateInputType
+    _max?: TenantSubscriptionMaxAggregateInputType
+  }
+
+  export type TenantSubscriptionGroupByOutputType = {
+    id: number
+    tenantId: string
+    businessName: string
+    contactEmail: string
+    contactPhone: string | null
+    tier: $Enums.SubscriptionTier
+    status: $Enums.SubscriptionStatus
+    isDemo: boolean
+    trialStartedAt: Date
+    trialExpiresAt: Date | null
+    licensedUntil: Date | null
+    licenseKey: string | null
+    maxBranches: number
+    maxInvoicesPerDay: number | null
+    canExportData: boolean
+    enableRFIDLive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: TenantSubscriptionCountAggregateOutputType | null
+    _avg: TenantSubscriptionAvgAggregateOutputType | null
+    _sum: TenantSubscriptionSumAggregateOutputType | null
+    _min: TenantSubscriptionMinAggregateOutputType | null
+    _max: TenantSubscriptionMaxAggregateOutputType | null
+  }
+
+  type GetTenantSubscriptionGroupByPayload<T extends TenantSubscriptionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TenantSubscriptionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TenantSubscriptionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TenantSubscriptionGroupByOutputType[P]>
+            : GetScalarType<T[P], TenantSubscriptionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TenantSubscriptionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    businessName?: boolean
+    contactEmail?: boolean
+    contactPhone?: boolean
+    tier?: boolean
+    status?: boolean
+    isDemo?: boolean
+    trialStartedAt?: boolean
+    trialExpiresAt?: boolean
+    licensedUntil?: boolean
+    licenseKey?: boolean
+    maxBranches?: boolean
+    maxInvoicesPerDay?: boolean
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    branches?: boolean | TenantSubscription$branchesArgs<ExtArgs>
+    users?: boolean | TenantSubscription$usersArgs<ExtArgs>
+    demoLead?: boolean | TenantSubscription$demoLeadArgs<ExtArgs>
+    _count?: boolean | TenantSubscriptionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tenantSubscription"]>
+
+  export type TenantSubscriptionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    businessName?: boolean
+    contactEmail?: boolean
+    contactPhone?: boolean
+    tier?: boolean
+    status?: boolean
+    isDemo?: boolean
+    trialStartedAt?: boolean
+    trialExpiresAt?: boolean
+    licensedUntil?: boolean
+    licenseKey?: boolean
+    maxBranches?: boolean
+    maxInvoicesPerDay?: boolean
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["tenantSubscription"]>
+
+  export type TenantSubscriptionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    businessName?: boolean
+    contactEmail?: boolean
+    contactPhone?: boolean
+    tier?: boolean
+    status?: boolean
+    isDemo?: boolean
+    trialStartedAt?: boolean
+    trialExpiresAt?: boolean
+    licensedUntil?: boolean
+    licenseKey?: boolean
+    maxBranches?: boolean
+    maxInvoicesPerDay?: boolean
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["tenantSubscription"]>
+
+  export type TenantSubscriptionSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    businessName?: boolean
+    contactEmail?: boolean
+    contactPhone?: boolean
+    tier?: boolean
+    status?: boolean
+    isDemo?: boolean
+    trialStartedAt?: boolean
+    trialExpiresAt?: boolean
+    licensedUntil?: boolean
+    licenseKey?: boolean
+    maxBranches?: boolean
+    maxInvoicesPerDay?: boolean
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TenantSubscriptionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "businessName" | "contactEmail" | "contactPhone" | "tier" | "status" | "isDemo" | "trialStartedAt" | "trialExpiresAt" | "licensedUntil" | "licenseKey" | "maxBranches" | "maxInvoicesPerDay" | "canExportData" | "enableRFIDLive" | "createdAt" | "updatedAt", ExtArgs["result"]["tenantSubscription"]>
+  export type TenantSubscriptionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    branches?: boolean | TenantSubscription$branchesArgs<ExtArgs>
+    users?: boolean | TenantSubscription$usersArgs<ExtArgs>
+    demoLead?: boolean | TenantSubscription$demoLeadArgs<ExtArgs>
+    _count?: boolean | TenantSubscriptionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type TenantSubscriptionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type TenantSubscriptionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $TenantSubscriptionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TenantSubscription"
+    objects: {
+      branches: Prisma.$BranchPayload<ExtArgs>[]
+      users: Prisma.$UserPayload<ExtArgs>[]
+      demoLead: Prisma.$DemoLeadPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      tenantId: string
+      businessName: string
+      contactEmail: string
+      contactPhone: string | null
+      tier: $Enums.SubscriptionTier
+      status: $Enums.SubscriptionStatus
+      isDemo: boolean
+      trialStartedAt: Date
+      trialExpiresAt: Date | null
+      licensedUntil: Date | null
+      licenseKey: string | null
+      maxBranches: number
+      maxInvoicesPerDay: number | null
+      canExportData: boolean
+      enableRFIDLive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["tenantSubscription"]>
+    composites: {}
+  }
+
+  type TenantSubscriptionGetPayload<S extends boolean | null | undefined | TenantSubscriptionDefaultArgs> = $Result.GetResult<Prisma.$TenantSubscriptionPayload, S>
+
+  type TenantSubscriptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TenantSubscriptionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TenantSubscriptionCountAggregateInputType | true
+    }
+
+  export interface TenantSubscriptionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TenantSubscription'], meta: { name: 'TenantSubscription' } }
+    /**
+     * Find zero or one TenantSubscription that matches the filter.
+     * @param {TenantSubscriptionFindUniqueArgs} args - Arguments to find a TenantSubscription
+     * @example
+     * // Get one TenantSubscription
+     * const tenantSubscription = await prisma.tenantSubscription.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TenantSubscriptionFindUniqueArgs>(args: SelectSubset<T, TenantSubscriptionFindUniqueArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TenantSubscription that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TenantSubscriptionFindUniqueOrThrowArgs} args - Arguments to find a TenantSubscription
+     * @example
+     * // Get one TenantSubscription
+     * const tenantSubscription = await prisma.tenantSubscription.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TenantSubscriptionFindUniqueOrThrowArgs>(args: SelectSubset<T, TenantSubscriptionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TenantSubscription that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantSubscriptionFindFirstArgs} args - Arguments to find a TenantSubscription
+     * @example
+     * // Get one TenantSubscription
+     * const tenantSubscription = await prisma.tenantSubscription.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TenantSubscriptionFindFirstArgs>(args?: SelectSubset<T, TenantSubscriptionFindFirstArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TenantSubscription that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantSubscriptionFindFirstOrThrowArgs} args - Arguments to find a TenantSubscription
+     * @example
+     * // Get one TenantSubscription
+     * const tenantSubscription = await prisma.tenantSubscription.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TenantSubscriptionFindFirstOrThrowArgs>(args?: SelectSubset<T, TenantSubscriptionFindFirstOrThrowArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TenantSubscriptions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantSubscriptionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TenantSubscriptions
+     * const tenantSubscriptions = await prisma.tenantSubscription.findMany()
+     * 
+     * // Get first 10 TenantSubscriptions
+     * const tenantSubscriptions = await prisma.tenantSubscription.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const tenantSubscriptionWithIdOnly = await prisma.tenantSubscription.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TenantSubscriptionFindManyArgs>(args?: SelectSubset<T, TenantSubscriptionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TenantSubscription.
+     * @param {TenantSubscriptionCreateArgs} args - Arguments to create a TenantSubscription.
+     * @example
+     * // Create one TenantSubscription
+     * const TenantSubscription = await prisma.tenantSubscription.create({
+     *   data: {
+     *     // ... data to create a TenantSubscription
+     *   }
+     * })
+     * 
+     */
+    create<T extends TenantSubscriptionCreateArgs>(args: SelectSubset<T, TenantSubscriptionCreateArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TenantSubscriptions.
+     * @param {TenantSubscriptionCreateManyArgs} args - Arguments to create many TenantSubscriptions.
+     * @example
+     * // Create many TenantSubscriptions
+     * const tenantSubscription = await prisma.tenantSubscription.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TenantSubscriptionCreateManyArgs>(args?: SelectSubset<T, TenantSubscriptionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TenantSubscriptions and returns the data saved in the database.
+     * @param {TenantSubscriptionCreateManyAndReturnArgs} args - Arguments to create many TenantSubscriptions.
+     * @example
+     * // Create many TenantSubscriptions
+     * const tenantSubscription = await prisma.tenantSubscription.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TenantSubscriptions and only return the `id`
+     * const tenantSubscriptionWithIdOnly = await prisma.tenantSubscription.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TenantSubscriptionCreateManyAndReturnArgs>(args?: SelectSubset<T, TenantSubscriptionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TenantSubscription.
+     * @param {TenantSubscriptionDeleteArgs} args - Arguments to delete one TenantSubscription.
+     * @example
+     * // Delete one TenantSubscription
+     * const TenantSubscription = await prisma.tenantSubscription.delete({
+     *   where: {
+     *     // ... filter to delete one TenantSubscription
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TenantSubscriptionDeleteArgs>(args: SelectSubset<T, TenantSubscriptionDeleteArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TenantSubscription.
+     * @param {TenantSubscriptionUpdateArgs} args - Arguments to update one TenantSubscription.
+     * @example
+     * // Update one TenantSubscription
+     * const tenantSubscription = await prisma.tenantSubscription.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TenantSubscriptionUpdateArgs>(args: SelectSubset<T, TenantSubscriptionUpdateArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TenantSubscriptions.
+     * @param {TenantSubscriptionDeleteManyArgs} args - Arguments to filter TenantSubscriptions to delete.
+     * @example
+     * // Delete a few TenantSubscriptions
+     * const { count } = await prisma.tenantSubscription.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TenantSubscriptionDeleteManyArgs>(args?: SelectSubset<T, TenantSubscriptionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TenantSubscriptions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantSubscriptionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TenantSubscriptions
+     * const tenantSubscription = await prisma.tenantSubscription.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TenantSubscriptionUpdateManyArgs>(args: SelectSubset<T, TenantSubscriptionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TenantSubscriptions and returns the data updated in the database.
+     * @param {TenantSubscriptionUpdateManyAndReturnArgs} args - Arguments to update many TenantSubscriptions.
+     * @example
+     * // Update many TenantSubscriptions
+     * const tenantSubscription = await prisma.tenantSubscription.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TenantSubscriptions and only return the `id`
+     * const tenantSubscriptionWithIdOnly = await prisma.tenantSubscription.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TenantSubscriptionUpdateManyAndReturnArgs>(args: SelectSubset<T, TenantSubscriptionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TenantSubscription.
+     * @param {TenantSubscriptionUpsertArgs} args - Arguments to update or create a TenantSubscription.
+     * @example
+     * // Update or create a TenantSubscription
+     * const tenantSubscription = await prisma.tenantSubscription.upsert({
+     *   create: {
+     *     // ... data to create a TenantSubscription
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TenantSubscription we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TenantSubscriptionUpsertArgs>(args: SelectSubset<T, TenantSubscriptionUpsertArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TenantSubscriptions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantSubscriptionCountArgs} args - Arguments to filter TenantSubscriptions to count.
+     * @example
+     * // Count the number of TenantSubscriptions
+     * const count = await prisma.tenantSubscription.count({
+     *   where: {
+     *     // ... the filter for the TenantSubscriptions we want to count
+     *   }
+     * })
+    **/
+    count<T extends TenantSubscriptionCountArgs>(
+      args?: Subset<T, TenantSubscriptionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TenantSubscriptionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TenantSubscription.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantSubscriptionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TenantSubscriptionAggregateArgs>(args: Subset<T, TenantSubscriptionAggregateArgs>): Prisma.PrismaPromise<GetTenantSubscriptionAggregateType<T>>
+
+    /**
+     * Group by TenantSubscription.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantSubscriptionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TenantSubscriptionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TenantSubscriptionGroupByArgs['orderBy'] }
+        : { orderBy?: TenantSubscriptionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TenantSubscriptionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTenantSubscriptionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TenantSubscription model
+   */
+  readonly fields: TenantSubscriptionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TenantSubscription.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TenantSubscriptionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    branches<T extends TenantSubscription$branchesArgs<ExtArgs> = {}>(args?: Subset<T, TenantSubscription$branchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    users<T extends TenantSubscription$usersArgs<ExtArgs> = {}>(args?: Subset<T, TenantSubscription$usersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    demoLead<T extends TenantSubscription$demoLeadArgs<ExtArgs> = {}>(args?: Subset<T, TenantSubscription$demoLeadArgs<ExtArgs>>): Prisma__DemoLeadClient<$Result.GetResult<Prisma.$DemoLeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TenantSubscription model
+   */
+  interface TenantSubscriptionFieldRefs {
+    readonly id: FieldRef<"TenantSubscription", 'Int'>
+    readonly tenantId: FieldRef<"TenantSubscription", 'String'>
+    readonly businessName: FieldRef<"TenantSubscription", 'String'>
+    readonly contactEmail: FieldRef<"TenantSubscription", 'String'>
+    readonly contactPhone: FieldRef<"TenantSubscription", 'String'>
+    readonly tier: FieldRef<"TenantSubscription", 'SubscriptionTier'>
+    readonly status: FieldRef<"TenantSubscription", 'SubscriptionStatus'>
+    readonly isDemo: FieldRef<"TenantSubscription", 'Boolean'>
+    readonly trialStartedAt: FieldRef<"TenantSubscription", 'DateTime'>
+    readonly trialExpiresAt: FieldRef<"TenantSubscription", 'DateTime'>
+    readonly licensedUntil: FieldRef<"TenantSubscription", 'DateTime'>
+    readonly licenseKey: FieldRef<"TenantSubscription", 'String'>
+    readonly maxBranches: FieldRef<"TenantSubscription", 'Int'>
+    readonly maxInvoicesPerDay: FieldRef<"TenantSubscription", 'Int'>
+    readonly canExportData: FieldRef<"TenantSubscription", 'Boolean'>
+    readonly enableRFIDLive: FieldRef<"TenantSubscription", 'Boolean'>
+    readonly createdAt: FieldRef<"TenantSubscription", 'DateTime'>
+    readonly updatedAt: FieldRef<"TenantSubscription", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TenantSubscription findUnique
+   */
+  export type TenantSubscriptionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    /**
+     * Filter, which TenantSubscription to fetch.
+     */
+    where: TenantSubscriptionWhereUniqueInput
+  }
+
+  /**
+   * TenantSubscription findUniqueOrThrow
+   */
+  export type TenantSubscriptionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    /**
+     * Filter, which TenantSubscription to fetch.
+     */
+    where: TenantSubscriptionWhereUniqueInput
+  }
+
+  /**
+   * TenantSubscription findFirst
+   */
+  export type TenantSubscriptionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    /**
+     * Filter, which TenantSubscription to fetch.
+     */
+    where?: TenantSubscriptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TenantSubscriptions to fetch.
+     */
+    orderBy?: TenantSubscriptionOrderByWithRelationInput | TenantSubscriptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TenantSubscriptions.
+     */
+    cursor?: TenantSubscriptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TenantSubscriptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TenantSubscriptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TenantSubscriptions.
+     */
+    distinct?: TenantSubscriptionScalarFieldEnum | TenantSubscriptionScalarFieldEnum[]
+  }
+
+  /**
+   * TenantSubscription findFirstOrThrow
+   */
+  export type TenantSubscriptionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    /**
+     * Filter, which TenantSubscription to fetch.
+     */
+    where?: TenantSubscriptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TenantSubscriptions to fetch.
+     */
+    orderBy?: TenantSubscriptionOrderByWithRelationInput | TenantSubscriptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TenantSubscriptions.
+     */
+    cursor?: TenantSubscriptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TenantSubscriptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TenantSubscriptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TenantSubscriptions.
+     */
+    distinct?: TenantSubscriptionScalarFieldEnum | TenantSubscriptionScalarFieldEnum[]
+  }
+
+  /**
+   * TenantSubscription findMany
+   */
+  export type TenantSubscriptionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    /**
+     * Filter, which TenantSubscriptions to fetch.
+     */
+    where?: TenantSubscriptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TenantSubscriptions to fetch.
+     */
+    orderBy?: TenantSubscriptionOrderByWithRelationInput | TenantSubscriptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TenantSubscriptions.
+     */
+    cursor?: TenantSubscriptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TenantSubscriptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TenantSubscriptions.
+     */
+    skip?: number
+    distinct?: TenantSubscriptionScalarFieldEnum | TenantSubscriptionScalarFieldEnum[]
+  }
+
+  /**
+   * TenantSubscription create
+   */
+  export type TenantSubscriptionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TenantSubscription.
+     */
+    data: XOR<TenantSubscriptionCreateInput, TenantSubscriptionUncheckedCreateInput>
+  }
+
+  /**
+   * TenantSubscription createMany
+   */
+  export type TenantSubscriptionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TenantSubscriptions.
+     */
+    data: TenantSubscriptionCreateManyInput | TenantSubscriptionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TenantSubscription createManyAndReturn
+   */
+  export type TenantSubscriptionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * The data used to create many TenantSubscriptions.
+     */
+    data: TenantSubscriptionCreateManyInput | TenantSubscriptionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TenantSubscription update
+   */
+  export type TenantSubscriptionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TenantSubscription.
+     */
+    data: XOR<TenantSubscriptionUpdateInput, TenantSubscriptionUncheckedUpdateInput>
+    /**
+     * Choose, which TenantSubscription to update.
+     */
+    where: TenantSubscriptionWhereUniqueInput
+  }
+
+  /**
+   * TenantSubscription updateMany
+   */
+  export type TenantSubscriptionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TenantSubscriptions.
+     */
+    data: XOR<TenantSubscriptionUpdateManyMutationInput, TenantSubscriptionUncheckedUpdateManyInput>
+    /**
+     * Filter which TenantSubscriptions to update
+     */
+    where?: TenantSubscriptionWhereInput
+    /**
+     * Limit how many TenantSubscriptions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TenantSubscription updateManyAndReturn
+   */
+  export type TenantSubscriptionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * The data used to update TenantSubscriptions.
+     */
+    data: XOR<TenantSubscriptionUpdateManyMutationInput, TenantSubscriptionUncheckedUpdateManyInput>
+    /**
+     * Filter which TenantSubscriptions to update
+     */
+    where?: TenantSubscriptionWhereInput
+    /**
+     * Limit how many TenantSubscriptions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TenantSubscription upsert
+   */
+  export type TenantSubscriptionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TenantSubscription to update in case it exists.
+     */
+    where: TenantSubscriptionWhereUniqueInput
+    /**
+     * In case the TenantSubscription found by the `where` argument doesn't exist, create a new TenantSubscription with this data.
+     */
+    create: XOR<TenantSubscriptionCreateInput, TenantSubscriptionUncheckedCreateInput>
+    /**
+     * In case the TenantSubscription was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TenantSubscriptionUpdateInput, TenantSubscriptionUncheckedUpdateInput>
+  }
+
+  /**
+   * TenantSubscription delete
+   */
+  export type TenantSubscriptionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    /**
+     * Filter which TenantSubscription to delete.
+     */
+    where: TenantSubscriptionWhereUniqueInput
+  }
+
+  /**
+   * TenantSubscription deleteMany
+   */
+  export type TenantSubscriptionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TenantSubscriptions to delete
+     */
+    where?: TenantSubscriptionWhereInput
+    /**
+     * Limit how many TenantSubscriptions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TenantSubscription.branches
+   */
+  export type TenantSubscription$branchesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Branch
+     */
+    select?: BranchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Branch
+     */
+    omit?: BranchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BranchInclude<ExtArgs> | null
+    where?: BranchWhereInput
+    orderBy?: BranchOrderByWithRelationInput | BranchOrderByWithRelationInput[]
+    cursor?: BranchWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BranchScalarFieldEnum | BranchScalarFieldEnum[]
+  }
+
+  /**
+   * TenantSubscription.users
+   */
+  export type TenantSubscription$usersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
+    cursor?: UserWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
+  }
+
+  /**
+   * TenantSubscription.demoLead
+   */
+  export type TenantSubscription$demoLeadArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemoLead
+     */
+    select?: DemoLeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemoLead
+     */
+    omit?: DemoLeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DemoLeadInclude<ExtArgs> | null
+    where?: DemoLeadWhereInput
+  }
+
+  /**
+   * TenantSubscription without action
+   */
+  export type TenantSubscriptionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DemoLead
+   */
+
+  export type AggregateDemoLead = {
+    _count: DemoLeadCountAggregateOutputType | null
+    _avg: DemoLeadAvgAggregateOutputType | null
+    _sum: DemoLeadSumAggregateOutputType | null
+    _min: DemoLeadMinAggregateOutputType | null
+    _max: DemoLeadMaxAggregateOutputType | null
+  }
+
+  export type DemoLeadAvgAggregateOutputType = {
+    id: number | null
+    tenantSubscriptionId: number | null
+  }
+
+  export type DemoLeadSumAggregateOutputType = {
+    id: number | null
+    tenantSubscriptionId: number | null
+  }
+
+  export type DemoLeadMinAggregateOutputType = {
+    id: number | null
+    name: string | null
+    email: string | null
+    shopName: string | null
+    phone: string | null
+    source: string | null
+    isConvertedToPaid: boolean | null
+    convertedAt: Date | null
+    tenantSubscriptionId: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DemoLeadMaxAggregateOutputType = {
+    id: number | null
+    name: string | null
+    email: string | null
+    shopName: string | null
+    phone: string | null
+    source: string | null
+    isConvertedToPaid: boolean | null
+    convertedAt: Date | null
+    tenantSubscriptionId: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DemoLeadCountAggregateOutputType = {
+    id: number
+    name: number
+    email: number
+    shopName: number
+    phone: number
+    source: number
+    isConvertedToPaid: number
+    convertedAt: number
+    tenantSubscriptionId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type DemoLeadAvgAggregateInputType = {
+    id?: true
+    tenantSubscriptionId?: true
+  }
+
+  export type DemoLeadSumAggregateInputType = {
+    id?: true
+    tenantSubscriptionId?: true
+  }
+
+  export type DemoLeadMinAggregateInputType = {
+    id?: true
+    name?: true
+    email?: true
+    shopName?: true
+    phone?: true
+    source?: true
+    isConvertedToPaid?: true
+    convertedAt?: true
+    tenantSubscriptionId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DemoLeadMaxAggregateInputType = {
+    id?: true
+    name?: true
+    email?: true
+    shopName?: true
+    phone?: true
+    source?: true
+    isConvertedToPaid?: true
+    convertedAt?: true
+    tenantSubscriptionId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DemoLeadCountAggregateInputType = {
+    id?: true
+    name?: true
+    email?: true
+    shopName?: true
+    phone?: true
+    source?: true
+    isConvertedToPaid?: true
+    convertedAt?: true
+    tenantSubscriptionId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type DemoLeadAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DemoLead to aggregate.
+     */
+    where?: DemoLeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DemoLeads to fetch.
+     */
+    orderBy?: DemoLeadOrderByWithRelationInput | DemoLeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DemoLeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DemoLeads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DemoLeads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DemoLeads
+    **/
+    _count?: true | DemoLeadCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DemoLeadAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DemoLeadSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DemoLeadMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DemoLeadMaxAggregateInputType
+  }
+
+  export type GetDemoLeadAggregateType<T extends DemoLeadAggregateArgs> = {
+        [P in keyof T & keyof AggregateDemoLead]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDemoLead[P]>
+      : GetScalarType<T[P], AggregateDemoLead[P]>
+  }
+
+
+
+
+  export type DemoLeadGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DemoLeadWhereInput
+    orderBy?: DemoLeadOrderByWithAggregationInput | DemoLeadOrderByWithAggregationInput[]
+    by: DemoLeadScalarFieldEnum[] | DemoLeadScalarFieldEnum
+    having?: DemoLeadScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DemoLeadCountAggregateInputType | true
+    _avg?: DemoLeadAvgAggregateInputType
+    _sum?: DemoLeadSumAggregateInputType
+    _min?: DemoLeadMinAggregateInputType
+    _max?: DemoLeadMaxAggregateInputType
+  }
+
+  export type DemoLeadGroupByOutputType = {
+    id: number
+    name: string
+    email: string
+    shopName: string
+    phone: string | null
+    source: string
+    isConvertedToPaid: boolean
+    convertedAt: Date | null
+    tenantSubscriptionId: number | null
+    createdAt: Date
+    updatedAt: Date
+    _count: DemoLeadCountAggregateOutputType | null
+    _avg: DemoLeadAvgAggregateOutputType | null
+    _sum: DemoLeadSumAggregateOutputType | null
+    _min: DemoLeadMinAggregateOutputType | null
+    _max: DemoLeadMaxAggregateOutputType | null
+  }
+
+  type GetDemoLeadGroupByPayload<T extends DemoLeadGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DemoLeadGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DemoLeadGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DemoLeadGroupByOutputType[P]>
+            : GetScalarType<T[P], DemoLeadGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DemoLeadSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    email?: boolean
+    shopName?: boolean
+    phone?: boolean
+    source?: boolean
+    isConvertedToPaid?: boolean
+    convertedAt?: boolean
+    tenantSubscriptionId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    tenantSubscription?: boolean | DemoLead$tenantSubscriptionArgs<ExtArgs>
+  }, ExtArgs["result"]["demoLead"]>
+
+  export type DemoLeadSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    email?: boolean
+    shopName?: boolean
+    phone?: boolean
+    source?: boolean
+    isConvertedToPaid?: boolean
+    convertedAt?: boolean
+    tenantSubscriptionId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    tenantSubscription?: boolean | DemoLead$tenantSubscriptionArgs<ExtArgs>
+  }, ExtArgs["result"]["demoLead"]>
+
+  export type DemoLeadSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    email?: boolean
+    shopName?: boolean
+    phone?: boolean
+    source?: boolean
+    isConvertedToPaid?: boolean
+    convertedAt?: boolean
+    tenantSubscriptionId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    tenantSubscription?: boolean | DemoLead$tenantSubscriptionArgs<ExtArgs>
+  }, ExtArgs["result"]["demoLead"]>
+
+  export type DemoLeadSelectScalar = {
+    id?: boolean
+    name?: boolean
+    email?: boolean
+    shopName?: boolean
+    phone?: boolean
+    source?: boolean
+    isConvertedToPaid?: boolean
+    convertedAt?: boolean
+    tenantSubscriptionId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type DemoLeadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "shopName" | "phone" | "source" | "isConvertedToPaid" | "convertedAt" | "tenantSubscriptionId" | "createdAt" | "updatedAt", ExtArgs["result"]["demoLead"]>
+  export type DemoLeadInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenantSubscription?: boolean | DemoLead$tenantSubscriptionArgs<ExtArgs>
+  }
+  export type DemoLeadIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenantSubscription?: boolean | DemoLead$tenantSubscriptionArgs<ExtArgs>
+  }
+  export type DemoLeadIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenantSubscription?: boolean | DemoLead$tenantSubscriptionArgs<ExtArgs>
+  }
+
+  export type $DemoLeadPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DemoLead"
+    objects: {
+      tenantSubscription: Prisma.$TenantSubscriptionPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      name: string
+      email: string
+      shopName: string
+      phone: string | null
+      source: string
+      isConvertedToPaid: boolean
+      convertedAt: Date | null
+      tenantSubscriptionId: number | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["demoLead"]>
+    composites: {}
+  }
+
+  type DemoLeadGetPayload<S extends boolean | null | undefined | DemoLeadDefaultArgs> = $Result.GetResult<Prisma.$DemoLeadPayload, S>
+
+  type DemoLeadCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DemoLeadFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DemoLeadCountAggregateInputType | true
+    }
+
+  export interface DemoLeadDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DemoLead'], meta: { name: 'DemoLead' } }
+    /**
+     * Find zero or one DemoLead that matches the filter.
+     * @param {DemoLeadFindUniqueArgs} args - Arguments to find a DemoLead
+     * @example
+     * // Get one DemoLead
+     * const demoLead = await prisma.demoLead.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DemoLeadFindUniqueArgs>(args: SelectSubset<T, DemoLeadFindUniqueArgs<ExtArgs>>): Prisma__DemoLeadClient<$Result.GetResult<Prisma.$DemoLeadPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DemoLead that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DemoLeadFindUniqueOrThrowArgs} args - Arguments to find a DemoLead
+     * @example
+     * // Get one DemoLead
+     * const demoLead = await prisma.demoLead.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DemoLeadFindUniqueOrThrowArgs>(args: SelectSubset<T, DemoLeadFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DemoLeadClient<$Result.GetResult<Prisma.$DemoLeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DemoLead that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DemoLeadFindFirstArgs} args - Arguments to find a DemoLead
+     * @example
+     * // Get one DemoLead
+     * const demoLead = await prisma.demoLead.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DemoLeadFindFirstArgs>(args?: SelectSubset<T, DemoLeadFindFirstArgs<ExtArgs>>): Prisma__DemoLeadClient<$Result.GetResult<Prisma.$DemoLeadPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DemoLead that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DemoLeadFindFirstOrThrowArgs} args - Arguments to find a DemoLead
+     * @example
+     * // Get one DemoLead
+     * const demoLead = await prisma.demoLead.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DemoLeadFindFirstOrThrowArgs>(args?: SelectSubset<T, DemoLeadFindFirstOrThrowArgs<ExtArgs>>): Prisma__DemoLeadClient<$Result.GetResult<Prisma.$DemoLeadPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DemoLeads that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DemoLeadFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DemoLeads
+     * const demoLeads = await prisma.demoLead.findMany()
+     * 
+     * // Get first 10 DemoLeads
+     * const demoLeads = await prisma.demoLead.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const demoLeadWithIdOnly = await prisma.demoLead.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DemoLeadFindManyArgs>(args?: SelectSubset<T, DemoLeadFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DemoLeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DemoLead.
+     * @param {DemoLeadCreateArgs} args - Arguments to create a DemoLead.
+     * @example
+     * // Create one DemoLead
+     * const DemoLead = await prisma.demoLead.create({
+     *   data: {
+     *     // ... data to create a DemoLead
+     *   }
+     * })
+     * 
+     */
+    create<T extends DemoLeadCreateArgs>(args: SelectSubset<T, DemoLeadCreateArgs<ExtArgs>>): Prisma__DemoLeadClient<$Result.GetResult<Prisma.$DemoLeadPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DemoLeads.
+     * @param {DemoLeadCreateManyArgs} args - Arguments to create many DemoLeads.
+     * @example
+     * // Create many DemoLeads
+     * const demoLead = await prisma.demoLead.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DemoLeadCreateManyArgs>(args?: SelectSubset<T, DemoLeadCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DemoLeads and returns the data saved in the database.
+     * @param {DemoLeadCreateManyAndReturnArgs} args - Arguments to create many DemoLeads.
+     * @example
+     * // Create many DemoLeads
+     * const demoLead = await prisma.demoLead.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DemoLeads and only return the `id`
+     * const demoLeadWithIdOnly = await prisma.demoLead.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DemoLeadCreateManyAndReturnArgs>(args?: SelectSubset<T, DemoLeadCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DemoLeadPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a DemoLead.
+     * @param {DemoLeadDeleteArgs} args - Arguments to delete one DemoLead.
+     * @example
+     * // Delete one DemoLead
+     * const DemoLead = await prisma.demoLead.delete({
+     *   where: {
+     *     // ... filter to delete one DemoLead
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DemoLeadDeleteArgs>(args: SelectSubset<T, DemoLeadDeleteArgs<ExtArgs>>): Prisma__DemoLeadClient<$Result.GetResult<Prisma.$DemoLeadPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DemoLead.
+     * @param {DemoLeadUpdateArgs} args - Arguments to update one DemoLead.
+     * @example
+     * // Update one DemoLead
+     * const demoLead = await prisma.demoLead.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DemoLeadUpdateArgs>(args: SelectSubset<T, DemoLeadUpdateArgs<ExtArgs>>): Prisma__DemoLeadClient<$Result.GetResult<Prisma.$DemoLeadPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DemoLeads.
+     * @param {DemoLeadDeleteManyArgs} args - Arguments to filter DemoLeads to delete.
+     * @example
+     * // Delete a few DemoLeads
+     * const { count } = await prisma.demoLead.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DemoLeadDeleteManyArgs>(args?: SelectSubset<T, DemoLeadDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DemoLeads.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DemoLeadUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DemoLeads
+     * const demoLead = await prisma.demoLead.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DemoLeadUpdateManyArgs>(args: SelectSubset<T, DemoLeadUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DemoLeads and returns the data updated in the database.
+     * @param {DemoLeadUpdateManyAndReturnArgs} args - Arguments to update many DemoLeads.
+     * @example
+     * // Update many DemoLeads
+     * const demoLead = await prisma.demoLead.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more DemoLeads and only return the `id`
+     * const demoLeadWithIdOnly = await prisma.demoLead.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DemoLeadUpdateManyAndReturnArgs>(args: SelectSubset<T, DemoLeadUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DemoLeadPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one DemoLead.
+     * @param {DemoLeadUpsertArgs} args - Arguments to update or create a DemoLead.
+     * @example
+     * // Update or create a DemoLead
+     * const demoLead = await prisma.demoLead.upsert({
+     *   create: {
+     *     // ... data to create a DemoLead
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DemoLead we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DemoLeadUpsertArgs>(args: SelectSubset<T, DemoLeadUpsertArgs<ExtArgs>>): Prisma__DemoLeadClient<$Result.GetResult<Prisma.$DemoLeadPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DemoLeads.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DemoLeadCountArgs} args - Arguments to filter DemoLeads to count.
+     * @example
+     * // Count the number of DemoLeads
+     * const count = await prisma.demoLead.count({
+     *   where: {
+     *     // ... the filter for the DemoLeads we want to count
+     *   }
+     * })
+    **/
+    count<T extends DemoLeadCountArgs>(
+      args?: Subset<T, DemoLeadCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DemoLeadCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DemoLead.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DemoLeadAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DemoLeadAggregateArgs>(args: Subset<T, DemoLeadAggregateArgs>): Prisma.PrismaPromise<GetDemoLeadAggregateType<T>>
+
+    /**
+     * Group by DemoLead.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DemoLeadGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DemoLeadGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DemoLeadGroupByArgs['orderBy'] }
+        : { orderBy?: DemoLeadGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DemoLeadGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDemoLeadGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DemoLead model
+   */
+  readonly fields: DemoLeadFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DemoLead.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DemoLeadClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    tenantSubscription<T extends DemoLead$tenantSubscriptionArgs<ExtArgs> = {}>(args?: Subset<T, DemoLead$tenantSubscriptionArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DemoLead model
+   */
+  interface DemoLeadFieldRefs {
+    readonly id: FieldRef<"DemoLead", 'Int'>
+    readonly name: FieldRef<"DemoLead", 'String'>
+    readonly email: FieldRef<"DemoLead", 'String'>
+    readonly shopName: FieldRef<"DemoLead", 'String'>
+    readonly phone: FieldRef<"DemoLead", 'String'>
+    readonly source: FieldRef<"DemoLead", 'String'>
+    readonly isConvertedToPaid: FieldRef<"DemoLead", 'Boolean'>
+    readonly convertedAt: FieldRef<"DemoLead", 'DateTime'>
+    readonly tenantSubscriptionId: FieldRef<"DemoLead", 'Int'>
+    readonly createdAt: FieldRef<"DemoLead", 'DateTime'>
+    readonly updatedAt: FieldRef<"DemoLead", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DemoLead findUnique
+   */
+  export type DemoLeadFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemoLead
+     */
+    select?: DemoLeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemoLead
+     */
+    omit?: DemoLeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DemoLeadInclude<ExtArgs> | null
+    /**
+     * Filter, which DemoLead to fetch.
+     */
+    where: DemoLeadWhereUniqueInput
+  }
+
+  /**
+   * DemoLead findUniqueOrThrow
+   */
+  export type DemoLeadFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemoLead
+     */
+    select?: DemoLeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemoLead
+     */
+    omit?: DemoLeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DemoLeadInclude<ExtArgs> | null
+    /**
+     * Filter, which DemoLead to fetch.
+     */
+    where: DemoLeadWhereUniqueInput
+  }
+
+  /**
+   * DemoLead findFirst
+   */
+  export type DemoLeadFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemoLead
+     */
+    select?: DemoLeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemoLead
+     */
+    omit?: DemoLeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DemoLeadInclude<ExtArgs> | null
+    /**
+     * Filter, which DemoLead to fetch.
+     */
+    where?: DemoLeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DemoLeads to fetch.
+     */
+    orderBy?: DemoLeadOrderByWithRelationInput | DemoLeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DemoLeads.
+     */
+    cursor?: DemoLeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DemoLeads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DemoLeads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DemoLeads.
+     */
+    distinct?: DemoLeadScalarFieldEnum | DemoLeadScalarFieldEnum[]
+  }
+
+  /**
+   * DemoLead findFirstOrThrow
+   */
+  export type DemoLeadFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemoLead
+     */
+    select?: DemoLeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemoLead
+     */
+    omit?: DemoLeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DemoLeadInclude<ExtArgs> | null
+    /**
+     * Filter, which DemoLead to fetch.
+     */
+    where?: DemoLeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DemoLeads to fetch.
+     */
+    orderBy?: DemoLeadOrderByWithRelationInput | DemoLeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DemoLeads.
+     */
+    cursor?: DemoLeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DemoLeads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DemoLeads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DemoLeads.
+     */
+    distinct?: DemoLeadScalarFieldEnum | DemoLeadScalarFieldEnum[]
+  }
+
+  /**
+   * DemoLead findMany
+   */
+  export type DemoLeadFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemoLead
+     */
+    select?: DemoLeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemoLead
+     */
+    omit?: DemoLeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DemoLeadInclude<ExtArgs> | null
+    /**
+     * Filter, which DemoLeads to fetch.
+     */
+    where?: DemoLeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DemoLeads to fetch.
+     */
+    orderBy?: DemoLeadOrderByWithRelationInput | DemoLeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DemoLeads.
+     */
+    cursor?: DemoLeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DemoLeads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DemoLeads.
+     */
+    skip?: number
+    distinct?: DemoLeadScalarFieldEnum | DemoLeadScalarFieldEnum[]
+  }
+
+  /**
+   * DemoLead create
+   */
+  export type DemoLeadCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemoLead
+     */
+    select?: DemoLeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemoLead
+     */
+    omit?: DemoLeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DemoLeadInclude<ExtArgs> | null
+    /**
+     * The data needed to create a DemoLead.
+     */
+    data: XOR<DemoLeadCreateInput, DemoLeadUncheckedCreateInput>
+  }
+
+  /**
+   * DemoLead createMany
+   */
+  export type DemoLeadCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DemoLeads.
+     */
+    data: DemoLeadCreateManyInput | DemoLeadCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DemoLead createManyAndReturn
+   */
+  export type DemoLeadCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemoLead
+     */
+    select?: DemoLeadSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemoLead
+     */
+    omit?: DemoLeadOmit<ExtArgs> | null
+    /**
+     * The data used to create many DemoLeads.
+     */
+    data: DemoLeadCreateManyInput | DemoLeadCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DemoLeadIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DemoLead update
+   */
+  export type DemoLeadUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemoLead
+     */
+    select?: DemoLeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemoLead
+     */
+    omit?: DemoLeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DemoLeadInclude<ExtArgs> | null
+    /**
+     * The data needed to update a DemoLead.
+     */
+    data: XOR<DemoLeadUpdateInput, DemoLeadUncheckedUpdateInput>
+    /**
+     * Choose, which DemoLead to update.
+     */
+    where: DemoLeadWhereUniqueInput
+  }
+
+  /**
+   * DemoLead updateMany
+   */
+  export type DemoLeadUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DemoLeads.
+     */
+    data: XOR<DemoLeadUpdateManyMutationInput, DemoLeadUncheckedUpdateManyInput>
+    /**
+     * Filter which DemoLeads to update
+     */
+    where?: DemoLeadWhereInput
+    /**
+     * Limit how many DemoLeads to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DemoLead updateManyAndReturn
+   */
+  export type DemoLeadUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemoLead
+     */
+    select?: DemoLeadSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemoLead
+     */
+    omit?: DemoLeadOmit<ExtArgs> | null
+    /**
+     * The data used to update DemoLeads.
+     */
+    data: XOR<DemoLeadUpdateManyMutationInput, DemoLeadUncheckedUpdateManyInput>
+    /**
+     * Filter which DemoLeads to update
+     */
+    where?: DemoLeadWhereInput
+    /**
+     * Limit how many DemoLeads to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DemoLeadIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DemoLead upsert
+   */
+  export type DemoLeadUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemoLead
+     */
+    select?: DemoLeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemoLead
+     */
+    omit?: DemoLeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DemoLeadInclude<ExtArgs> | null
+    /**
+     * The filter to search for the DemoLead to update in case it exists.
+     */
+    where: DemoLeadWhereUniqueInput
+    /**
+     * In case the DemoLead found by the `where` argument doesn't exist, create a new DemoLead with this data.
+     */
+    create: XOR<DemoLeadCreateInput, DemoLeadUncheckedCreateInput>
+    /**
+     * In case the DemoLead was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DemoLeadUpdateInput, DemoLeadUncheckedUpdateInput>
+  }
+
+  /**
+   * DemoLead delete
+   */
+  export type DemoLeadDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemoLead
+     */
+    select?: DemoLeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemoLead
+     */
+    omit?: DemoLeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DemoLeadInclude<ExtArgs> | null
+    /**
+     * Filter which DemoLead to delete.
+     */
+    where: DemoLeadWhereUniqueInput
+  }
+
+  /**
+   * DemoLead deleteMany
+   */
+  export type DemoLeadDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DemoLeads to delete
+     */
+    where?: DemoLeadWhereInput
+    /**
+     * Limit how many DemoLeads to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DemoLead.tenantSubscription
+   */
+  export type DemoLead$tenantSubscriptionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    where?: TenantSubscriptionWhereInput
+  }
+
+  /**
+   * DemoLead without action
+   */
+  export type DemoLeadDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemoLead
+     */
+    select?: DemoLeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemoLead
+     */
+    omit?: DemoLeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DemoLeadInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -188654,7 +191533,9 @@ export namespace Prisma {
     phone: 'phone',
     email: 'email',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    isDemoBranch: 'isDemoBranch',
+    tenantId: 'tenantId'
   };
 
   export type BranchScalarFieldEnum = (typeof BranchScalarFieldEnum)[keyof typeof BranchScalarFieldEnum]
@@ -188723,7 +191604,8 @@ export namespace Prisma {
     loginTimeStart: 'loginTimeStart',
     loginTimeEnd: 'loginTimeEnd',
     allowedIps: 'allowedIps',
-    maxFailedAttempts: 'maxFailedAttempts'
+    maxFailedAttempts: 'maxFailedAttempts',
+    tenantId: 'tenantId'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -191379,6 +194261,47 @@ export namespace Prisma {
   export type PurchaseDocumentScalarFieldEnum = (typeof PurchaseDocumentScalarFieldEnum)[keyof typeof PurchaseDocumentScalarFieldEnum]
 
 
+  export const TenantSubscriptionScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    businessName: 'businessName',
+    contactEmail: 'contactEmail',
+    contactPhone: 'contactPhone',
+    tier: 'tier',
+    status: 'status',
+    isDemo: 'isDemo',
+    trialStartedAt: 'trialStartedAt',
+    trialExpiresAt: 'trialExpiresAt',
+    licensedUntil: 'licensedUntil',
+    licenseKey: 'licenseKey',
+    maxBranches: 'maxBranches',
+    maxInvoicesPerDay: 'maxInvoicesPerDay',
+    canExportData: 'canExportData',
+    enableRFIDLive: 'enableRFIDLive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TenantSubscriptionScalarFieldEnum = (typeof TenantSubscriptionScalarFieldEnum)[keyof typeof TenantSubscriptionScalarFieldEnum]
+
+
+  export const DemoLeadScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    email: 'email',
+    shopName: 'shopName',
+    phone: 'phone',
+    source: 'source',
+    isConvertedToPaid: 'isConvertedToPaid',
+    convertedAt: 'convertedAt',
+    tenantSubscriptionId: 'tenantSubscriptionId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type DemoLeadScalarFieldEnum = (typeof DemoLeadScalarFieldEnum)[keyof typeof DemoLeadScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -191410,6 +194333,14 @@ export namespace Prisma {
   export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
+  export const NullsOrder: {
+    first: 'first',
+    last: 'last'
+  };
+
+  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
   export const JsonNullValueFilter: {
     DbNull: typeof DbNull,
     JsonNull: typeof JsonNull,
@@ -191417,14 +194348,6 @@ export namespace Prisma {
   };
 
   export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
-
-
-  export const NullsOrder: {
-    first: 'first',
-    last: 'last'
-  };
-
-  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
   /**
@@ -191471,6 +194394,13 @@ export namespace Prisma {
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -191527,13 +194457,6 @@ export namespace Prisma {
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -192683,6 +195606,34 @@ export namespace Prisma {
    */
   export type ListEnumDocumentVerificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentVerificationStatus[]'>
     
+
+
+  /**
+   * Reference to a field of type 'SubscriptionTier'
+   */
+  export type EnumSubscriptionTierFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubscriptionTier'>
+    
+
+
+  /**
+   * Reference to a field of type 'SubscriptionTier[]'
+   */
+  export type ListEnumSubscriptionTierFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubscriptionTier[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'SubscriptionStatus'
+   */
+  export type EnumSubscriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubscriptionStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'SubscriptionStatus[]'
+   */
+  export type ListEnumSubscriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubscriptionStatus[]'>
+    
   /**
    * Deep Input Types
    */
@@ -192703,6 +195654,8 @@ export namespace Prisma {
     email?: StringFilter<"Branch"> | string
     createdAt?: DateTimeFilter<"Branch"> | Date | string
     updatedAt?: DateTimeFilter<"Branch"> | Date | string
+    isDemoBranch?: BoolFilter<"Branch"> | boolean
+    tenantId?: StringNullableFilter<"Branch"> | string | null
     DraftInvoice?: DraftInvoiceListRelationFilter
     BookingAdvance?: BookingAdvanceListRelationFilter
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferListRelationFilter
@@ -192751,6 +195704,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordListRelationFilter
     purchaseGSTPeriods?: PurchaseGSTPeriodListRelationFilter
     verificationRequests?: VerificationRequestListRelationFilter
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
   }
 
   export type BranchOrderByWithRelationInput = {
@@ -192765,6 +195719,8 @@ export namespace Prisma {
     email?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    isDemoBranch?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     DraftInvoice?: DraftInvoiceOrderByRelationAggregateInput
     BookingAdvance?: BookingAdvanceOrderByRelationAggregateInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferOrderByRelationAggregateInput
@@ -192813,6 +195769,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordOrderByRelationAggregateInput
     purchaseGSTPeriods?: PurchaseGSTPeriodOrderByRelationAggregateInput
     verificationRequests?: VerificationRequestOrderByRelationAggregateInput
+    tenant?: TenantSubscriptionOrderByWithRelationInput
   }
 
   export type BranchWhereUniqueInput = Prisma.AtLeast<{
@@ -192830,6 +195787,8 @@ export namespace Prisma {
     phone?: StringFilter<"Branch"> | string
     createdAt?: DateTimeFilter<"Branch"> | Date | string
     updatedAt?: DateTimeFilter<"Branch"> | Date | string
+    isDemoBranch?: BoolFilter<"Branch"> | boolean
+    tenantId?: StringNullableFilter<"Branch"> | string | null
     DraftInvoice?: DraftInvoiceListRelationFilter
     BookingAdvance?: BookingAdvanceListRelationFilter
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferListRelationFilter
@@ -192878,6 +195837,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordListRelationFilter
     purchaseGSTPeriods?: PurchaseGSTPeriodListRelationFilter
     verificationRequests?: VerificationRequestListRelationFilter
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
   }, "id" | "name" | "email">
 
   export type BranchOrderByWithAggregationInput = {
@@ -192892,6 +195852,8 @@ export namespace Prisma {
     email?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    isDemoBranch?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     _count?: BranchCountOrderByAggregateInput
     _avg?: BranchAvgOrderByAggregateInput
     _max?: BranchMaxOrderByAggregateInput
@@ -192914,6 +195876,8 @@ export namespace Prisma {
     email?: StringWithAggregatesFilter<"Branch"> | string
     createdAt?: DateTimeWithAggregatesFilter<"Branch"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Branch"> | Date | string
+    isDemoBranch?: BoolWithAggregatesFilter<"Branch"> | boolean
+    tenantId?: StringNullableWithAggregatesFilter<"Branch"> | string | null
   }
 
   export type BranchSettingsWhereInput = {
@@ -193097,6 +196061,7 @@ export namespace Prisma {
     loginTimeEnd?: StringNullableFilter<"User"> | string | null
     allowedIps?: StringNullableListFilter<"User">
     maxFailedAttempts?: IntFilter<"User"> | number
+    tenantId?: StringNullableFilter<"User"> | string | null
     role?: XOR<RoleNullableScalarRelationFilter, RoleWhereInput> | null
     BookingAdvance?: BookingAdvanceListRelationFilter
     BookingAuditLog?: BookingAuditLogListRelationFilter
@@ -193163,6 +196128,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteListRelationFilter
     gstPeriodsLocked?: PurchaseGSTPeriodListRelationFilter
     purchaseDocumentsUploaded?: PurchaseDocumentListRelationFilter
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
   }
 
   export type UserOrderByWithRelationInput = {
@@ -193201,6 +196167,7 @@ export namespace Prisma {
     loginTimeEnd?: SortOrderInput | SortOrder
     allowedIps?: SortOrder
     maxFailedAttempts?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     role?: RoleOrderByWithRelationInput
     BookingAdvance?: BookingAdvanceOrderByRelationAggregateInput
     BookingAuditLog?: BookingAuditLogOrderByRelationAggregateInput
@@ -193267,6 +196234,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteOrderByRelationAggregateInput
     gstPeriodsLocked?: PurchaseGSTPeriodOrderByRelationAggregateInput
     purchaseDocumentsUploaded?: PurchaseDocumentOrderByRelationAggregateInput
+    tenant?: TenantSubscriptionOrderByWithRelationInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -193308,6 +196276,7 @@ export namespace Prisma {
     loginTimeEnd?: StringNullableFilter<"User"> | string | null
     allowedIps?: StringNullableListFilter<"User">
     maxFailedAttempts?: IntFilter<"User"> | number
+    tenantId?: StringNullableFilter<"User"> | string | null
     role?: XOR<RoleNullableScalarRelationFilter, RoleWhereInput> | null
     BookingAdvance?: BookingAdvanceListRelationFilter
     BookingAuditLog?: BookingAuditLogListRelationFilter
@@ -193374,6 +196343,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteListRelationFilter
     gstPeriodsLocked?: PurchaseGSTPeriodListRelationFilter
     purchaseDocumentsUploaded?: PurchaseDocumentListRelationFilter
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
   }, "id" | "email" | "aadharNumber">
 
   export type UserOrderByWithAggregationInput = {
@@ -193412,6 +196382,7 @@ export namespace Prisma {
     loginTimeEnd?: SortOrderInput | SortOrder
     allowedIps?: SortOrder
     maxFailedAttempts?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -193458,6 +196429,7 @@ export namespace Prisma {
     loginTimeEnd?: StringNullableWithAggregatesFilter<"User"> | string | null
     allowedIps?: StringNullableListFilter<"User">
     maxFailedAttempts?: IntWithAggregatesFilter<"User"> | number
+    tenantId?: StringNullableWithAggregatesFilter<"User"> | string | null
   }
 
   export type TransactionWhereInput = {
@@ -207777,6 +210749,221 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"PurchaseDocument"> | Date | string
   }
 
+  export type TenantSubscriptionWhereInput = {
+    AND?: TenantSubscriptionWhereInput | TenantSubscriptionWhereInput[]
+    OR?: TenantSubscriptionWhereInput[]
+    NOT?: TenantSubscriptionWhereInput | TenantSubscriptionWhereInput[]
+    id?: IntFilter<"TenantSubscription"> | number
+    tenantId?: StringFilter<"TenantSubscription"> | string
+    businessName?: StringFilter<"TenantSubscription"> | string
+    contactEmail?: StringFilter<"TenantSubscription"> | string
+    contactPhone?: StringNullableFilter<"TenantSubscription"> | string | null
+    tier?: EnumSubscriptionTierFilter<"TenantSubscription"> | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFilter<"TenantSubscription"> | $Enums.SubscriptionStatus
+    isDemo?: BoolFilter<"TenantSubscription"> | boolean
+    trialStartedAt?: DateTimeFilter<"TenantSubscription"> | Date | string
+    trialExpiresAt?: DateTimeNullableFilter<"TenantSubscription"> | Date | string | null
+    licensedUntil?: DateTimeNullableFilter<"TenantSubscription"> | Date | string | null
+    licenseKey?: StringNullableFilter<"TenantSubscription"> | string | null
+    maxBranches?: IntFilter<"TenantSubscription"> | number
+    maxInvoicesPerDay?: IntNullableFilter<"TenantSubscription"> | number | null
+    canExportData?: BoolFilter<"TenantSubscription"> | boolean
+    enableRFIDLive?: BoolFilter<"TenantSubscription"> | boolean
+    createdAt?: DateTimeFilter<"TenantSubscription"> | Date | string
+    updatedAt?: DateTimeFilter<"TenantSubscription"> | Date | string
+    branches?: BranchListRelationFilter
+    users?: UserListRelationFilter
+    demoLead?: XOR<DemoLeadNullableScalarRelationFilter, DemoLeadWhereInput> | null
+  }
+
+  export type TenantSubscriptionOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    businessName?: SortOrder
+    contactEmail?: SortOrder
+    contactPhone?: SortOrderInput | SortOrder
+    tier?: SortOrder
+    status?: SortOrder
+    isDemo?: SortOrder
+    trialStartedAt?: SortOrder
+    trialExpiresAt?: SortOrderInput | SortOrder
+    licensedUntil?: SortOrderInput | SortOrder
+    licenseKey?: SortOrderInput | SortOrder
+    maxBranches?: SortOrder
+    maxInvoicesPerDay?: SortOrderInput | SortOrder
+    canExportData?: SortOrder
+    enableRFIDLive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    branches?: BranchOrderByRelationAggregateInput
+    users?: UserOrderByRelationAggregateInput
+    demoLead?: DemoLeadOrderByWithRelationInput
+  }
+
+  export type TenantSubscriptionWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    tenantId?: string
+    contactEmail?: string
+    licenseKey?: string
+    AND?: TenantSubscriptionWhereInput | TenantSubscriptionWhereInput[]
+    OR?: TenantSubscriptionWhereInput[]
+    NOT?: TenantSubscriptionWhereInput | TenantSubscriptionWhereInput[]
+    businessName?: StringFilter<"TenantSubscription"> | string
+    contactPhone?: StringNullableFilter<"TenantSubscription"> | string | null
+    tier?: EnumSubscriptionTierFilter<"TenantSubscription"> | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFilter<"TenantSubscription"> | $Enums.SubscriptionStatus
+    isDemo?: BoolFilter<"TenantSubscription"> | boolean
+    trialStartedAt?: DateTimeFilter<"TenantSubscription"> | Date | string
+    trialExpiresAt?: DateTimeNullableFilter<"TenantSubscription"> | Date | string | null
+    licensedUntil?: DateTimeNullableFilter<"TenantSubscription"> | Date | string | null
+    maxBranches?: IntFilter<"TenantSubscription"> | number
+    maxInvoicesPerDay?: IntNullableFilter<"TenantSubscription"> | number | null
+    canExportData?: BoolFilter<"TenantSubscription"> | boolean
+    enableRFIDLive?: BoolFilter<"TenantSubscription"> | boolean
+    createdAt?: DateTimeFilter<"TenantSubscription"> | Date | string
+    updatedAt?: DateTimeFilter<"TenantSubscription"> | Date | string
+    branches?: BranchListRelationFilter
+    users?: UserListRelationFilter
+    demoLead?: XOR<DemoLeadNullableScalarRelationFilter, DemoLeadWhereInput> | null
+  }, "id" | "tenantId" | "contactEmail" | "licenseKey">
+
+  export type TenantSubscriptionOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    businessName?: SortOrder
+    contactEmail?: SortOrder
+    contactPhone?: SortOrderInput | SortOrder
+    tier?: SortOrder
+    status?: SortOrder
+    isDemo?: SortOrder
+    trialStartedAt?: SortOrder
+    trialExpiresAt?: SortOrderInput | SortOrder
+    licensedUntil?: SortOrderInput | SortOrder
+    licenseKey?: SortOrderInput | SortOrder
+    maxBranches?: SortOrder
+    maxInvoicesPerDay?: SortOrderInput | SortOrder
+    canExportData?: SortOrder
+    enableRFIDLive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TenantSubscriptionCountOrderByAggregateInput
+    _avg?: TenantSubscriptionAvgOrderByAggregateInput
+    _max?: TenantSubscriptionMaxOrderByAggregateInput
+    _min?: TenantSubscriptionMinOrderByAggregateInput
+    _sum?: TenantSubscriptionSumOrderByAggregateInput
+  }
+
+  export type TenantSubscriptionScalarWhereWithAggregatesInput = {
+    AND?: TenantSubscriptionScalarWhereWithAggregatesInput | TenantSubscriptionScalarWhereWithAggregatesInput[]
+    OR?: TenantSubscriptionScalarWhereWithAggregatesInput[]
+    NOT?: TenantSubscriptionScalarWhereWithAggregatesInput | TenantSubscriptionScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"TenantSubscription"> | number
+    tenantId?: StringWithAggregatesFilter<"TenantSubscription"> | string
+    businessName?: StringWithAggregatesFilter<"TenantSubscription"> | string
+    contactEmail?: StringWithAggregatesFilter<"TenantSubscription"> | string
+    contactPhone?: StringNullableWithAggregatesFilter<"TenantSubscription"> | string | null
+    tier?: EnumSubscriptionTierWithAggregatesFilter<"TenantSubscription"> | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusWithAggregatesFilter<"TenantSubscription"> | $Enums.SubscriptionStatus
+    isDemo?: BoolWithAggregatesFilter<"TenantSubscription"> | boolean
+    trialStartedAt?: DateTimeWithAggregatesFilter<"TenantSubscription"> | Date | string
+    trialExpiresAt?: DateTimeNullableWithAggregatesFilter<"TenantSubscription"> | Date | string | null
+    licensedUntil?: DateTimeNullableWithAggregatesFilter<"TenantSubscription"> | Date | string | null
+    licenseKey?: StringNullableWithAggregatesFilter<"TenantSubscription"> | string | null
+    maxBranches?: IntWithAggregatesFilter<"TenantSubscription"> | number
+    maxInvoicesPerDay?: IntNullableWithAggregatesFilter<"TenantSubscription"> | number | null
+    canExportData?: BoolWithAggregatesFilter<"TenantSubscription"> | boolean
+    enableRFIDLive?: BoolWithAggregatesFilter<"TenantSubscription"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"TenantSubscription"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TenantSubscription"> | Date | string
+  }
+
+  export type DemoLeadWhereInput = {
+    AND?: DemoLeadWhereInput | DemoLeadWhereInput[]
+    OR?: DemoLeadWhereInput[]
+    NOT?: DemoLeadWhereInput | DemoLeadWhereInput[]
+    id?: IntFilter<"DemoLead"> | number
+    name?: StringFilter<"DemoLead"> | string
+    email?: StringFilter<"DemoLead"> | string
+    shopName?: StringFilter<"DemoLead"> | string
+    phone?: StringNullableFilter<"DemoLead"> | string | null
+    source?: StringFilter<"DemoLead"> | string
+    isConvertedToPaid?: BoolFilter<"DemoLead"> | boolean
+    convertedAt?: DateTimeNullableFilter<"DemoLead"> | Date | string | null
+    tenantSubscriptionId?: IntNullableFilter<"DemoLead"> | number | null
+    createdAt?: DateTimeFilter<"DemoLead"> | Date | string
+    updatedAt?: DateTimeFilter<"DemoLead"> | Date | string
+    tenantSubscription?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
+  }
+
+  export type DemoLeadOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    shopName?: SortOrder
+    phone?: SortOrderInput | SortOrder
+    source?: SortOrder
+    isConvertedToPaid?: SortOrder
+    convertedAt?: SortOrderInput | SortOrder
+    tenantSubscriptionId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    tenantSubscription?: TenantSubscriptionOrderByWithRelationInput
+  }
+
+  export type DemoLeadWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    email?: string
+    tenantSubscriptionId?: number
+    AND?: DemoLeadWhereInput | DemoLeadWhereInput[]
+    OR?: DemoLeadWhereInput[]
+    NOT?: DemoLeadWhereInput | DemoLeadWhereInput[]
+    name?: StringFilter<"DemoLead"> | string
+    shopName?: StringFilter<"DemoLead"> | string
+    phone?: StringNullableFilter<"DemoLead"> | string | null
+    source?: StringFilter<"DemoLead"> | string
+    isConvertedToPaid?: BoolFilter<"DemoLead"> | boolean
+    convertedAt?: DateTimeNullableFilter<"DemoLead"> | Date | string | null
+    createdAt?: DateTimeFilter<"DemoLead"> | Date | string
+    updatedAt?: DateTimeFilter<"DemoLead"> | Date | string
+    tenantSubscription?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
+  }, "id" | "email" | "tenantSubscriptionId">
+
+  export type DemoLeadOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    shopName?: SortOrder
+    phone?: SortOrderInput | SortOrder
+    source?: SortOrder
+    isConvertedToPaid?: SortOrder
+    convertedAt?: SortOrderInput | SortOrder
+    tenantSubscriptionId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: DemoLeadCountOrderByAggregateInput
+    _avg?: DemoLeadAvgOrderByAggregateInput
+    _max?: DemoLeadMaxOrderByAggregateInput
+    _min?: DemoLeadMinOrderByAggregateInput
+    _sum?: DemoLeadSumOrderByAggregateInput
+  }
+
+  export type DemoLeadScalarWhereWithAggregatesInput = {
+    AND?: DemoLeadScalarWhereWithAggregatesInput | DemoLeadScalarWhereWithAggregatesInput[]
+    OR?: DemoLeadScalarWhereWithAggregatesInput[]
+    NOT?: DemoLeadScalarWhereWithAggregatesInput | DemoLeadScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"DemoLead"> | number
+    name?: StringWithAggregatesFilter<"DemoLead"> | string
+    email?: StringWithAggregatesFilter<"DemoLead"> | string
+    shopName?: StringWithAggregatesFilter<"DemoLead"> | string
+    phone?: StringNullableWithAggregatesFilter<"DemoLead"> | string | null
+    source?: StringWithAggregatesFilter<"DemoLead"> | string
+    isConvertedToPaid?: BoolWithAggregatesFilter<"DemoLead"> | boolean
+    convertedAt?: DateTimeNullableWithAggregatesFilter<"DemoLead"> | Date | string | null
+    tenantSubscriptionId?: IntNullableWithAggregatesFilter<"DemoLead"> | number | null
+    createdAt?: DateTimeWithAggregatesFilter<"DemoLead"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"DemoLead"> | Date | string
+  }
+
   export type BranchCreateInput = {
     name: string
     address: string
@@ -207788,6 +210975,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -207836,6 +211024,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateInput = {
@@ -207850,6 +211039,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -207911,6 +211102,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -207959,6 +211151,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateInput = {
@@ -207973,6 +211166,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -208035,6 +211230,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
   }
 
   export type BranchUpdateManyMutationInput = {
@@ -208048,6 +211245,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type BranchUncheckedUpdateManyInput = {
@@ -208062,6 +211260,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type BranchSettingsCreateInput = {
@@ -208333,6 +211533,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -208371,6 +211572,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -208534,6 +211736,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -208572,6 +211775,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -208673,6 +211877,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
   }
 
   export type UserUpdateManyMutationInput = {
@@ -208745,6 +211950,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type TransactionCreateInput = {
@@ -224881,6 +228087,256 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type TenantSubscriptionCreateInput = {
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchCreateNestedManyWithoutTenantInput
+    users?: UserCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionUncheckedCreateInput = {
+    id?: number
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
+    users?: UserUncheckedCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadUncheckedCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionUpdateInput = {
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUpdateManyWithoutTenantNestedInput
+    users?: UserUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
+  export type TenantSubscriptionUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
+    users?: UserUncheckedUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUncheckedUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
+  export type TenantSubscriptionCreateManyInput = {
+    id?: number
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TenantSubscriptionUpdateManyMutationInput = {
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TenantSubscriptionUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DemoLeadCreateInput = {
+    name: string
+    email: string
+    shopName: string
+    phone?: string | null
+    source?: string
+    isConvertedToPaid?: boolean
+    convertedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tenantSubscription?: TenantSubscriptionCreateNestedOneWithoutDemoLeadInput
+  }
+
+  export type DemoLeadUncheckedCreateInput = {
+    id?: number
+    name: string
+    email: string
+    shopName: string
+    phone?: string | null
+    source?: string
+    isConvertedToPaid?: boolean
+    convertedAt?: Date | string | null
+    tenantSubscriptionId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DemoLeadUpdateInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    shopName?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: StringFieldUpdateOperationsInput | string
+    isConvertedToPaid?: BoolFieldUpdateOperationsInput | boolean
+    convertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenantSubscription?: TenantSubscriptionUpdateOneWithoutDemoLeadNestedInput
+  }
+
+  export type DemoLeadUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    shopName?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: StringFieldUpdateOperationsInput | string
+    isConvertedToPaid?: BoolFieldUpdateOperationsInput | boolean
+    convertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tenantSubscriptionId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DemoLeadCreateManyInput = {
+    id?: number
+    name: string
+    email: string
+    shopName: string
+    phone?: string | null
+    source?: string
+    isConvertedToPaid?: boolean
+    convertedAt?: Date | string | null
+    tenantSubscriptionId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DemoLeadUpdateManyMutationInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    shopName?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: StringFieldUpdateOperationsInput | string
+    isConvertedToPaid?: BoolFieldUpdateOperationsInput | boolean
+    convertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DemoLeadUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    shopName?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: StringFieldUpdateOperationsInput | string
+    isConvertedToPaid?: BoolFieldUpdateOperationsInput | boolean
+    convertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tenantSubscriptionId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -224916,6 +228372,26 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type DraftInvoiceListRelationFilter = {
@@ -225190,6 +228666,16 @@ export namespace Prisma {
     none?: VerificationRequestWhereInput
   }
 
+  export type TenantSubscriptionNullableScalarRelationFilter = {
+    is?: TenantSubscriptionWhereInput | null
+    isNot?: TenantSubscriptionWhereInput | null
+  }
+
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
   export type DraftInvoiceOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -225370,6 +228856,8 @@ export namespace Prisma {
     email?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    isDemoBranch?: SortOrder
+    tenantId?: SortOrder
   }
 
   export type BranchAvgOrderByAggregateInput = {
@@ -225388,6 +228876,8 @@ export namespace Prisma {
     email?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    isDemoBranch?: SortOrder
+    tenantId?: SortOrder
   }
 
   export type BranchMinOrderByAggregateInput = {
@@ -225402,6 +228892,8 @@ export namespace Prisma {
     email?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    isDemoBranch?: SortOrder
+    tenantId?: SortOrder
   }
 
   export type BranchSumOrderByAggregateInput = {
@@ -225456,7 +228948,15 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
-  export type StringNullableFilter<$PrismaModel = never> = {
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -225468,7 +228968,10 @@ export namespace Prisma {
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     mode?: QueryMode
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
   }
   export type JsonNullableFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -225497,11 +229000,6 @@ export namespace Prisma {
   export type BranchScalarRelationFilter = {
     is?: BranchWhereInput
     isNot?: BranchWhereInput
-  }
-
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
   }
 
   export type BranchSettingsCountOrderByAggregateInput = {
@@ -225586,24 +229084,6 @@ export namespace Prisma {
     id?: SortOrder
     branchId?: SortOrder
   }
-
-  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
-  }
   export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
@@ -225665,11 +229145,6 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
   export type DateTimeNullableFilter<$PrismaModel = never> = {
@@ -225974,6 +229449,7 @@ export namespace Prisma {
     loginTimeEnd?: SortOrder
     allowedIps?: SortOrder
     maxFailedAttempts?: SortOrder
+    tenantId?: SortOrder
   }
 
   export type UserAvgOrderByAggregateInput = {
@@ -226022,6 +229498,7 @@ export namespace Prisma {
     loginTimeStart?: SortOrder
     loginTimeEnd?: SortOrder
     maxFailedAttempts?: SortOrder
+    tenantId?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
@@ -226059,6 +229536,7 @@ export namespace Prisma {
     loginTimeStart?: SortOrder
     loginTimeEnd?: SortOrder
     maxFailedAttempts?: SortOrder
+    tenantId?: SortOrder
   }
 
   export type UserSumOrderByAggregateInput = {
@@ -226122,14 +229600,6 @@ export namespace Prisma {
     _sum?: NestedFloatNullableFilter<$PrismaModel>
     _min?: NestedFloatNullableFilter<$PrismaModel>
     _max?: NestedFloatNullableFilter<$PrismaModel>
-  }
-
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -237036,6 +240506,182 @@ export namespace Prisma {
     _max?: NestedEnumDocumentVerificationStatusFilter<$PrismaModel>
   }
 
+  export type EnumSubscriptionTierFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionTier | EnumSubscriptionTierFieldRefInput<$PrismaModel>
+    in?: $Enums.SubscriptionTier[] | ListEnumSubscriptionTierFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SubscriptionTier[] | ListEnumSubscriptionTierFieldRefInput<$PrismaModel>
+    not?: NestedEnumSubscriptionTierFilter<$PrismaModel> | $Enums.SubscriptionTier
+  }
+
+  export type EnumSubscriptionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionStatus | EnumSubscriptionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSubscriptionStatusFilter<$PrismaModel> | $Enums.SubscriptionStatus
+  }
+
+  export type BranchListRelationFilter = {
+    every?: BranchWhereInput
+    some?: BranchWhereInput
+    none?: BranchWhereInput
+  }
+
+  export type DemoLeadNullableScalarRelationFilter = {
+    is?: DemoLeadWhereInput | null
+    isNot?: DemoLeadWhereInput | null
+  }
+
+  export type BranchOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TenantSubscriptionCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    businessName?: SortOrder
+    contactEmail?: SortOrder
+    contactPhone?: SortOrder
+    tier?: SortOrder
+    status?: SortOrder
+    isDemo?: SortOrder
+    trialStartedAt?: SortOrder
+    trialExpiresAt?: SortOrder
+    licensedUntil?: SortOrder
+    licenseKey?: SortOrder
+    maxBranches?: SortOrder
+    maxInvoicesPerDay?: SortOrder
+    canExportData?: SortOrder
+    enableRFIDLive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TenantSubscriptionAvgOrderByAggregateInput = {
+    id?: SortOrder
+    maxBranches?: SortOrder
+    maxInvoicesPerDay?: SortOrder
+  }
+
+  export type TenantSubscriptionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    businessName?: SortOrder
+    contactEmail?: SortOrder
+    contactPhone?: SortOrder
+    tier?: SortOrder
+    status?: SortOrder
+    isDemo?: SortOrder
+    trialStartedAt?: SortOrder
+    trialExpiresAt?: SortOrder
+    licensedUntil?: SortOrder
+    licenseKey?: SortOrder
+    maxBranches?: SortOrder
+    maxInvoicesPerDay?: SortOrder
+    canExportData?: SortOrder
+    enableRFIDLive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TenantSubscriptionMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    businessName?: SortOrder
+    contactEmail?: SortOrder
+    contactPhone?: SortOrder
+    tier?: SortOrder
+    status?: SortOrder
+    isDemo?: SortOrder
+    trialStartedAt?: SortOrder
+    trialExpiresAt?: SortOrder
+    licensedUntil?: SortOrder
+    licenseKey?: SortOrder
+    maxBranches?: SortOrder
+    maxInvoicesPerDay?: SortOrder
+    canExportData?: SortOrder
+    enableRFIDLive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TenantSubscriptionSumOrderByAggregateInput = {
+    id?: SortOrder
+    maxBranches?: SortOrder
+    maxInvoicesPerDay?: SortOrder
+  }
+
+  export type EnumSubscriptionTierWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionTier | EnumSubscriptionTierFieldRefInput<$PrismaModel>
+    in?: $Enums.SubscriptionTier[] | ListEnumSubscriptionTierFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SubscriptionTier[] | ListEnumSubscriptionTierFieldRefInput<$PrismaModel>
+    not?: NestedEnumSubscriptionTierWithAggregatesFilter<$PrismaModel> | $Enums.SubscriptionTier
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSubscriptionTierFilter<$PrismaModel>
+    _max?: NestedEnumSubscriptionTierFilter<$PrismaModel>
+  }
+
+  export type EnumSubscriptionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionStatus | EnumSubscriptionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSubscriptionStatusWithAggregatesFilter<$PrismaModel> | $Enums.SubscriptionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSubscriptionStatusFilter<$PrismaModel>
+    _max?: NestedEnumSubscriptionStatusFilter<$PrismaModel>
+  }
+
+  export type DemoLeadCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    shopName?: SortOrder
+    phone?: SortOrder
+    source?: SortOrder
+    isConvertedToPaid?: SortOrder
+    convertedAt?: SortOrder
+    tenantSubscriptionId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DemoLeadAvgOrderByAggregateInput = {
+    id?: SortOrder
+    tenantSubscriptionId?: SortOrder
+  }
+
+  export type DemoLeadMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    shopName?: SortOrder
+    phone?: SortOrder
+    source?: SortOrder
+    isConvertedToPaid?: SortOrder
+    convertedAt?: SortOrder
+    tenantSubscriptionId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DemoLeadMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    shopName?: SortOrder
+    phone?: SortOrder
+    source?: SortOrder
+    isConvertedToPaid?: SortOrder
+    convertedAt?: SortOrder
+    tenantSubscriptionId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DemoLeadSumOrderByAggregateInput = {
+    id?: SortOrder
+    tenantSubscriptionId?: SortOrder
+  }
+
   export type DraftInvoiceCreateNestedManyWithoutBranchInput = {
     create?: XOR<DraftInvoiceCreateWithoutBranchInput, DraftInvoiceUncheckedCreateWithoutBranchInput> | DraftInvoiceCreateWithoutBranchInput[] | DraftInvoiceUncheckedCreateWithoutBranchInput[]
     connectOrCreate?: DraftInvoiceCreateOrConnectWithoutBranchInput | DraftInvoiceCreateOrConnectWithoutBranchInput[]
@@ -237366,6 +241012,12 @@ export namespace Prisma {
     connectOrCreate?: VerificationRequestCreateOrConnectWithoutBranchInput | VerificationRequestCreateOrConnectWithoutBranchInput[]
     createMany?: VerificationRequestCreateManyBranchInputEnvelope
     connect?: VerificationRequestWhereUniqueInput | VerificationRequestWhereUniqueInput[]
+  }
+
+  export type TenantSubscriptionCreateNestedOneWithoutBranchesInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutBranchesInput, TenantSubscriptionUncheckedCreateWithoutBranchesInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutBranchesInput
+    connect?: TenantSubscriptionWhereUniqueInput
   }
 
   export type DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput = {
@@ -237706,6 +241358,10 @@ export namespace Prisma {
 
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
   }
 
   export type DraftInvoiceUpdateManyWithoutBranchNestedInput = {
@@ -238364,12 +242020,26 @@ export namespace Prisma {
     deleteMany?: VerificationRequestScalarWhereInput | VerificationRequestScalarWhereInput[]
   }
 
+  export type TenantSubscriptionUpdateOneWithoutBranchesNestedInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutBranchesInput, TenantSubscriptionUncheckedCreateWithoutBranchesInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutBranchesInput
+    upsert?: TenantSubscriptionUpsertWithoutBranchesInput
+    disconnect?: TenantSubscriptionWhereInput | boolean
+    delete?: TenantSubscriptionWhereInput | boolean
+    connect?: TenantSubscriptionWhereUniqueInput
+    update?: XOR<XOR<TenantSubscriptionUpdateToOneWithWhereWithoutBranchesInput, TenantSubscriptionUpdateWithoutBranchesInput>, TenantSubscriptionUncheckedUpdateWithoutBranchesInput>
+  }
+
   export type IntFieldUpdateOperationsInput = {
     set?: number
     increment?: number
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
   }
 
   export type DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput = {
@@ -239034,10 +242704,6 @@ export namespace Prisma {
     connect?: BranchWhereUniqueInput
   }
 
-  export type NullableStringFieldUpdateOperationsInput = {
-    set?: string | null
-  }
-
   export type BranchUpdateOneRequiredWithoutSettingsNestedInput = {
     create?: XOR<BranchCreateWithoutSettingsInput, BranchUncheckedCreateWithoutSettingsInput>
     connectOrCreate?: BranchCreateOrConnectWithoutSettingsInput
@@ -239508,6 +243174,12 @@ export namespace Prisma {
     connect?: PurchaseDocumentWhereUniqueInput | PurchaseDocumentWhereUniqueInput[]
   }
 
+  export type TenantSubscriptionCreateNestedOneWithoutUsersInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutUsersInput, TenantSubscriptionUncheckedCreateWithoutUsersInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutUsersInput
+    connect?: TenantSubscriptionWhereUniqueInput
+  }
+
   export type BookingAdvanceUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<BookingAdvanceCreateWithoutUserInput, BookingAdvanceUncheckedCreateWithoutUserInput> | BookingAdvanceCreateWithoutUserInput[] | BookingAdvanceUncheckedCreateWithoutUserInput[]
     connectOrCreate?: BookingAdvanceCreateOrConnectWithoutUserInput | BookingAdvanceCreateOrConnectWithoutUserInput[]
@@ -239962,10 +243634,6 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
-  }
-
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
   }
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
@@ -240887,6 +244555,16 @@ export namespace Prisma {
     update?: PurchaseDocumentUpdateWithWhereUniqueWithoutUploadedByInput | PurchaseDocumentUpdateWithWhereUniqueWithoutUploadedByInput[]
     updateMany?: PurchaseDocumentUpdateManyWithWhereWithoutUploadedByInput | PurchaseDocumentUpdateManyWithWhereWithoutUploadedByInput[]
     deleteMany?: PurchaseDocumentScalarWhereInput | PurchaseDocumentScalarWhereInput[]
+  }
+
+  export type TenantSubscriptionUpdateOneWithoutUsersNestedInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutUsersInput, TenantSubscriptionUncheckedCreateWithoutUsersInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutUsersInput
+    upsert?: TenantSubscriptionUpsertWithoutUsersInput
+    disconnect?: TenantSubscriptionWhereInput | boolean
+    delete?: TenantSubscriptionWhereInput | boolean
+    connect?: TenantSubscriptionWhereUniqueInput
+    update?: XOR<XOR<TenantSubscriptionUpdateToOneWithWhereWithoutUsersInput, TenantSubscriptionUpdateWithoutUsersInput>, TenantSubscriptionUncheckedUpdateWithoutUsersInput>
   }
 
   export type NullableIntFieldUpdateOperationsInput = {
@@ -251943,6 +255621,146 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPurchaseDocumentsUploadedInput, UserUpdateWithoutPurchaseDocumentsUploadedInput>, UserUncheckedUpdateWithoutPurchaseDocumentsUploadedInput>
   }
 
+  export type BranchCreateNestedManyWithoutTenantInput = {
+    create?: XOR<BranchCreateWithoutTenantInput, BranchUncheckedCreateWithoutTenantInput> | BranchCreateWithoutTenantInput[] | BranchUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: BranchCreateOrConnectWithoutTenantInput | BranchCreateOrConnectWithoutTenantInput[]
+    createMany?: BranchCreateManyTenantInputEnvelope
+    connect?: BranchWhereUniqueInput | BranchWhereUniqueInput[]
+  }
+
+  export type UserCreateNestedManyWithoutTenantInput = {
+    create?: XOR<UserCreateWithoutTenantInput, UserUncheckedCreateWithoutTenantInput> | UserCreateWithoutTenantInput[] | UserUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutTenantInput | UserCreateOrConnectWithoutTenantInput[]
+    createMany?: UserCreateManyTenantInputEnvelope
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+  }
+
+  export type DemoLeadCreateNestedOneWithoutTenantSubscriptionInput = {
+    create?: XOR<DemoLeadCreateWithoutTenantSubscriptionInput, DemoLeadUncheckedCreateWithoutTenantSubscriptionInput>
+    connectOrCreate?: DemoLeadCreateOrConnectWithoutTenantSubscriptionInput
+    connect?: DemoLeadWhereUniqueInput
+  }
+
+  export type BranchUncheckedCreateNestedManyWithoutTenantInput = {
+    create?: XOR<BranchCreateWithoutTenantInput, BranchUncheckedCreateWithoutTenantInput> | BranchCreateWithoutTenantInput[] | BranchUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: BranchCreateOrConnectWithoutTenantInput | BranchCreateOrConnectWithoutTenantInput[]
+    createMany?: BranchCreateManyTenantInputEnvelope
+    connect?: BranchWhereUniqueInput | BranchWhereUniqueInput[]
+  }
+
+  export type UserUncheckedCreateNestedManyWithoutTenantInput = {
+    create?: XOR<UserCreateWithoutTenantInput, UserUncheckedCreateWithoutTenantInput> | UserCreateWithoutTenantInput[] | UserUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutTenantInput | UserCreateOrConnectWithoutTenantInput[]
+    createMany?: UserCreateManyTenantInputEnvelope
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+  }
+
+  export type DemoLeadUncheckedCreateNestedOneWithoutTenantSubscriptionInput = {
+    create?: XOR<DemoLeadCreateWithoutTenantSubscriptionInput, DemoLeadUncheckedCreateWithoutTenantSubscriptionInput>
+    connectOrCreate?: DemoLeadCreateOrConnectWithoutTenantSubscriptionInput
+    connect?: DemoLeadWhereUniqueInput
+  }
+
+  export type EnumSubscriptionTierFieldUpdateOperationsInput = {
+    set?: $Enums.SubscriptionTier
+  }
+
+  export type EnumSubscriptionStatusFieldUpdateOperationsInput = {
+    set?: $Enums.SubscriptionStatus
+  }
+
+  export type BranchUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<BranchCreateWithoutTenantInput, BranchUncheckedCreateWithoutTenantInput> | BranchCreateWithoutTenantInput[] | BranchUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: BranchCreateOrConnectWithoutTenantInput | BranchCreateOrConnectWithoutTenantInput[]
+    upsert?: BranchUpsertWithWhereUniqueWithoutTenantInput | BranchUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: BranchCreateManyTenantInputEnvelope
+    set?: BranchWhereUniqueInput | BranchWhereUniqueInput[]
+    disconnect?: BranchWhereUniqueInput | BranchWhereUniqueInput[]
+    delete?: BranchWhereUniqueInput | BranchWhereUniqueInput[]
+    connect?: BranchWhereUniqueInput | BranchWhereUniqueInput[]
+    update?: BranchUpdateWithWhereUniqueWithoutTenantInput | BranchUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: BranchUpdateManyWithWhereWithoutTenantInput | BranchUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: BranchScalarWhereInput | BranchScalarWhereInput[]
+  }
+
+  export type UserUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<UserCreateWithoutTenantInput, UserUncheckedCreateWithoutTenantInput> | UserCreateWithoutTenantInput[] | UserUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutTenantInput | UserCreateOrConnectWithoutTenantInput[]
+    upsert?: UserUpsertWithWhereUniqueWithoutTenantInput | UserUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: UserCreateManyTenantInputEnvelope
+    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    update?: UserUpdateWithWhereUniqueWithoutTenantInput | UserUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: UserUpdateManyWithWhereWithoutTenantInput | UserUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  }
+
+  export type DemoLeadUpdateOneWithoutTenantSubscriptionNestedInput = {
+    create?: XOR<DemoLeadCreateWithoutTenantSubscriptionInput, DemoLeadUncheckedCreateWithoutTenantSubscriptionInput>
+    connectOrCreate?: DemoLeadCreateOrConnectWithoutTenantSubscriptionInput
+    upsert?: DemoLeadUpsertWithoutTenantSubscriptionInput
+    disconnect?: DemoLeadWhereInput | boolean
+    delete?: DemoLeadWhereInput | boolean
+    connect?: DemoLeadWhereUniqueInput
+    update?: XOR<XOR<DemoLeadUpdateToOneWithWhereWithoutTenantSubscriptionInput, DemoLeadUpdateWithoutTenantSubscriptionInput>, DemoLeadUncheckedUpdateWithoutTenantSubscriptionInput>
+  }
+
+  export type BranchUncheckedUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<BranchCreateWithoutTenantInput, BranchUncheckedCreateWithoutTenantInput> | BranchCreateWithoutTenantInput[] | BranchUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: BranchCreateOrConnectWithoutTenantInput | BranchCreateOrConnectWithoutTenantInput[]
+    upsert?: BranchUpsertWithWhereUniqueWithoutTenantInput | BranchUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: BranchCreateManyTenantInputEnvelope
+    set?: BranchWhereUniqueInput | BranchWhereUniqueInput[]
+    disconnect?: BranchWhereUniqueInput | BranchWhereUniqueInput[]
+    delete?: BranchWhereUniqueInput | BranchWhereUniqueInput[]
+    connect?: BranchWhereUniqueInput | BranchWhereUniqueInput[]
+    update?: BranchUpdateWithWhereUniqueWithoutTenantInput | BranchUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: BranchUpdateManyWithWhereWithoutTenantInput | BranchUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: BranchScalarWhereInput | BranchScalarWhereInput[]
+  }
+
+  export type UserUncheckedUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<UserCreateWithoutTenantInput, UserUncheckedCreateWithoutTenantInput> | UserCreateWithoutTenantInput[] | UserUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutTenantInput | UserCreateOrConnectWithoutTenantInput[]
+    upsert?: UserUpsertWithWhereUniqueWithoutTenantInput | UserUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: UserCreateManyTenantInputEnvelope
+    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    update?: UserUpdateWithWhereUniqueWithoutTenantInput | UserUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: UserUpdateManyWithWhereWithoutTenantInput | UserUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  }
+
+  export type DemoLeadUncheckedUpdateOneWithoutTenantSubscriptionNestedInput = {
+    create?: XOR<DemoLeadCreateWithoutTenantSubscriptionInput, DemoLeadUncheckedCreateWithoutTenantSubscriptionInput>
+    connectOrCreate?: DemoLeadCreateOrConnectWithoutTenantSubscriptionInput
+    upsert?: DemoLeadUpsertWithoutTenantSubscriptionInput
+    disconnect?: DemoLeadWhereInput | boolean
+    delete?: DemoLeadWhereInput | boolean
+    connect?: DemoLeadWhereUniqueInput
+    update?: XOR<XOR<DemoLeadUpdateToOneWithWhereWithoutTenantSubscriptionInput, DemoLeadUpdateWithoutTenantSubscriptionInput>, DemoLeadUncheckedUpdateWithoutTenantSubscriptionInput>
+  }
+
+  export type TenantSubscriptionCreateNestedOneWithoutDemoLeadInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutDemoLeadInput, TenantSubscriptionUncheckedCreateWithoutDemoLeadInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutDemoLeadInput
+    connect?: TenantSubscriptionWhereUniqueInput
+  }
+
+  export type TenantSubscriptionUpdateOneWithoutDemoLeadNestedInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutDemoLeadInput, TenantSubscriptionUncheckedCreateWithoutDemoLeadInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutDemoLeadInput
+    upsert?: TenantSubscriptionUpsertWithoutDemoLeadInput
+    disconnect?: TenantSubscriptionWhereInput | boolean
+    delete?: TenantSubscriptionWhereInput | boolean
+    connect?: TenantSubscriptionWhereUniqueInput
+    update?: XOR<XOR<TenantSubscriptionUpdateToOneWithWhereWithoutDemoLeadInput, TenantSubscriptionUpdateWithoutDemoLeadInput>, TenantSubscriptionUncheckedUpdateWithoutDemoLeadInput>
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -251977,6 +255795,25 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type NestedStringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -252037,18 +255874,12 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
-  export type NestedStringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -252127,11 +255958,6 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -252200,14 +256026,6 @@ export namespace Prisma {
     _sum?: NestedFloatNullableFilter<$PrismaModel>
     _min?: NestedFloatNullableFilter<$PrismaModel>
     _max?: NestedFloatNullableFilter<$PrismaModel>
-  }
-
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -253761,6 +257579,40 @@ export namespace Prisma {
     _max?: NestedEnumDocumentVerificationStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumSubscriptionTierFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionTier | EnumSubscriptionTierFieldRefInput<$PrismaModel>
+    in?: $Enums.SubscriptionTier[] | ListEnumSubscriptionTierFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SubscriptionTier[] | ListEnumSubscriptionTierFieldRefInput<$PrismaModel>
+    not?: NestedEnumSubscriptionTierFilter<$PrismaModel> | $Enums.SubscriptionTier
+  }
+
+  export type NestedEnumSubscriptionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionStatus | EnumSubscriptionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSubscriptionStatusFilter<$PrismaModel> | $Enums.SubscriptionStatus
+  }
+
+  export type NestedEnumSubscriptionTierWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionTier | EnumSubscriptionTierFieldRefInput<$PrismaModel>
+    in?: $Enums.SubscriptionTier[] | ListEnumSubscriptionTierFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SubscriptionTier[] | ListEnumSubscriptionTierFieldRefInput<$PrismaModel>
+    not?: NestedEnumSubscriptionTierWithAggregatesFilter<$PrismaModel> | $Enums.SubscriptionTier
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSubscriptionTierFilter<$PrismaModel>
+    _max?: NestedEnumSubscriptionTierFilter<$PrismaModel>
+  }
+
+  export type NestedEnumSubscriptionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionStatus | EnumSubscriptionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSubscriptionStatusWithAggregatesFilter<$PrismaModel> | $Enums.SubscriptionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSubscriptionStatusFilter<$PrismaModel>
+    _max?: NestedEnumSubscriptionStatusFilter<$PrismaModel>
+  }
+
   export type DraftInvoiceCreateWithoutBranchInput = {
     id?: string
     draftNumber: string
@@ -254708,6 +258560,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutBranchInput = {
@@ -254745,6 +258598,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -256561,6 +260415,56 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type TenantSubscriptionCreateWithoutBranchesInput = {
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionUncheckedCreateWithoutBranchesInput = {
+    id?: number
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserUncheckedCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadUncheckedCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionCreateOrConnectWithoutBranchesInput = {
+    where: TenantSubscriptionWhereUniqueInput
+    create: XOR<TenantSubscriptionCreateWithoutBranchesInput, TenantSubscriptionUncheckedCreateWithoutBranchesInput>
+  }
+
   export type DraftInvoiceUpsertWithWhereUniqueWithoutBranchInput = {
     where: DraftInvoiceWhereUniqueInput
     update: XOR<DraftInvoiceUpdateWithoutBranchInput, DraftInvoiceUncheckedUpdateWithoutBranchInput>
@@ -257260,6 +261164,7 @@ export namespace Prisma {
     loginTimeEnd?: StringNullableFilter<"User"> | string | null
     allowedIps?: StringNullableListFilter<"User">
     maxFailedAttempts?: IntFilter<"User"> | number
+    tenantId?: StringNullableFilter<"User"> | string | null
   }
 
   export type WholesalerUpsertWithWhereUniqueWithoutBranchInput = {
@@ -258561,6 +262466,62 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"VerificationRequest"> | Date | string
   }
 
+  export type TenantSubscriptionUpsertWithoutBranchesInput = {
+    update: XOR<TenantSubscriptionUpdateWithoutBranchesInput, TenantSubscriptionUncheckedUpdateWithoutBranchesInput>
+    create: XOR<TenantSubscriptionCreateWithoutBranchesInput, TenantSubscriptionUncheckedCreateWithoutBranchesInput>
+    where?: TenantSubscriptionWhereInput
+  }
+
+  export type TenantSubscriptionUpdateToOneWithWhereWithoutBranchesInput = {
+    where?: TenantSubscriptionWhereInput
+    data: XOR<TenantSubscriptionUpdateWithoutBranchesInput, TenantSubscriptionUncheckedUpdateWithoutBranchesInput>
+  }
+
+  export type TenantSubscriptionUpdateWithoutBranchesInput = {
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
+  export type TenantSubscriptionUncheckedUpdateWithoutBranchesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUncheckedUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUncheckedUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
   export type BranchCreateWithoutSettingsInput = {
     name: string
     address: string
@@ -258572,6 +262533,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -258619,6 +262581,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutSettingsInput = {
@@ -258633,6 +262596,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -258709,6 +262674,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -258756,6 +262722,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutSettingsInput = {
@@ -258770,6 +262737,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -259583,6 +263552,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -259630,6 +263600,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutUsersInput = {
@@ -259644,6 +263615,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -259795,6 +263768,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutCreatedUsersInput = {
@@ -259833,6 +263807,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -259999,6 +263974,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutCreatedByInput = {
@@ -260036,6 +264012,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -262810,6 +266787,56 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type TenantSubscriptionCreateWithoutUsersInput = {
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionUncheckedCreateWithoutUsersInput = {
+    id?: number
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadUncheckedCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionCreateOrConnectWithoutUsersInput = {
+    where: TenantSubscriptionWhereUniqueInput
+    create: XOR<TenantSubscriptionCreateWithoutUsersInput, TenantSubscriptionUncheckedCreateWithoutUsersInput>
+  }
+
   export type RoleUpsertWithoutUsersInput = {
     update: XOR<RoleUpdateWithoutUsersInput, RoleUncheckedUpdateWithoutUsersInput>
     create: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
@@ -263200,6 +267227,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -263247,6 +267275,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutUsersInput = {
@@ -263261,6 +267290,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -263418,6 +267449,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCreatedUsersInput = {
@@ -263456,6 +267488,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -264642,6 +268675,62 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"PurchaseDocument"> | Date | string
   }
 
+  export type TenantSubscriptionUpsertWithoutUsersInput = {
+    update: XOR<TenantSubscriptionUpdateWithoutUsersInput, TenantSubscriptionUncheckedUpdateWithoutUsersInput>
+    create: XOR<TenantSubscriptionCreateWithoutUsersInput, TenantSubscriptionUncheckedCreateWithoutUsersInput>
+    where?: TenantSubscriptionWhereInput
+  }
+
+  export type TenantSubscriptionUpdateToOneWithWhereWithoutUsersInput = {
+    where?: TenantSubscriptionWhereInput
+    data: XOR<TenantSubscriptionUpdateWithoutUsersInput, TenantSubscriptionUncheckedUpdateWithoutUsersInput>
+  }
+
+  export type TenantSubscriptionUpdateWithoutUsersInput = {
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
+  export type TenantSubscriptionUncheckedUpdateWithoutUsersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUncheckedUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
   export type BranchCreateWithoutTransactionsInput = {
     name: string
     address: string
@@ -264653,6 +268742,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -264700,6 +268790,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutTransactionsInput = {
@@ -264714,6 +268805,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -264790,6 +268883,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -264837,6 +268931,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutTransactionsInput = {
@@ -264851,6 +268946,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -264911,6 +269008,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -264958,6 +269056,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutCategoriesInput = {
@@ -264972,6 +269071,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -265105,6 +269206,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -265152,6 +269254,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutCategoriesInput = {
@@ -265166,6 +269269,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -265358,6 +269463,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -265405,6 +269511,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutSubCategoriesInput = {
@@ -265419,6 +269526,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -265533,6 +269642,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -265580,6 +269690,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutSubCategoriesInput = {
@@ -265594,6 +269705,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -265933,6 +270046,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -265980,6 +270094,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutInventoryInput = {
@@ -265994,6 +270109,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -266610,6 +270727,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -266657,6 +270775,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutInventoryInput = {
@@ -266671,6 +270790,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -268553,6 +272674,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -268600,6 +272722,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutPurchasesInput = {
@@ -268614,6 +272737,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -268860,6 +272985,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -268907,6 +273033,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutPurchasesInput = {
@@ -268921,6 +273048,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -269163,6 +273292,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -269210,6 +273340,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutInvoicesInput = {
@@ -269224,6 +273355,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -269375,6 +273508,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutCreatedInvoicesInput = {
@@ -269413,6 +273547,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -269996,6 +274131,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -270043,6 +274179,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutInvoicesInput = {
@@ -270057,6 +274194,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -270214,6 +274353,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCreatedInvoicesInput = {
@@ -270252,6 +274392,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -271407,6 +275548,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutOrderInput = {
@@ -271445,6 +275587,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -271985,6 +276128,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrderInput = {
@@ -272023,6 +276167,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -273604,6 +277749,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -273651,6 +277797,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutMetalExchangeSessionInput = {
@@ -273665,6 +277812,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -273816,6 +277965,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutMetalExchangeSessionInput = {
@@ -273854,6 +278004,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -274067,6 +278218,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -274114,6 +278266,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutMetalExchangeSessionInput = {
@@ -274128,6 +278281,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -274285,6 +278440,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMetalExchangeSessionInput = {
@@ -274323,6 +278479,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -274930,6 +279087,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutMetalExchangeAuditInput = {
@@ -274968,6 +279126,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -275192,6 +279351,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMetalExchangeAuditInput = {
@@ -275230,6 +279390,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -275414,6 +279575,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -275461,6 +279623,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutWholesalersInput = {
@@ -275475,6 +279638,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -275711,6 +279876,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -275758,6 +279924,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutWholesalersInput = {
@@ -275772,6 +279939,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -276414,6 +280583,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -276461,6 +280631,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutInventoryLedgerInput = {
@@ -276475,6 +280646,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -276626,6 +280799,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutInventoryLedgerInput = {
@@ -276664,6 +280838,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -276835,6 +281010,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -276882,6 +281058,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutInventoryLedgerInput = {
@@ -276896,6 +281073,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -277053,6 +281232,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInventoryLedgerInput = {
@@ -277091,6 +281271,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -277338,6 +281519,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutInventoryTransfersInput = {
@@ -277376,6 +281558,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -277456,6 +281639,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -277503,6 +281687,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutTransfersFromInput = {
@@ -277517,6 +281702,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -277582,6 +281769,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -277629,6 +281817,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutTransfersToInput = {
@@ -277643,6 +281832,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -277831,6 +282022,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInventoryTransfersInput = {
@@ -277869,6 +282061,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -277955,6 +282148,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -278002,6 +282196,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutTransfersFromInput = {
@@ -278016,6 +282211,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -278087,6 +282284,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -278134,6 +282332,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutTransfersToInput = {
@@ -278148,6 +282347,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -278454,6 +282655,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -278501,6 +282703,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutStockAuditsInput = {
@@ -278515,6 +282718,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -278666,6 +282871,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutStockAuditsInput = {
@@ -278704,6 +282910,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -278823,6 +283030,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -278870,6 +283078,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutStockAuditsInput = {
@@ -278884,6 +283093,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -279041,6 +283252,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutStockAuditsInput = {
@@ -279079,6 +283291,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -279396,6 +283609,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -279443,6 +283657,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutBranchCostsInput = {
@@ -279457,6 +283672,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -279613,6 +283830,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -279660,6 +283878,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutBranchCostsInput = {
@@ -279674,6 +283893,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -279820,6 +284041,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -279867,6 +284089,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutCostLayersInput = {
@@ -279881,6 +284104,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -280037,6 +284262,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -280084,6 +284310,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutCostLayersInput = {
@@ -280098,6 +284325,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -280270,6 +284499,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -280317,6 +284547,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutTagDefinitionsInput = {
@@ -280331,6 +284562,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -280482,6 +284715,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutTagsCreatedInput = {
@@ -280520,6 +284754,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -280627,6 +284862,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -280674,6 +284910,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutTagDefinitionsInput = {
@@ -280688,6 +284925,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -280845,6 +285084,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTagsCreatedInput = {
@@ -280883,6 +285123,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -281044,6 +285285,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutTagsAssignedInput = {
@@ -281082,6 +285324,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -281384,6 +285627,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTagsAssignedInput = {
@@ -281422,6 +285666,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -282095,6 +286340,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
     BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_toBranchIdToBranchInput
@@ -282142,6 +286388,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutBookingAdvanceInput = {
@@ -282156,6 +286403,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
     BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_toBranchIdToBranchInput
@@ -282307,6 +286556,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutBookingAdvanceInput = {
@@ -282345,6 +286595,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
     BookingTransfer?: BookingTransferUncheckedCreateNestedManyWithoutUserInput
@@ -282531,6 +286782,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
     BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_toBranchIdToBranchNestedInput
@@ -282578,6 +286830,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutBookingAdvanceInput = {
@@ -282592,6 +286845,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
     BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_toBranchIdToBranchNestedInput
@@ -282749,6 +287004,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutBookingAdvanceInput = {
@@ -282787,6 +287043,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
     BookingTransfer?: BookingTransferUncheckedUpdateManyWithoutUserNestedInput
@@ -283037,6 +287294,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutBookingAuditLogInput = {
@@ -283075,6 +287333,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
     BookingTransfer?: BookingTransferUncheckedCreateNestedManyWithoutUserInput
@@ -283347,6 +287606,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutBookingAuditLogInput = {
@@ -283385,6 +287645,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
     BookingTransfer?: BookingTransferUncheckedUpdateManyWithoutUserNestedInput
@@ -283985,6 +288246,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutBookingLedgerInput = {
@@ -284023,6 +288285,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingTransfer?: BookingTransferUncheckedCreateNestedManyWithoutUserInput
@@ -284295,6 +288558,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutBookingLedgerInput = {
@@ -284333,6 +288597,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingTransfer?: BookingTransferUncheckedUpdateManyWithoutUserNestedInput
@@ -284497,6 +288762,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_toBranchIdToBranchInput
@@ -284544,6 +288810,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutBookingTransfer_BookingTransfer_fromBranchIdToBranchInput = {
@@ -284558,6 +288825,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_toBranchIdToBranchInput
@@ -284709,6 +288978,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutBookingTransferInput = {
@@ -284747,6 +289017,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -284827,6 +289098,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -284874,6 +289146,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutBookingTransfer_BookingTransfer_toBranchIdToBranchInput = {
@@ -284888,6 +289161,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -285059,6 +289334,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_toBranchIdToBranchNestedInput
@@ -285106,6 +289382,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutBookingTransfer_BookingTransfer_fromBranchIdToBranchInput = {
@@ -285120,6 +289397,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_toBranchIdToBranchNestedInput
@@ -285277,6 +289556,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutBookingTransferInput = {
@@ -285315,6 +289595,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -285401,6 +289682,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -285448,6 +289730,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutBookingTransfer_BookingTransfer_toBranchIdToBranchInput = {
@@ -285462,6 +289745,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -286002,6 +290287,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutDeliverySessionInput = {
@@ -286040,6 +290326,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -286312,6 +290599,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutDeliverySessionInput = {
@@ -286350,6 +290638,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -286633,6 +290922,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -286680,6 +290970,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutProductBookingInput = {
@@ -286694,6 +290985,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -286845,6 +291138,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutProductBookingInput = {
@@ -286883,6 +291177,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -287191,6 +291486,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -287238,6 +291534,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutProductBookingInput = {
@@ -287252,6 +291549,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -287409,6 +291708,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProductBookingInput = {
@@ -287447,6 +291747,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -287765,6 +292066,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
     BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_toBranchIdToBranchInput
@@ -287812,6 +292114,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutDraftInvoiceInput = {
@@ -287826,6 +292129,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
     BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_toBranchIdToBranchInput
@@ -287992,6 +292297,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
     BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_toBranchIdToBranchNestedInput
@@ -288039,6 +292345,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutDraftInvoiceInput = {
@@ -288053,6 +292360,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
     BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_toBranchIdToBranchNestedInput
@@ -288299,6 +292608,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -288346,6 +292656,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutSavingSchemesInput = {
@@ -288360,6 +292671,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -288511,6 +292824,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutSavingSchemesInput = {
@@ -288549,6 +292863,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -288806,6 +293121,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -288853,6 +293169,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutSavingSchemesInput = {
@@ -288867,6 +293184,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -289024,6 +293343,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSavingSchemesInput = {
@@ -289062,6 +293382,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -289520,6 +293841,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRoleInput = {
@@ -289557,6 +293879,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -289789,6 +294112,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutUserBranchesInput = {
@@ -289827,6 +294151,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -289907,6 +294232,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -289954,6 +294280,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutUserBranchesInput = {
@@ -289968,6 +294295,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -290130,6 +294459,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutUserBranchesInput = {
@@ -290168,6 +294498,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -290254,6 +294585,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -290301,6 +294633,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutUserBranchesInput = {
@@ -290315,6 +294648,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -290461,6 +294796,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutUserActivityLogInput = {
@@ -290499,6 +294835,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -290676,6 +295013,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutUserActivityLogInput = {
@@ -290714,6 +295052,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -290847,6 +295186,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -290894,6 +295234,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutOrderBookSettingsInput = {
@@ -290908,6 +295249,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -290984,6 +295327,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -291031,6 +295375,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutOrderBookSettingsInput = {
@@ -291045,6 +295390,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -291242,6 +295589,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutOrderVersionsCreatedInput = {
@@ -291280,6 +295628,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -291514,6 +295863,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrderVersionsCreatedInput = {
@@ -291552,6 +295902,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -291872,6 +296223,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutOrderDelaysReportedInput = {
@@ -291910,6 +296262,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -292144,6 +296497,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrderDelaysReportedInput = {
@@ -292182,6 +296536,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -292357,6 +296712,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -292404,6 +296760,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutBranchApprovalMatrixInput = {
@@ -292418,6 +296775,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -292494,6 +296853,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -292541,6 +296901,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutBranchApprovalMatrixInput = {
@@ -292555,6 +296916,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -294371,6 +298734,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutAuditLogInput = {
@@ -294409,6 +298773,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -294586,6 +298951,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAuditLogInput = {
@@ -294624,6 +298990,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -294779,6 +299146,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -294826,6 +299194,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutRfidTagsInput = {
@@ -294840,6 +299209,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -295034,6 +299405,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRfidAssignedTagsInput = {
@@ -295072,6 +299444,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -295442,6 +299815,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -295489,6 +299863,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutRfidTagsInput = {
@@ -295503,6 +299878,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -295709,6 +300086,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRfidAssignedTagsInput = {
@@ -295747,6 +300125,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -295931,6 +300310,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -295978,6 +300358,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutRfidReadersInput = {
@@ -295992,6 +300373,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -296313,6 +300696,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -296360,6 +300744,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutRfidReadersInput = {
@@ -296374,6 +300759,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -296829,6 +301216,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -296876,6 +301264,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutRfidZonesInput = {
@@ -296890,6 +301279,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -297340,6 +301731,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -297387,6 +301779,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutRfidZonesInput = {
@@ -297401,6 +301794,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -297573,6 +301968,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -297620,6 +302016,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutRfidScanSessionsInput = {
@@ -297634,6 +302031,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -297883,6 +302282,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRfidScanSessionsCreatedInput = {
@@ -297921,6 +302321,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -298087,6 +302488,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRfidScanSessionsApprovedInput = {
@@ -298125,6 +302527,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -298362,6 +302765,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -298409,6 +302813,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutRfidScanSessionsInput = {
@@ -298423,6 +302828,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -298690,6 +303097,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRfidScanSessionsCreatedInput = {
@@ -298728,6 +303136,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -298900,6 +303309,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRfidScanSessionsApprovedInput = {
@@ -298938,6 +303348,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -299198,6 +303609,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -299245,6 +303657,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutRfidReadEventsInput = {
@@ -299259,6 +303672,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -299596,6 +304011,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -299643,6 +304059,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutRfidReadEventsInput = {
@@ -299657,6 +304074,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -300413,6 +304832,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRfidExceptionsResolvedInput = {
@@ -300451,6 +304871,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -300617,6 +305038,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRfidExceptionsAuthorizedInput = {
@@ -300655,6 +305077,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -301130,6 +305553,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRfidExceptionsResolvedInput = {
@@ -301168,6 +305592,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -301340,6 +305765,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRfidExceptionsAuthorizedInput = {
@@ -301378,6 +305804,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -301768,6 +306195,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRfidAssignmentsPerformedInput = {
@@ -301806,6 +306234,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -301972,6 +306401,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRfidAssignmentsAuthorizedInput = {
@@ -302010,6 +306440,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -302330,6 +306761,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRfidAssignmentsPerformedInput = {
@@ -302368,6 +306800,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -302540,6 +306973,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRfidAssignmentsAuthorizedInput = {
@@ -302578,6 +307012,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -302653,6 +307088,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -302700,6 +307136,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutRfidSettingsInput = {
@@ -302714,6 +307151,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -302790,6 +307229,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -302837,6 +307277,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutRfidSettingsInput = {
@@ -302851,6 +307292,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -302997,6 +307440,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutBackupsCreatedInput = {
@@ -303035,6 +307479,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -303260,6 +307705,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutBackupsCreatedInput = {
@@ -303298,6 +307744,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -303560,6 +308007,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRestoresRequestedInput = {
@@ -303598,6 +308046,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -303764,6 +308213,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRestoresAuthorizedInput = {
@@ -303802,6 +308252,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -304070,6 +308521,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRestoresRequestedInput = {
@@ -304108,6 +308560,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -304280,6 +308733,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRestoresAuthorizedInput = {
@@ -304318,6 +308772,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -304479,6 +308934,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutUserSecurityInput = {
@@ -304517,6 +308973,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -304694,6 +309151,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutUserSecurityInput = {
@@ -304732,6 +309190,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -304807,6 +309266,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -304854,6 +309314,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutGoldRateHistoryInput = {
@@ -304868,6 +309329,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -304944,6 +309407,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -304991,6 +309455,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutGoldRateHistoryInput = {
@@ -305005,6 +309470,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -305065,6 +309532,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -305112,6 +309580,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutReturnExchangePolicySettingsInput = {
@@ -305126,6 +309595,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -305202,6 +309673,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -305249,6 +309721,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutReturnExchangePolicySettingsInput = {
@@ -305263,6 +309736,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -305323,6 +309798,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -305370,6 +309846,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutReturnExchangeTransactionsInput = {
@@ -305384,6 +309861,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -305797,6 +310276,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRequestedReturnsInput = {
@@ -305835,6 +310315,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -306001,6 +310482,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutInspectedReturnsInput = {
@@ -306039,6 +310521,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -306205,6 +310688,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutApprovedReturnsInput = {
@@ -306243,6 +310727,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -306409,6 +310894,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutProcessedReturnsInput = {
@@ -306447,6 +310933,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -306752,6 +311239,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -306799,6 +311287,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutReturnExchangeTransactionsInput = {
@@ -306813,6 +311302,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -307250,6 +311741,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRequestedReturnsInput = {
@@ -307288,6 +311780,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -307460,6 +311953,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInspectedReturnsInput = {
@@ -307498,6 +311992,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -307670,6 +312165,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutApprovedReturnsInput = {
@@ -307708,6 +312204,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -307880,6 +312377,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProcessedReturnsInput = {
@@ -307918,6 +312416,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -308730,6 +313229,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutReturnPhotosUploadedInput = {
@@ -308768,6 +313268,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -308992,6 +313493,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReturnPhotosUploadedInput = {
@@ -309030,6 +313532,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -309232,6 +313735,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutReturnInspectionsInput = {
@@ -309270,6 +313774,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -309494,6 +313999,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReturnInspectionsInput = {
@@ -309532,6 +314038,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -309607,6 +314114,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -309654,6 +314162,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutTaxDocumentsInput = {
@@ -309668,6 +314177,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -309989,6 +314500,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -310036,6 +314548,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutTaxDocumentsInput = {
@@ -310050,6 +314563,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -310618,6 +315133,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRefundsRequestedInput = {
@@ -310656,6 +315172,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -310822,6 +315339,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRefundsApprovedInput = {
@@ -310860,6 +315378,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -311026,6 +315545,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRefundsProcessedInput = {
@@ -311064,6 +315584,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -311412,6 +315933,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRefundsRequestedInput = {
@@ -311450,6 +315972,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -311622,6 +316145,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRefundsApprovedInput = {
@@ -311660,6 +316184,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -311832,6 +316357,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRefundsProcessedInput = {
@@ -311870,6 +316396,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -312143,6 +316670,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutOldGoldSettlementsApprovedInput = {
@@ -312181,6 +316709,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -312482,6 +317011,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOldGoldSettlementsApprovedInput = {
@@ -312520,6 +317050,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -312681,6 +317212,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutVerificationRequestsCreatedInput = {
@@ -312719,6 +317251,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -312885,6 +317418,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutVerificationRequestsResolvedInput = {
@@ -312923,6 +317457,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -313003,6 +317538,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -313050,6 +317586,7 @@ export namespace Prisma {
     purchaseDebitNotes?: PurchaseDebitNoteCreateNestedManyWithoutBranchInput
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutVerificationRequestsInput = {
@@ -313064,6 +317601,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -313326,6 +317865,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutVerificationRequestsCreatedInput = {
@@ -313364,6 +317904,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -313536,6 +318077,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutVerificationRequestsResolvedInput = {
@@ -313574,6 +318116,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -313660,6 +318203,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -313707,6 +318251,7 @@ export namespace Prisma {
     purchaseDebitNotes?: PurchaseDebitNoteUpdateManyWithoutBranchNestedInput
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutVerificationRequestsInput = {
@@ -313721,6 +318266,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -314114,6 +318661,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutVerificationApprovalsGivenInput = {
@@ -314152,6 +318700,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -314394,6 +318943,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutVerificationApprovalsGivenInput = {
@@ -314432,6 +318982,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -314652,6 +319203,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutVerificationAuditsInput = {
@@ -314690,6 +319242,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -314932,6 +319485,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutVerificationAuditsInput = {
@@ -314970,6 +319524,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -315045,6 +319600,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -315092,6 +319648,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutBullionSuppliersInput = {
@@ -315106,6 +319663,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -315890,6 +320449,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -315937,6 +320497,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutBullionSuppliersInput = {
@@ -315951,6 +320512,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -316354,6 +320917,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutSupplierLedgerEntriesCreatedInput = {
@@ -316392,6 +320956,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -316672,6 +321237,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSupplierLedgerEntriesCreatedInput = {
@@ -316710,6 +321276,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -316882,6 +321449,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -316929,6 +321497,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutPurchaseBookingsInput = {
@@ -316943,6 +321512,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -317094,6 +321665,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutPurchaseBookingsCreatedInput = {
@@ -317132,6 +321704,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -317298,6 +321871,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutPurchaseBookingsVerifiedInput = {
@@ -317336,6 +321910,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -317862,6 +322437,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -317909,6 +322485,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutPurchaseBookingsInput = {
@@ -317923,6 +322500,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -318080,6 +322659,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPurchaseBookingsCreatedInput = {
@@ -318118,6 +322698,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -318290,6 +322871,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPurchaseBookingsVerifiedInput = {
@@ -318328,6 +322910,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -318788,6 +323371,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -318835,6 +323419,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutPurchaseInvoicesInput = {
@@ -318849,6 +323434,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -319093,6 +323680,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutPurchaseInvoicesCreatedInput = {
@@ -319131,6 +323719,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -319839,6 +324428,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -319886,6 +324476,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutPurchaseInvoicesInput = {
@@ -319900,6 +324491,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -320156,6 +324749,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPurchaseInvoicesCreatedInput = {
@@ -320194,6 +324788,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -320708,6 +325303,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -320755,6 +325351,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutPurchasePaymentsInput = {
@@ -320769,6 +325366,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -321106,6 +325705,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutPurchasePaymentsCreatedInput = {
@@ -321144,6 +325744,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -321310,6 +325911,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutPurchasePaymentsVerifiedInput = {
@@ -321348,6 +325950,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -321606,6 +326209,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -321653,6 +326257,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutPurchasePaymentsInput = {
@@ -321667,6 +326272,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -322022,6 +326629,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPurchasePaymentsCreatedInput = {
@@ -322060,6 +326668,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -322232,6 +326841,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPurchasePaymentsVerifiedInput = {
@@ -322270,6 +326880,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -322458,6 +327069,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -322505,6 +327117,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutMetalReceiptsInput = {
@@ -322519,6 +327132,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -322856,6 +327471,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutMetalReceiptsReceivedInput = {
@@ -322894,6 +327510,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -323060,6 +327677,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutMetalReceiptsVerifiedInput = {
@@ -323098,6 +327716,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -323356,6 +327975,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -323403,6 +328023,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutMetalReceiptsInput = {
@@ -323417,6 +328038,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -323772,6 +328395,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMetalReceiptsReceivedInput = {
@@ -323810,6 +328434,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -323982,6 +328607,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMetalReceiptsVerifiedInput = {
@@ -324020,6 +328646,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -324111,6 +328738,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -324158,6 +328786,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutMetalTransfersFromInput = {
@@ -324172,6 +328801,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -324429,6 +329060,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutMetalTransfersAuthorizedInput = {
@@ -324467,6 +329099,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -324633,6 +329266,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutMetalTransfersReceivedInput = {
@@ -324671,6 +329305,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -324826,6 +329461,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -324873,6 +329509,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutMetalTransfersFromInput = {
@@ -324887,6 +329524,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -325162,6 +329801,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMetalTransfersAuthorizedInput = {
@@ -325200,6 +329840,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -325372,6 +330013,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMetalTransfersReceivedInput = {
@@ -325410,6 +330052,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -325691,6 +330334,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -325738,6 +330382,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutPurchaseReturnsInput = {
@@ -325752,6 +330397,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -325968,6 +330615,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutPurchaseReturnsRequestedInput = {
@@ -326006,6 +330654,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -326172,6 +330821,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutPurchaseReturnsApprovedInput = {
@@ -326210,6 +330860,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -326567,6 +331218,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -326614,6 +331266,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutPurchaseReturnsInput = {
@@ -326628,6 +331281,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -326856,6 +331511,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPurchaseReturnsRequestedInput = {
@@ -326894,6 +331550,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -327066,6 +331723,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPurchaseReturnsApprovedInput = {
@@ -327104,6 +331762,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -327448,6 +332107,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -327495,6 +332155,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutPurchaseCreditNotesInput = {
@@ -327509,6 +332170,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -327660,6 +332323,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutPurchaseCreditNotesCreatedInput = {
@@ -327698,6 +332362,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -328192,6 +332857,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -328239,6 +332905,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutPurchaseCreditNotesInput = {
@@ -328253,6 +332920,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -328410,6 +333079,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPurchaseCreditNotesCreatedInput = {
@@ -328448,6 +333118,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -328745,6 +333416,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -328792,6 +333464,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutPurchaseDebitNotesInput = {
@@ -328806,6 +333479,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -328957,6 +333632,7 @@ export namespace Prisma {
     purchaseCreditNotesCreated?: PurchaseCreditNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutPurchaseDebitNotesCreatedInput = {
@@ -328995,6 +333671,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -329420,6 +334097,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -329467,6 +334145,7 @@ export namespace Prisma {
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutPurchaseDebitNotesInput = {
@@ -329481,6 +334160,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -329638,6 +334319,7 @@ export namespace Prisma {
     purchaseCreditNotesCreated?: PurchaseCreditNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPurchaseDebitNotesCreatedInput = {
@@ -329676,6 +334358,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -329783,6 +334466,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -329830,6 +334514,7 @@ export namespace Prisma {
     purchaseDebitNotes?: PurchaseDebitNoteCreateNestedManyWithoutBranchInput
     purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutPurchaseGSTRecordsInput = {
@@ -329844,6 +334529,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -330232,6 +334919,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -330279,6 +334967,7 @@ export namespace Prisma {
     purchaseDebitNotes?: PurchaseDebitNoteUpdateManyWithoutBranchNestedInput
     purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutPurchaseGSTRecordsInput = {
@@ -330293,6 +334982,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -330689,6 +335380,7 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -330736,6 +335428,7 @@ export namespace Prisma {
     purchaseDebitNotes?: PurchaseDebitNoteCreateNestedManyWithoutBranchInput
     purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
     verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBranchesInput
   }
 
   export type BranchUncheckedCreateWithoutPurchaseGSTPeriodsInput = {
@@ -330750,6 +335443,8 @@ export namespace Prisma {
     email: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    isDemoBranch?: boolean
+    tenantId?: string | null
     DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
@@ -330901,6 +335596,7 @@ export namespace Prisma {
     purchaseCreditNotesCreated?: PurchaseCreditNoteCreateNestedManyWithoutCreatedByInput
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutGstPeriodsLockedInput = {
@@ -330939,6 +335635,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -331030,6 +335727,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
     DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -331077,6 +335775,7 @@ export namespace Prisma {
     purchaseDebitNotes?: PurchaseDebitNoteUpdateManyWithoutBranchNestedInput
     purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
     verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutBranchesNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutPurchaseGSTPeriodsInput = {
@@ -331091,6 +335790,8 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
     BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
@@ -331248,6 +335949,7 @@ export namespace Prisma {
     purchaseCreditNotesCreated?: PurchaseCreditNoteUpdateManyWithoutCreatedByNestedInput
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutGstPeriodsLockedInput = {
@@ -331286,6 +335988,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -332108,6 +336811,7 @@ export namespace Prisma {
     purchaseCreditNotesCreated?: PurchaseCreditNoteCreateNestedManyWithoutCreatedByInput
     purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
     gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutPurchaseDocumentsUploadedInput = {
@@ -332146,6 +336850,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
     BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
     BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
     BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -333038,6 +337743,7 @@ export namespace Prisma {
     purchaseCreditNotesCreated?: PurchaseCreditNoteUpdateManyWithoutCreatedByNestedInput
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPurchaseDocumentsUploadedInput = {
@@ -333076,6 +337782,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -333138,6 +337845,575 @@ export namespace Prisma {
     purchaseCreditNotesCreated?: PurchaseCreditNoteUncheckedUpdateManyWithoutCreatedByNestedInput
     purchaseDebitNotesCreated?: PurchaseDebitNoteUncheckedUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUncheckedUpdateManyWithoutLockedByNestedInput
+  }
+
+  export type BranchCreateWithoutTenantInput = {
+    name: string
+    address: string
+    city: string
+    state: string
+    pincode: string
+    country?: string
+    phone: string
+    email: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isDemoBranch?: boolean
+    DraftInvoice?: DraftInvoiceCreateNestedManyWithoutBranchInput
+    BookingAdvance?: BookingAdvanceCreateNestedManyWithoutBranchInput
+    BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
+    BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferCreateNestedManyWithoutBranch_BookingTransfer_toBranchIdToBranchInput
+    categories?: CategoryCreateNestedManyWithoutBranchInput
+    costLayers?: InventoryCostLayerCreateNestedManyWithoutBranchInput
+    inventoryLedger?: InventoryLedgerCreateNestedManyWithoutBranchInput
+    transfersFrom?: InventoryTransferCreateNestedManyWithoutFromBranchInput
+    transfersTo?: InventoryTransferCreateNestedManyWithoutToBranchInput
+    invoices?: InvoiceCreateNestedManyWithoutBranchInput
+    MetalExchangeSession?: MetalExchangeSessionCreateNestedManyWithoutBranchInput
+    ProductBooking?: ProductBookingCreateNestedManyWithoutBranchInput
+    branchCosts?: ProductBranchCostCreateNestedManyWithoutBranchInput
+    inventory?: ProductItemCreateNestedManyWithoutBranchInput
+    purchases?: PurchaseCreateNestedManyWithoutBranchInput
+    stockAudits?: StockAuditCreateNestedManyWithoutBranchInput
+    subCategories?: SubCategoryCreateNestedManyWithoutBranchInput
+    tagDefinitions?: TagDefinitionCreateNestedManyWithoutBranchInput
+    transactions?: TransactionCreateNestedManyWithoutBranchInput
+    users?: UserCreateNestedManyWithoutBranchInput
+    wholesalers?: WholesalerCreateNestedManyWithoutBranchInput
+    savingSchemes?: SavingSchemeCreateNestedManyWithoutBranchInput
+    settings?: BranchSettingsCreateNestedOneWithoutBranchInput
+    userBranches?: UserBranchCreateNestedManyWithoutBranchInput
+    orderBookSettings?: OrderBookSettingsCreateNestedOneWithoutBranchInput
+    branchApprovalMatrix?: BranchApprovalMatrixCreateNestedManyWithoutBranchInput
+    rfidTags?: RFIDTagCreateNestedManyWithoutBranchInput
+    rfidReaders?: RFIDReaderCreateNestedManyWithoutBranchInput
+    rfidZones?: RFIDZoneCreateNestedManyWithoutBranchInput
+    rfidScanSessions?: RFIDScanSessionCreateNestedManyWithoutBranchInput
+    rfidReadEvents?: RFIDReadEventCreateNestedManyWithoutBranchInput
+    rfidSettings?: RFIDSettingsCreateNestedOneWithoutBranchInput
+    goldRateHistory?: GoldRateHistoryLedgerCreateNestedManyWithoutBranchInput
+    returnExchangePolicySettings?: ReturnExchangePolicySettingsCreateNestedOneWithoutBranchInput
+    returnExchangeTransactions?: ReturnExchangeTransactionCreateNestedManyWithoutBranchInput
+    taxDocuments?: TaxDocumentCreateNestedManyWithoutBranchInput
+    bullionSuppliers?: BullionSupplierCreateNestedManyWithoutBranchInput
+    purchaseBookings?: PurchaseBookingCreateNestedManyWithoutBranchInput
+    purchaseInvoices?: PurchaseInvoiceCreateNestedManyWithoutBranchInput
+    purchasePayments?: PurchasePaymentCreateNestedManyWithoutBranchInput
+    metalReceipts?: PurchaseMetalReceiptCreateNestedManyWithoutBranchInput
+    metalTransfersFrom?: PurchaseMetalTransferCreateNestedManyWithoutSourceBranchInput
+    purchaseReturns?: PurchaseReturnCreateNestedManyWithoutBranchInput
+    purchaseCreditNotes?: PurchaseCreditNoteCreateNestedManyWithoutBranchInput
+    purchaseDebitNotes?: PurchaseDebitNoteCreateNestedManyWithoutBranchInput
+    purchaseGSTRecords?: PurchaseGSTRecordCreateNestedManyWithoutBranchInput
+    purchaseGSTPeriods?: PurchaseGSTPeriodCreateNestedManyWithoutBranchInput
+    verificationRequests?: VerificationRequestCreateNestedManyWithoutBranchInput
+  }
+
+  export type BranchUncheckedCreateWithoutTenantInput = {
+    id?: number
+    name: string
+    address: string
+    city: string
+    state: string
+    pincode: string
+    country?: string
+    phone: string
+    email: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isDemoBranch?: boolean
+    DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutBranchInput
+    BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutBranchInput
+    BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_fromBranchIdToBranchInput
+    BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferUncheckedCreateNestedManyWithoutBranch_BookingTransfer_toBranchIdToBranchInput
+    categories?: CategoryUncheckedCreateNestedManyWithoutBranchInput
+    costLayers?: InventoryCostLayerUncheckedCreateNestedManyWithoutBranchInput
+    inventoryLedger?: InventoryLedgerUncheckedCreateNestedManyWithoutBranchInput
+    transfersFrom?: InventoryTransferUncheckedCreateNestedManyWithoutFromBranchInput
+    transfersTo?: InventoryTransferUncheckedCreateNestedManyWithoutToBranchInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutBranchInput
+    MetalExchangeSession?: MetalExchangeSessionUncheckedCreateNestedManyWithoutBranchInput
+    ProductBooking?: ProductBookingUncheckedCreateNestedManyWithoutBranchInput
+    branchCosts?: ProductBranchCostUncheckedCreateNestedManyWithoutBranchInput
+    inventory?: ProductItemUncheckedCreateNestedManyWithoutBranchInput
+    purchases?: PurchaseUncheckedCreateNestedManyWithoutBranchInput
+    stockAudits?: StockAuditUncheckedCreateNestedManyWithoutBranchInput
+    subCategories?: SubCategoryUncheckedCreateNestedManyWithoutBranchInput
+    tagDefinitions?: TagDefinitionUncheckedCreateNestedManyWithoutBranchInput
+    transactions?: TransactionUncheckedCreateNestedManyWithoutBranchInput
+    users?: UserUncheckedCreateNestedManyWithoutBranchInput
+    wholesalers?: WholesalerUncheckedCreateNestedManyWithoutBranchInput
+    savingSchemes?: SavingSchemeUncheckedCreateNestedManyWithoutBranchInput
+    settings?: BranchSettingsUncheckedCreateNestedOneWithoutBranchInput
+    userBranches?: UserBranchUncheckedCreateNestedManyWithoutBranchInput
+    orderBookSettings?: OrderBookSettingsUncheckedCreateNestedOneWithoutBranchInput
+    branchApprovalMatrix?: BranchApprovalMatrixUncheckedCreateNestedManyWithoutBranchInput
+    rfidTags?: RFIDTagUncheckedCreateNestedManyWithoutBranchInput
+    rfidReaders?: RFIDReaderUncheckedCreateNestedManyWithoutBranchInput
+    rfidZones?: RFIDZoneUncheckedCreateNestedManyWithoutBranchInput
+    rfidScanSessions?: RFIDScanSessionUncheckedCreateNestedManyWithoutBranchInput
+    rfidReadEvents?: RFIDReadEventUncheckedCreateNestedManyWithoutBranchInput
+    rfidSettings?: RFIDSettingsUncheckedCreateNestedOneWithoutBranchInput
+    goldRateHistory?: GoldRateHistoryLedgerUncheckedCreateNestedManyWithoutBranchInput
+    returnExchangePolicySettings?: ReturnExchangePolicySettingsUncheckedCreateNestedOneWithoutBranchInput
+    returnExchangeTransactions?: ReturnExchangeTransactionUncheckedCreateNestedManyWithoutBranchInput
+    taxDocuments?: TaxDocumentUncheckedCreateNestedManyWithoutBranchInput
+    bullionSuppliers?: BullionSupplierUncheckedCreateNestedManyWithoutBranchInput
+    purchaseBookings?: PurchaseBookingUncheckedCreateNestedManyWithoutBranchInput
+    purchaseInvoices?: PurchaseInvoiceUncheckedCreateNestedManyWithoutBranchInput
+    purchasePayments?: PurchasePaymentUncheckedCreateNestedManyWithoutBranchInput
+    metalReceipts?: PurchaseMetalReceiptUncheckedCreateNestedManyWithoutBranchInput
+    metalTransfersFrom?: PurchaseMetalTransferUncheckedCreateNestedManyWithoutSourceBranchInput
+    purchaseReturns?: PurchaseReturnUncheckedCreateNestedManyWithoutBranchInput
+    purchaseCreditNotes?: PurchaseCreditNoteUncheckedCreateNestedManyWithoutBranchInput
+    purchaseDebitNotes?: PurchaseDebitNoteUncheckedCreateNestedManyWithoutBranchInput
+    purchaseGSTRecords?: PurchaseGSTRecordUncheckedCreateNestedManyWithoutBranchInput
+    purchaseGSTPeriods?: PurchaseGSTPeriodUncheckedCreateNestedManyWithoutBranchInput
+    verificationRequests?: VerificationRequestUncheckedCreateNestedManyWithoutBranchInput
+  }
+
+  export type BranchCreateOrConnectWithoutTenantInput = {
+    where: BranchWhereUniqueInput
+    create: XOR<BranchCreateWithoutTenantInput, BranchUncheckedCreateWithoutTenantInput>
+  }
+
+  export type BranchCreateManyTenantInputEnvelope = {
+    data: BranchCreateManyTenantInput | BranchCreateManyTenantInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserCreateWithoutTenantInput = {
+    image?: string | null
+    name: string
+    email: string
+    password: string
+    systemRole?: $Enums.SystemRole
+    gender?: $Enums.Gender | null
+    createdAt?: Date | string
+    phone?: string | null
+    address?: string | null
+    aadharNumber?: string | null
+    panNumber?: string | null
+    salary?: number | null
+    bankAccount?: string | null
+    ifscCode?: string | null
+    isCommissionBased?: boolean
+    commissionRate?: number | null
+    totalSales?: number | null
+    lastSaleDate?: Date | string | null
+    photo?: string | null
+    signature?: string | null
+    emergencyContact?: string | null
+    department?: string | null
+    joiningDate?: Date | string
+    status?: $Enums.UserStatus
+    lastLogin?: Date | string | null
+    twoFactorEnabled?: boolean
+    forcePasswordReset?: boolean
+    loginTimeStart?: string | null
+    loginTimeEnd?: string | null
+    allowedIps?: UserCreateallowedIpsInput | string[]
+    maxFailedAttempts?: number
+    role?: RoleCreateNestedOneWithoutUsersInput
+    BookingAdvance?: BookingAdvanceCreateNestedManyWithoutUserInput
+    BookingAuditLog?: BookingAuditLogCreateNestedManyWithoutUserInput
+    BookingLedger?: BookingLedgerCreateNestedManyWithoutUserInput
+    BookingTransfer?: BookingTransferCreateNestedManyWithoutUserInput
+    tagsAssigned?: CustomerTagCreateNestedManyWithoutAssignedByInput
+    DeliverySession?: DeliverySessionCreateNestedManyWithoutUserInput
+    inventoryLedger?: InventoryLedgerCreateNestedManyWithoutCreatedByInput
+    inventoryTransfers?: InventoryTransferCreateNestedManyWithoutCreatedByInput
+    createdInvoices?: InvoiceCreateNestedManyWithoutCreatedByInput
+    MetalExchangeAudit?: MetalExchangeAuditCreateNestedManyWithoutPerformedByInput
+    MetalExchangeSession?: MetalExchangeSessionCreateNestedManyWithoutCreatedByInput
+    Order?: OrderCreateNestedManyWithoutUserInput
+    ProductBooking?: ProductBookingCreateNestedManyWithoutUserInput
+    stockAudits?: StockAuditCreateNestedManyWithoutCreatedByInput
+    tagsCreated?: TagDefinitionCreateNestedManyWithoutCreatedByInput
+    branch?: BranchCreateNestedOneWithoutUsersInput
+    createdBy?: UserCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UserCreateNestedManyWithoutCreatedByInput
+    savingSchemes?: SavingSchemeCreateNestedManyWithoutCreatedByInput
+    requestedReturns?: ReturnExchangeTransactionCreateNestedManyWithoutRequestedByInput
+    inspectedReturns?: ReturnExchangeTransactionCreateNestedManyWithoutInspectedByInput
+    approvedReturns?: ReturnExchangeTransactionCreateNestedManyWithoutApprovedByInput
+    processedReturns?: ReturnExchangeTransactionCreateNestedManyWithoutProcessedByInput
+    returnPhotosUploaded?: ReturnItemPhotoCreateNestedManyWithoutUploadedByInput
+    returnInspections?: ReturnInspectionCreateNestedManyWithoutInspectedByInput
+    refundsRequested?: RefundTransactionCreateNestedManyWithoutRequestedByInput
+    refundsApproved?: RefundTransactionCreateNestedManyWithoutApprovedByInput
+    refundsProcessed?: RefundTransactionCreateNestedManyWithoutProcessedByInput
+    oldGoldSettlementsApproved?: OldGoldSettlementCreateNestedManyWithoutApprovedByInput
+    userBranches?: UserBranchCreateNestedManyWithoutUserInput
+    UserActivityLog?: UserActivityLogCreateNestedManyWithoutUserInput
+    orderVersionsCreated?: OrderVersionCreateNestedManyWithoutUserInput
+    orderDelaysReported?: OrderDelayReasonCreateNestedManyWithoutUserInput
+    AuditLog?: AuditLogCreateNestedManyWithoutPerformedByInput
+    rfidAssignedTags?: RFIDTagCreateNestedManyWithoutAssignedByInput
+    rfidScanSessionsCreated?: RFIDScanSessionCreateNestedManyWithoutCreatedByInput
+    rfidScanSessionsApproved?: RFIDScanSessionCreateNestedManyWithoutApprovedByInput
+    rfidExceptionsResolved?: RFIDExceptionCreateNestedManyWithoutResolvedByInput
+    rfidExceptionsAuthorized?: RFIDExceptionCreateNestedManyWithoutAuthorizedByInput
+    rfidAssignmentsPerformed?: RFIDAssignmentHistoryCreateNestedManyWithoutPerformedByInput
+    rfidAssignmentsAuthorized?: RFIDAssignmentHistoryCreateNestedManyWithoutAuthorizedByInput
+    backupsCreated?: BackupRecordCreateNestedManyWithoutCreatedByInput
+    restoresRequested?: RestoreAuditCreateNestedManyWithoutRequestedByInput
+    restoresAuthorized?: RestoreAuditCreateNestedManyWithoutAuthorizedByInput
+    userSecurity?: UserSecurityCreateNestedOneWithoutUserInput
+    verificationRequestsCreated?: VerificationRequestCreateNestedManyWithoutRequestedByInput
+    verificationRequestsResolved?: VerificationRequestCreateNestedManyWithoutResolvedByInput
+    verificationApprovalsGiven?: VerificationApprovalCreateNestedManyWithoutApproverInput
+    verificationAudits?: VerificationAuditCreateNestedManyWithoutActorInput
+    supplierLedgerEntriesCreated?: SupplierLedgerEntryCreateNestedManyWithoutCreatedByInput
+    purchaseBookingsCreated?: PurchaseBookingCreateNestedManyWithoutCreatedByInput
+    purchaseBookingsVerified?: PurchaseBookingCreateNestedManyWithoutVerifiedByInput
+    purchaseInvoicesCreated?: PurchaseInvoiceCreateNestedManyWithoutCreatedByInput
+    purchasePaymentsCreated?: PurchasePaymentCreateNestedManyWithoutCreatedByInput
+    purchasePaymentsVerified?: PurchasePaymentCreateNestedManyWithoutVerifiedByInput
+    metalReceiptsReceived?: PurchaseMetalReceiptCreateNestedManyWithoutReceivedByInput
+    metalReceiptsVerified?: PurchaseMetalReceiptCreateNestedManyWithoutVerifiedByInput
+    metalTransfersAuthorized?: PurchaseMetalTransferCreateNestedManyWithoutAuthorizedByInput
+    metalTransfersReceived?: PurchaseMetalTransferCreateNestedManyWithoutReceivedByInput
+    purchaseReturnsRequested?: PurchaseReturnCreateNestedManyWithoutRequestedByInput
+    purchaseReturnsApproved?: PurchaseReturnCreateNestedManyWithoutApprovedByInput
+    purchaseCreditNotesCreated?: PurchaseCreditNoteCreateNestedManyWithoutCreatedByInput
+    purchaseDebitNotesCreated?: PurchaseDebitNoteCreateNestedManyWithoutCreatedByInput
+    gstPeriodsLocked?: PurchaseGSTPeriodCreateNestedManyWithoutLockedByInput
+    purchaseDocumentsUploaded?: PurchaseDocumentCreateNestedManyWithoutUploadedByInput
+  }
+
+  export type UserUncheckedCreateWithoutTenantInput = {
+    id?: number
+    image?: string | null
+    name: string
+    email: string
+    password: string
+    systemRole?: $Enums.SystemRole
+    roleId?: number | null
+    gender?: $Enums.Gender | null
+    branchId?: number | null
+    createdById?: number | null
+    createdAt?: Date | string
+    phone?: string | null
+    address?: string | null
+    aadharNumber?: string | null
+    panNumber?: string | null
+    salary?: number | null
+    bankAccount?: string | null
+    ifscCode?: string | null
+    isCommissionBased?: boolean
+    commissionRate?: number | null
+    totalSales?: number | null
+    lastSaleDate?: Date | string | null
+    photo?: string | null
+    signature?: string | null
+    emergencyContact?: string | null
+    department?: string | null
+    joiningDate?: Date | string
+    status?: $Enums.UserStatus
+    lastLogin?: Date | string | null
+    twoFactorEnabled?: boolean
+    forcePasswordReset?: boolean
+    loginTimeStart?: string | null
+    loginTimeEnd?: string | null
+    allowedIps?: UserCreateallowedIpsInput | string[]
+    maxFailedAttempts?: number
+    BookingAdvance?: BookingAdvanceUncheckedCreateNestedManyWithoutUserInput
+    BookingAuditLog?: BookingAuditLogUncheckedCreateNestedManyWithoutUserInput
+    BookingLedger?: BookingLedgerUncheckedCreateNestedManyWithoutUserInput
+    BookingTransfer?: BookingTransferUncheckedCreateNestedManyWithoutUserInput
+    tagsAssigned?: CustomerTagUncheckedCreateNestedManyWithoutAssignedByInput
+    DeliverySession?: DeliverySessionUncheckedCreateNestedManyWithoutUserInput
+    inventoryLedger?: InventoryLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+    inventoryTransfers?: InventoryTransferUncheckedCreateNestedManyWithoutCreatedByInput
+    createdInvoices?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+    MetalExchangeAudit?: MetalExchangeAuditUncheckedCreateNestedManyWithoutPerformedByInput
+    MetalExchangeSession?: MetalExchangeSessionUncheckedCreateNestedManyWithoutCreatedByInput
+    Order?: OrderUncheckedCreateNestedManyWithoutUserInput
+    ProductBooking?: ProductBookingUncheckedCreateNestedManyWithoutUserInput
+    stockAudits?: StockAuditUncheckedCreateNestedManyWithoutCreatedByInput
+    tagsCreated?: TagDefinitionUncheckedCreateNestedManyWithoutCreatedByInput
+    createdUsers?: UserUncheckedCreateNestedManyWithoutCreatedByInput
+    savingSchemes?: SavingSchemeUncheckedCreateNestedManyWithoutCreatedByInput
+    requestedReturns?: ReturnExchangeTransactionUncheckedCreateNestedManyWithoutRequestedByInput
+    inspectedReturns?: ReturnExchangeTransactionUncheckedCreateNestedManyWithoutInspectedByInput
+    approvedReturns?: ReturnExchangeTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+    processedReturns?: ReturnExchangeTransactionUncheckedCreateNestedManyWithoutProcessedByInput
+    returnPhotosUploaded?: ReturnItemPhotoUncheckedCreateNestedManyWithoutUploadedByInput
+    returnInspections?: ReturnInspectionUncheckedCreateNestedManyWithoutInspectedByInput
+    refundsRequested?: RefundTransactionUncheckedCreateNestedManyWithoutRequestedByInput
+    refundsApproved?: RefundTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+    refundsProcessed?: RefundTransactionUncheckedCreateNestedManyWithoutProcessedByInput
+    oldGoldSettlementsApproved?: OldGoldSettlementUncheckedCreateNestedManyWithoutApprovedByInput
+    userBranches?: UserBranchUncheckedCreateNestedManyWithoutUserInput
+    UserActivityLog?: UserActivityLogUncheckedCreateNestedManyWithoutUserInput
+    orderVersionsCreated?: OrderVersionUncheckedCreateNestedManyWithoutUserInput
+    orderDelaysReported?: OrderDelayReasonUncheckedCreateNestedManyWithoutUserInput
+    AuditLog?: AuditLogUncheckedCreateNestedManyWithoutPerformedByInput
+    rfidAssignedTags?: RFIDTagUncheckedCreateNestedManyWithoutAssignedByInput
+    rfidScanSessionsCreated?: RFIDScanSessionUncheckedCreateNestedManyWithoutCreatedByInput
+    rfidScanSessionsApproved?: RFIDScanSessionUncheckedCreateNestedManyWithoutApprovedByInput
+    rfidExceptionsResolved?: RFIDExceptionUncheckedCreateNestedManyWithoutResolvedByInput
+    rfidExceptionsAuthorized?: RFIDExceptionUncheckedCreateNestedManyWithoutAuthorizedByInput
+    rfidAssignmentsPerformed?: RFIDAssignmentHistoryUncheckedCreateNestedManyWithoutPerformedByInput
+    rfidAssignmentsAuthorized?: RFIDAssignmentHistoryUncheckedCreateNestedManyWithoutAuthorizedByInput
+    backupsCreated?: BackupRecordUncheckedCreateNestedManyWithoutCreatedByInput
+    restoresRequested?: RestoreAuditUncheckedCreateNestedManyWithoutRequestedByInput
+    restoresAuthorized?: RestoreAuditUncheckedCreateNestedManyWithoutAuthorizedByInput
+    userSecurity?: UserSecurityUncheckedCreateNestedOneWithoutUserInput
+    verificationRequestsCreated?: VerificationRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    verificationRequestsResolved?: VerificationRequestUncheckedCreateNestedManyWithoutResolvedByInput
+    verificationApprovalsGiven?: VerificationApprovalUncheckedCreateNestedManyWithoutApproverInput
+    verificationAudits?: VerificationAuditUncheckedCreateNestedManyWithoutActorInput
+    supplierLedgerEntriesCreated?: SupplierLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+    purchaseBookingsCreated?: PurchaseBookingUncheckedCreateNestedManyWithoutCreatedByInput
+    purchaseBookingsVerified?: PurchaseBookingUncheckedCreateNestedManyWithoutVerifiedByInput
+    purchaseInvoicesCreated?: PurchaseInvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+    purchasePaymentsCreated?: PurchasePaymentUncheckedCreateNestedManyWithoutCreatedByInput
+    purchasePaymentsVerified?: PurchasePaymentUncheckedCreateNestedManyWithoutVerifiedByInput
+    metalReceiptsReceived?: PurchaseMetalReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+    metalReceiptsVerified?: PurchaseMetalReceiptUncheckedCreateNestedManyWithoutVerifiedByInput
+    metalTransfersAuthorized?: PurchaseMetalTransferUncheckedCreateNestedManyWithoutAuthorizedByInput
+    metalTransfersReceived?: PurchaseMetalTransferUncheckedCreateNestedManyWithoutReceivedByInput
+    purchaseReturnsRequested?: PurchaseReturnUncheckedCreateNestedManyWithoutRequestedByInput
+    purchaseReturnsApproved?: PurchaseReturnUncheckedCreateNestedManyWithoutApprovedByInput
+    purchaseCreditNotesCreated?: PurchaseCreditNoteUncheckedCreateNestedManyWithoutCreatedByInput
+    purchaseDebitNotesCreated?: PurchaseDebitNoteUncheckedCreateNestedManyWithoutCreatedByInput
+    gstPeriodsLocked?: PurchaseGSTPeriodUncheckedCreateNestedManyWithoutLockedByInput
+    purchaseDocumentsUploaded?: PurchaseDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  }
+
+  export type UserCreateOrConnectWithoutTenantInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutTenantInput, UserUncheckedCreateWithoutTenantInput>
+  }
+
+  export type UserCreateManyTenantInputEnvelope = {
+    data: UserCreateManyTenantInput | UserCreateManyTenantInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type DemoLeadCreateWithoutTenantSubscriptionInput = {
+    name: string
+    email: string
+    shopName: string
+    phone?: string | null
+    source?: string
+    isConvertedToPaid?: boolean
+    convertedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DemoLeadUncheckedCreateWithoutTenantSubscriptionInput = {
+    id?: number
+    name: string
+    email: string
+    shopName: string
+    phone?: string | null
+    source?: string
+    isConvertedToPaid?: boolean
+    convertedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DemoLeadCreateOrConnectWithoutTenantSubscriptionInput = {
+    where: DemoLeadWhereUniqueInput
+    create: XOR<DemoLeadCreateWithoutTenantSubscriptionInput, DemoLeadUncheckedCreateWithoutTenantSubscriptionInput>
+  }
+
+  export type BranchUpsertWithWhereUniqueWithoutTenantInput = {
+    where: BranchWhereUniqueInput
+    update: XOR<BranchUpdateWithoutTenantInput, BranchUncheckedUpdateWithoutTenantInput>
+    create: XOR<BranchCreateWithoutTenantInput, BranchUncheckedCreateWithoutTenantInput>
+  }
+
+  export type BranchUpdateWithWhereUniqueWithoutTenantInput = {
+    where: BranchWhereUniqueInput
+    data: XOR<BranchUpdateWithoutTenantInput, BranchUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type BranchUpdateManyWithWhereWithoutTenantInput = {
+    where: BranchScalarWhereInput
+    data: XOR<BranchUpdateManyMutationInput, BranchUncheckedUpdateManyWithoutTenantInput>
+  }
+
+  export type BranchScalarWhereInput = {
+    AND?: BranchScalarWhereInput | BranchScalarWhereInput[]
+    OR?: BranchScalarWhereInput[]
+    NOT?: BranchScalarWhereInput | BranchScalarWhereInput[]
+    id?: IntFilter<"Branch"> | number
+    name?: StringFilter<"Branch"> | string
+    address?: StringFilter<"Branch"> | string
+    city?: StringFilter<"Branch"> | string
+    state?: StringFilter<"Branch"> | string
+    pincode?: StringFilter<"Branch"> | string
+    country?: StringFilter<"Branch"> | string
+    phone?: StringFilter<"Branch"> | string
+    email?: StringFilter<"Branch"> | string
+    createdAt?: DateTimeFilter<"Branch"> | Date | string
+    updatedAt?: DateTimeFilter<"Branch"> | Date | string
+    isDemoBranch?: BoolFilter<"Branch"> | boolean
+    tenantId?: StringNullableFilter<"Branch"> | string | null
+  }
+
+  export type UserUpsertWithWhereUniqueWithoutTenantInput = {
+    where: UserWhereUniqueInput
+    update: XOR<UserUpdateWithoutTenantInput, UserUncheckedUpdateWithoutTenantInput>
+    create: XOR<UserCreateWithoutTenantInput, UserUncheckedCreateWithoutTenantInput>
+  }
+
+  export type UserUpdateWithWhereUniqueWithoutTenantInput = {
+    where: UserWhereUniqueInput
+    data: XOR<UserUpdateWithoutTenantInput, UserUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type UserUpdateManyWithWhereWithoutTenantInput = {
+    where: UserScalarWhereInput
+    data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyWithoutTenantInput>
+  }
+
+  export type DemoLeadUpsertWithoutTenantSubscriptionInput = {
+    update: XOR<DemoLeadUpdateWithoutTenantSubscriptionInput, DemoLeadUncheckedUpdateWithoutTenantSubscriptionInput>
+    create: XOR<DemoLeadCreateWithoutTenantSubscriptionInput, DemoLeadUncheckedCreateWithoutTenantSubscriptionInput>
+    where?: DemoLeadWhereInput
+  }
+
+  export type DemoLeadUpdateToOneWithWhereWithoutTenantSubscriptionInput = {
+    where?: DemoLeadWhereInput
+    data: XOR<DemoLeadUpdateWithoutTenantSubscriptionInput, DemoLeadUncheckedUpdateWithoutTenantSubscriptionInput>
+  }
+
+  export type DemoLeadUpdateWithoutTenantSubscriptionInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    shopName?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: StringFieldUpdateOperationsInput | string
+    isConvertedToPaid?: BoolFieldUpdateOperationsInput | boolean
+    convertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DemoLeadUncheckedUpdateWithoutTenantSubscriptionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    shopName?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: StringFieldUpdateOperationsInput | string
+    isConvertedToPaid?: BoolFieldUpdateOperationsInput | boolean
+    convertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TenantSubscriptionCreateWithoutDemoLeadInput = {
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchCreateNestedManyWithoutTenantInput
+    users?: UserCreateNestedManyWithoutTenantInput
+  }
+
+  export type TenantSubscriptionUncheckedCreateWithoutDemoLeadInput = {
+    id?: number
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
+    users?: UserUncheckedCreateNestedManyWithoutTenantInput
+  }
+
+  export type TenantSubscriptionCreateOrConnectWithoutDemoLeadInput = {
+    where: TenantSubscriptionWhereUniqueInput
+    create: XOR<TenantSubscriptionCreateWithoutDemoLeadInput, TenantSubscriptionUncheckedCreateWithoutDemoLeadInput>
+  }
+
+  export type TenantSubscriptionUpsertWithoutDemoLeadInput = {
+    update: XOR<TenantSubscriptionUpdateWithoutDemoLeadInput, TenantSubscriptionUncheckedUpdateWithoutDemoLeadInput>
+    create: XOR<TenantSubscriptionCreateWithoutDemoLeadInput, TenantSubscriptionUncheckedCreateWithoutDemoLeadInput>
+    where?: TenantSubscriptionWhereInput
+  }
+
+  export type TenantSubscriptionUpdateToOneWithWhereWithoutDemoLeadInput = {
+    where?: TenantSubscriptionWhereInput
+    data: XOR<TenantSubscriptionUpdateWithoutDemoLeadInput, TenantSubscriptionUncheckedUpdateWithoutDemoLeadInput>
+  }
+
+  export type TenantSubscriptionUpdateWithoutDemoLeadInput = {
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUpdateManyWithoutTenantNestedInput
+    users?: UserUpdateManyWithoutTenantNestedInput
+  }
+
+  export type TenantSubscriptionUncheckedUpdateWithoutDemoLeadInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
+    users?: UserUncheckedUpdateManyWithoutTenantNestedInput
   }
 
   export type DraftInvoiceCreateManyBranchInput = {
@@ -333470,6 +338746,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
   }
 
   export type WholesalerCreateManyBranchInput = {
@@ -335106,6 +340383,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutBranchInput = {
@@ -335143,6 +340421,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -335243,6 +340522,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type WholesalerUpdateWithoutBranchInput = {
@@ -337415,6 +342695,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
   }
 
   export type SavingSchemeCreateManyCreatedByInput = {
@@ -339393,6 +344674,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCreatedByInput = {
@@ -339430,6 +344712,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -339530,6 +344813,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type SavingSchemeUpdateWithoutCreatedByInput = {
@@ -347699,6 +352983,7 @@ export namespace Prisma {
     loginTimeEnd?: string | null
     allowedIps?: UserCreateallowedIpsInput | string[]
     maxFailedAttempts?: number
+    tenantId?: string | null
   }
 
   export type ApprovalMatrixCreateManyRoleInput = {
@@ -347803,6 +353088,7 @@ export namespace Prisma {
     purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
     gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
     purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRoleInput = {
@@ -347840,6 +353126,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
     BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
     BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -347940,6 +353227,7 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ApprovalMatrixUpdateWithoutRoleInput = {
@@ -353420,6 +358708,438 @@ export namespace Prisma {
     uploadedById?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BranchCreateManyTenantInput = {
+    id?: number
+    name: string
+    address: string
+    city: string
+    state: string
+    pincode: string
+    country?: string
+    phone: string
+    email: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isDemoBranch?: boolean
+  }
+
+  export type UserCreateManyTenantInput = {
+    id?: number
+    image?: string | null
+    name: string
+    email: string
+    password: string
+    systemRole?: $Enums.SystemRole
+    roleId?: number | null
+    gender?: $Enums.Gender | null
+    branchId?: number | null
+    createdById?: number | null
+    createdAt?: Date | string
+    phone?: string | null
+    address?: string | null
+    aadharNumber?: string | null
+    panNumber?: string | null
+    salary?: number | null
+    bankAccount?: string | null
+    ifscCode?: string | null
+    isCommissionBased?: boolean
+    commissionRate?: number | null
+    totalSales?: number | null
+    lastSaleDate?: Date | string | null
+    photo?: string | null
+    signature?: string | null
+    emergencyContact?: string | null
+    department?: string | null
+    joiningDate?: Date | string
+    status?: $Enums.UserStatus
+    lastLogin?: Date | string | null
+    twoFactorEnabled?: boolean
+    forcePasswordReset?: boolean
+    loginTimeStart?: string | null
+    loginTimeEnd?: string | null
+    allowedIps?: UserCreateallowedIpsInput | string[]
+    maxFailedAttempts?: number
+  }
+
+  export type BranchUpdateWithoutTenantInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    DraftInvoice?: DraftInvoiceUpdateManyWithoutBranchNestedInput
+    BookingAdvance?: BookingAdvanceUpdateManyWithoutBranchNestedInput
+    BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
+    BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferUpdateManyWithoutBranch_BookingTransfer_toBranchIdToBranchNestedInput
+    categories?: CategoryUpdateManyWithoutBranchNestedInput
+    costLayers?: InventoryCostLayerUpdateManyWithoutBranchNestedInput
+    inventoryLedger?: InventoryLedgerUpdateManyWithoutBranchNestedInput
+    transfersFrom?: InventoryTransferUpdateManyWithoutFromBranchNestedInput
+    transfersTo?: InventoryTransferUpdateManyWithoutToBranchNestedInput
+    invoices?: InvoiceUpdateManyWithoutBranchNestedInput
+    MetalExchangeSession?: MetalExchangeSessionUpdateManyWithoutBranchNestedInput
+    ProductBooking?: ProductBookingUpdateManyWithoutBranchNestedInput
+    branchCosts?: ProductBranchCostUpdateManyWithoutBranchNestedInput
+    inventory?: ProductItemUpdateManyWithoutBranchNestedInput
+    purchases?: PurchaseUpdateManyWithoutBranchNestedInput
+    stockAudits?: StockAuditUpdateManyWithoutBranchNestedInput
+    subCategories?: SubCategoryUpdateManyWithoutBranchNestedInput
+    tagDefinitions?: TagDefinitionUpdateManyWithoutBranchNestedInput
+    transactions?: TransactionUpdateManyWithoutBranchNestedInput
+    users?: UserUpdateManyWithoutBranchNestedInput
+    wholesalers?: WholesalerUpdateManyWithoutBranchNestedInput
+    savingSchemes?: SavingSchemeUpdateManyWithoutBranchNestedInput
+    settings?: BranchSettingsUpdateOneWithoutBranchNestedInput
+    userBranches?: UserBranchUpdateManyWithoutBranchNestedInput
+    orderBookSettings?: OrderBookSettingsUpdateOneWithoutBranchNestedInput
+    branchApprovalMatrix?: BranchApprovalMatrixUpdateManyWithoutBranchNestedInput
+    rfidTags?: RFIDTagUpdateManyWithoutBranchNestedInput
+    rfidReaders?: RFIDReaderUpdateManyWithoutBranchNestedInput
+    rfidZones?: RFIDZoneUpdateManyWithoutBranchNestedInput
+    rfidScanSessions?: RFIDScanSessionUpdateManyWithoutBranchNestedInput
+    rfidReadEvents?: RFIDReadEventUpdateManyWithoutBranchNestedInput
+    rfidSettings?: RFIDSettingsUpdateOneWithoutBranchNestedInput
+    goldRateHistory?: GoldRateHistoryLedgerUpdateManyWithoutBranchNestedInput
+    returnExchangePolicySettings?: ReturnExchangePolicySettingsUpdateOneWithoutBranchNestedInput
+    returnExchangeTransactions?: ReturnExchangeTransactionUpdateManyWithoutBranchNestedInput
+    taxDocuments?: TaxDocumentUpdateManyWithoutBranchNestedInput
+    bullionSuppliers?: BullionSupplierUpdateManyWithoutBranchNestedInput
+    purchaseBookings?: PurchaseBookingUpdateManyWithoutBranchNestedInput
+    purchaseInvoices?: PurchaseInvoiceUpdateManyWithoutBranchNestedInput
+    purchasePayments?: PurchasePaymentUpdateManyWithoutBranchNestedInput
+    metalReceipts?: PurchaseMetalReceiptUpdateManyWithoutBranchNestedInput
+    metalTransfersFrom?: PurchaseMetalTransferUpdateManyWithoutSourceBranchNestedInput
+    purchaseReturns?: PurchaseReturnUpdateManyWithoutBranchNestedInput
+    purchaseCreditNotes?: PurchaseCreditNoteUpdateManyWithoutBranchNestedInput
+    purchaseDebitNotes?: PurchaseDebitNoteUpdateManyWithoutBranchNestedInput
+    purchaseGSTRecords?: PurchaseGSTRecordUpdateManyWithoutBranchNestedInput
+    purchaseGSTPeriods?: PurchaseGSTPeriodUpdateManyWithoutBranchNestedInput
+    verificationRequests?: VerificationRequestUpdateManyWithoutBranchNestedInput
+  }
+
+  export type BranchUncheckedUpdateWithoutTenantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+    DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutBranchNestedInput
+    BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+    BookingTransfer_BookingTransfer_fromBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_fromBranchIdToBranchNestedInput
+    BookingTransfer_BookingTransfer_toBranchIdToBranch?: BookingTransferUncheckedUpdateManyWithoutBranch_BookingTransfer_toBranchIdToBranchNestedInput
+    categories?: CategoryUncheckedUpdateManyWithoutBranchNestedInput
+    costLayers?: InventoryCostLayerUncheckedUpdateManyWithoutBranchNestedInput
+    inventoryLedger?: InventoryLedgerUncheckedUpdateManyWithoutBranchNestedInput
+    transfersFrom?: InventoryTransferUncheckedUpdateManyWithoutFromBranchNestedInput
+    transfersTo?: InventoryTransferUncheckedUpdateManyWithoutToBranchNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+    MetalExchangeSession?: MetalExchangeSessionUncheckedUpdateManyWithoutBranchNestedInput
+    ProductBooking?: ProductBookingUncheckedUpdateManyWithoutBranchNestedInput
+    branchCosts?: ProductBranchCostUncheckedUpdateManyWithoutBranchNestedInput
+    inventory?: ProductItemUncheckedUpdateManyWithoutBranchNestedInput
+    purchases?: PurchaseUncheckedUpdateManyWithoutBranchNestedInput
+    stockAudits?: StockAuditUncheckedUpdateManyWithoutBranchNestedInput
+    subCategories?: SubCategoryUncheckedUpdateManyWithoutBranchNestedInput
+    tagDefinitions?: TagDefinitionUncheckedUpdateManyWithoutBranchNestedInput
+    transactions?: TransactionUncheckedUpdateManyWithoutBranchNestedInput
+    users?: UserUncheckedUpdateManyWithoutBranchNestedInput
+    wholesalers?: WholesalerUncheckedUpdateManyWithoutBranchNestedInput
+    savingSchemes?: SavingSchemeUncheckedUpdateManyWithoutBranchNestedInput
+    settings?: BranchSettingsUncheckedUpdateOneWithoutBranchNestedInput
+    userBranches?: UserBranchUncheckedUpdateManyWithoutBranchNestedInput
+    orderBookSettings?: OrderBookSettingsUncheckedUpdateOneWithoutBranchNestedInput
+    branchApprovalMatrix?: BranchApprovalMatrixUncheckedUpdateManyWithoutBranchNestedInput
+    rfidTags?: RFIDTagUncheckedUpdateManyWithoutBranchNestedInput
+    rfidReaders?: RFIDReaderUncheckedUpdateManyWithoutBranchNestedInput
+    rfidZones?: RFIDZoneUncheckedUpdateManyWithoutBranchNestedInput
+    rfidScanSessions?: RFIDScanSessionUncheckedUpdateManyWithoutBranchNestedInput
+    rfidReadEvents?: RFIDReadEventUncheckedUpdateManyWithoutBranchNestedInput
+    rfidSettings?: RFIDSettingsUncheckedUpdateOneWithoutBranchNestedInput
+    goldRateHistory?: GoldRateHistoryLedgerUncheckedUpdateManyWithoutBranchNestedInput
+    returnExchangePolicySettings?: ReturnExchangePolicySettingsUncheckedUpdateOneWithoutBranchNestedInput
+    returnExchangeTransactions?: ReturnExchangeTransactionUncheckedUpdateManyWithoutBranchNestedInput
+    taxDocuments?: TaxDocumentUncheckedUpdateManyWithoutBranchNestedInput
+    bullionSuppliers?: BullionSupplierUncheckedUpdateManyWithoutBranchNestedInput
+    purchaseBookings?: PurchaseBookingUncheckedUpdateManyWithoutBranchNestedInput
+    purchaseInvoices?: PurchaseInvoiceUncheckedUpdateManyWithoutBranchNestedInput
+    purchasePayments?: PurchasePaymentUncheckedUpdateManyWithoutBranchNestedInput
+    metalReceipts?: PurchaseMetalReceiptUncheckedUpdateManyWithoutBranchNestedInput
+    metalTransfersFrom?: PurchaseMetalTransferUncheckedUpdateManyWithoutSourceBranchNestedInput
+    purchaseReturns?: PurchaseReturnUncheckedUpdateManyWithoutBranchNestedInput
+    purchaseCreditNotes?: PurchaseCreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+    purchaseDebitNotes?: PurchaseDebitNoteUncheckedUpdateManyWithoutBranchNestedInput
+    purchaseGSTRecords?: PurchaseGSTRecordUncheckedUpdateManyWithoutBranchNestedInput
+    purchaseGSTPeriods?: PurchaseGSTPeriodUncheckedUpdateManyWithoutBranchNestedInput
+    verificationRequests?: VerificationRequestUncheckedUpdateManyWithoutBranchNestedInput
+  }
+
+  export type BranchUncheckedUpdateManyWithoutTenantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isDemoBranch?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type UserUpdateWithoutTenantInput = {
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
+    gender?: NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    aadharNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    panNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableFloatFieldUpdateOperationsInput | number | null
+    bankAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    isCommissionBased?: BoolFieldUpdateOperationsInput | boolean
+    commissionRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    totalSales?: NullableFloatFieldUpdateOperationsInput | number | null
+    lastSaleDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    joiningDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    lastLogin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    forcePasswordReset?: BoolFieldUpdateOperationsInput | boolean
+    loginTimeStart?: NullableStringFieldUpdateOperationsInput | string | null
+    loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedIps?: UserUpdateallowedIpsInput | string[]
+    maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    role?: RoleUpdateOneWithoutUsersNestedInput
+    BookingAdvance?: BookingAdvanceUpdateManyWithoutUserNestedInput
+    BookingAuditLog?: BookingAuditLogUpdateManyWithoutUserNestedInput
+    BookingLedger?: BookingLedgerUpdateManyWithoutUserNestedInput
+    BookingTransfer?: BookingTransferUpdateManyWithoutUserNestedInput
+    tagsAssigned?: CustomerTagUpdateManyWithoutAssignedByNestedInput
+    DeliverySession?: DeliverySessionUpdateManyWithoutUserNestedInput
+    inventoryLedger?: InventoryLedgerUpdateManyWithoutCreatedByNestedInput
+    inventoryTransfers?: InventoryTransferUpdateManyWithoutCreatedByNestedInput
+    createdInvoices?: InvoiceUpdateManyWithoutCreatedByNestedInput
+    MetalExchangeAudit?: MetalExchangeAuditUpdateManyWithoutPerformedByNestedInput
+    MetalExchangeSession?: MetalExchangeSessionUpdateManyWithoutCreatedByNestedInput
+    Order?: OrderUpdateManyWithoutUserNestedInput
+    ProductBooking?: ProductBookingUpdateManyWithoutUserNestedInput
+    stockAudits?: StockAuditUpdateManyWithoutCreatedByNestedInput
+    tagsCreated?: TagDefinitionUpdateManyWithoutCreatedByNestedInput
+    branch?: BranchUpdateOneWithoutUsersNestedInput
+    createdBy?: UserUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UserUpdateManyWithoutCreatedByNestedInput
+    savingSchemes?: SavingSchemeUpdateManyWithoutCreatedByNestedInput
+    requestedReturns?: ReturnExchangeTransactionUpdateManyWithoutRequestedByNestedInput
+    inspectedReturns?: ReturnExchangeTransactionUpdateManyWithoutInspectedByNestedInput
+    approvedReturns?: ReturnExchangeTransactionUpdateManyWithoutApprovedByNestedInput
+    processedReturns?: ReturnExchangeTransactionUpdateManyWithoutProcessedByNestedInput
+    returnPhotosUploaded?: ReturnItemPhotoUpdateManyWithoutUploadedByNestedInput
+    returnInspections?: ReturnInspectionUpdateManyWithoutInspectedByNestedInput
+    refundsRequested?: RefundTransactionUpdateManyWithoutRequestedByNestedInput
+    refundsApproved?: RefundTransactionUpdateManyWithoutApprovedByNestedInput
+    refundsProcessed?: RefundTransactionUpdateManyWithoutProcessedByNestedInput
+    oldGoldSettlementsApproved?: OldGoldSettlementUpdateManyWithoutApprovedByNestedInput
+    userBranches?: UserBranchUpdateManyWithoutUserNestedInput
+    UserActivityLog?: UserActivityLogUpdateManyWithoutUserNestedInput
+    orderVersionsCreated?: OrderVersionUpdateManyWithoutUserNestedInput
+    orderDelaysReported?: OrderDelayReasonUpdateManyWithoutUserNestedInput
+    AuditLog?: AuditLogUpdateManyWithoutPerformedByNestedInput
+    rfidAssignedTags?: RFIDTagUpdateManyWithoutAssignedByNestedInput
+    rfidScanSessionsCreated?: RFIDScanSessionUpdateManyWithoutCreatedByNestedInput
+    rfidScanSessionsApproved?: RFIDScanSessionUpdateManyWithoutApprovedByNestedInput
+    rfidExceptionsResolved?: RFIDExceptionUpdateManyWithoutResolvedByNestedInput
+    rfidExceptionsAuthorized?: RFIDExceptionUpdateManyWithoutAuthorizedByNestedInput
+    rfidAssignmentsPerformed?: RFIDAssignmentHistoryUpdateManyWithoutPerformedByNestedInput
+    rfidAssignmentsAuthorized?: RFIDAssignmentHistoryUpdateManyWithoutAuthorizedByNestedInput
+    backupsCreated?: BackupRecordUpdateManyWithoutCreatedByNestedInput
+    restoresRequested?: RestoreAuditUpdateManyWithoutRequestedByNestedInput
+    restoresAuthorized?: RestoreAuditUpdateManyWithoutAuthorizedByNestedInput
+    userSecurity?: UserSecurityUpdateOneWithoutUserNestedInput
+    verificationRequestsCreated?: VerificationRequestUpdateManyWithoutRequestedByNestedInput
+    verificationRequestsResolved?: VerificationRequestUpdateManyWithoutResolvedByNestedInput
+    verificationApprovalsGiven?: VerificationApprovalUpdateManyWithoutApproverNestedInput
+    verificationAudits?: VerificationAuditUpdateManyWithoutActorNestedInput
+    supplierLedgerEntriesCreated?: SupplierLedgerEntryUpdateManyWithoutCreatedByNestedInput
+    purchaseBookingsCreated?: PurchaseBookingUpdateManyWithoutCreatedByNestedInput
+    purchaseBookingsVerified?: PurchaseBookingUpdateManyWithoutVerifiedByNestedInput
+    purchaseInvoicesCreated?: PurchaseInvoiceUpdateManyWithoutCreatedByNestedInput
+    purchasePaymentsCreated?: PurchasePaymentUpdateManyWithoutCreatedByNestedInput
+    purchasePaymentsVerified?: PurchasePaymentUpdateManyWithoutVerifiedByNestedInput
+    metalReceiptsReceived?: PurchaseMetalReceiptUpdateManyWithoutReceivedByNestedInput
+    metalReceiptsVerified?: PurchaseMetalReceiptUpdateManyWithoutVerifiedByNestedInput
+    metalTransfersAuthorized?: PurchaseMetalTransferUpdateManyWithoutAuthorizedByNestedInput
+    metalTransfersReceived?: PurchaseMetalTransferUpdateManyWithoutReceivedByNestedInput
+    purchaseReturnsRequested?: PurchaseReturnUpdateManyWithoutRequestedByNestedInput
+    purchaseReturnsApproved?: PurchaseReturnUpdateManyWithoutApprovedByNestedInput
+    purchaseCreditNotesCreated?: PurchaseCreditNoteUpdateManyWithoutCreatedByNestedInput
+    purchaseDebitNotesCreated?: PurchaseDebitNoteUpdateManyWithoutCreatedByNestedInput
+    gstPeriodsLocked?: PurchaseGSTPeriodUpdateManyWithoutLockedByNestedInput
+    purchaseDocumentsUploaded?: PurchaseDocumentUpdateManyWithoutUploadedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutTenantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
+    roleId?: NullableIntFieldUpdateOperationsInput | number | null
+    gender?: NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+    branchId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    aadharNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    panNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableFloatFieldUpdateOperationsInput | number | null
+    bankAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    isCommissionBased?: BoolFieldUpdateOperationsInput | boolean
+    commissionRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    totalSales?: NullableFloatFieldUpdateOperationsInput | number | null
+    lastSaleDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    joiningDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    lastLogin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    forcePasswordReset?: BoolFieldUpdateOperationsInput | boolean
+    loginTimeStart?: NullableStringFieldUpdateOperationsInput | string | null
+    loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedIps?: UserUpdateallowedIpsInput | string[]
+    maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+    BookingAdvance?: BookingAdvanceUncheckedUpdateManyWithoutUserNestedInput
+    BookingAuditLog?: BookingAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    BookingLedger?: BookingLedgerUncheckedUpdateManyWithoutUserNestedInput
+    BookingTransfer?: BookingTransferUncheckedUpdateManyWithoutUserNestedInput
+    tagsAssigned?: CustomerTagUncheckedUpdateManyWithoutAssignedByNestedInput
+    DeliverySession?: DeliverySessionUncheckedUpdateManyWithoutUserNestedInput
+    inventoryLedger?: InventoryLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+    inventoryTransfers?: InventoryTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+    createdInvoices?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+    MetalExchangeAudit?: MetalExchangeAuditUncheckedUpdateManyWithoutPerformedByNestedInput
+    MetalExchangeSession?: MetalExchangeSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+    Order?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    ProductBooking?: ProductBookingUncheckedUpdateManyWithoutUserNestedInput
+    stockAudits?: StockAuditUncheckedUpdateManyWithoutCreatedByNestedInput
+    tagsCreated?: TagDefinitionUncheckedUpdateManyWithoutCreatedByNestedInput
+    createdUsers?: UserUncheckedUpdateManyWithoutCreatedByNestedInput
+    savingSchemes?: SavingSchemeUncheckedUpdateManyWithoutCreatedByNestedInput
+    requestedReturns?: ReturnExchangeTransactionUncheckedUpdateManyWithoutRequestedByNestedInput
+    inspectedReturns?: ReturnExchangeTransactionUncheckedUpdateManyWithoutInspectedByNestedInput
+    approvedReturns?: ReturnExchangeTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+    processedReturns?: ReturnExchangeTransactionUncheckedUpdateManyWithoutProcessedByNestedInput
+    returnPhotosUploaded?: ReturnItemPhotoUncheckedUpdateManyWithoutUploadedByNestedInput
+    returnInspections?: ReturnInspectionUncheckedUpdateManyWithoutInspectedByNestedInput
+    refundsRequested?: RefundTransactionUncheckedUpdateManyWithoutRequestedByNestedInput
+    refundsApproved?: RefundTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+    refundsProcessed?: RefundTransactionUncheckedUpdateManyWithoutProcessedByNestedInput
+    oldGoldSettlementsApproved?: OldGoldSettlementUncheckedUpdateManyWithoutApprovedByNestedInput
+    userBranches?: UserBranchUncheckedUpdateManyWithoutUserNestedInput
+    UserActivityLog?: UserActivityLogUncheckedUpdateManyWithoutUserNestedInput
+    orderVersionsCreated?: OrderVersionUncheckedUpdateManyWithoutUserNestedInput
+    orderDelaysReported?: OrderDelayReasonUncheckedUpdateManyWithoutUserNestedInput
+    AuditLog?: AuditLogUncheckedUpdateManyWithoutPerformedByNestedInput
+    rfidAssignedTags?: RFIDTagUncheckedUpdateManyWithoutAssignedByNestedInput
+    rfidScanSessionsCreated?: RFIDScanSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+    rfidScanSessionsApproved?: RFIDScanSessionUncheckedUpdateManyWithoutApprovedByNestedInput
+    rfidExceptionsResolved?: RFIDExceptionUncheckedUpdateManyWithoutResolvedByNestedInput
+    rfidExceptionsAuthorized?: RFIDExceptionUncheckedUpdateManyWithoutAuthorizedByNestedInput
+    rfidAssignmentsPerformed?: RFIDAssignmentHistoryUncheckedUpdateManyWithoutPerformedByNestedInput
+    rfidAssignmentsAuthorized?: RFIDAssignmentHistoryUncheckedUpdateManyWithoutAuthorizedByNestedInput
+    backupsCreated?: BackupRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+    restoresRequested?: RestoreAuditUncheckedUpdateManyWithoutRequestedByNestedInput
+    restoresAuthorized?: RestoreAuditUncheckedUpdateManyWithoutAuthorizedByNestedInput
+    userSecurity?: UserSecurityUncheckedUpdateOneWithoutUserNestedInput
+    verificationRequestsCreated?: VerificationRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    verificationRequestsResolved?: VerificationRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+    verificationApprovalsGiven?: VerificationApprovalUncheckedUpdateManyWithoutApproverNestedInput
+    verificationAudits?: VerificationAuditUncheckedUpdateManyWithoutActorNestedInput
+    supplierLedgerEntriesCreated?: SupplierLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+    purchaseBookingsCreated?: PurchaseBookingUncheckedUpdateManyWithoutCreatedByNestedInput
+    purchaseBookingsVerified?: PurchaseBookingUncheckedUpdateManyWithoutVerifiedByNestedInput
+    purchaseInvoicesCreated?: PurchaseInvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+    purchasePaymentsCreated?: PurchasePaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+    purchasePaymentsVerified?: PurchasePaymentUncheckedUpdateManyWithoutVerifiedByNestedInput
+    metalReceiptsReceived?: PurchaseMetalReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+    metalReceiptsVerified?: PurchaseMetalReceiptUncheckedUpdateManyWithoutVerifiedByNestedInput
+    metalTransfersAuthorized?: PurchaseMetalTransferUncheckedUpdateManyWithoutAuthorizedByNestedInput
+    metalTransfersReceived?: PurchaseMetalTransferUncheckedUpdateManyWithoutReceivedByNestedInput
+    purchaseReturnsRequested?: PurchaseReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+    purchaseReturnsApproved?: PurchaseReturnUncheckedUpdateManyWithoutApprovedByNestedInput
+    purchaseCreditNotesCreated?: PurchaseCreditNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+    purchaseDebitNotesCreated?: PurchaseDebitNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+    gstPeriodsLocked?: PurchaseGSTPeriodUncheckedUpdateManyWithoutLockedByNestedInput
+    purchaseDocumentsUploaded?: PurchaseDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  }
+
+  export type UserUncheckedUpdateManyWithoutTenantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    systemRole?: EnumSystemRoleFieldUpdateOperationsInput | $Enums.SystemRole
+    roleId?: NullableIntFieldUpdateOperationsInput | number | null
+    gender?: NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+    branchId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    aadharNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    panNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableFloatFieldUpdateOperationsInput | number | null
+    bankAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    isCommissionBased?: BoolFieldUpdateOperationsInput | boolean
+    commissionRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    totalSales?: NullableFloatFieldUpdateOperationsInput | number | null
+    lastSaleDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    signature?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    joiningDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    lastLogin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    forcePasswordReset?: BoolFieldUpdateOperationsInput | boolean
+    loginTimeStart?: NullableStringFieldUpdateOperationsInput | string | null
+    loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
+    allowedIps?: UserUpdateallowedIpsInput | string[]
+    maxFailedAttempts?: IntFieldUpdateOperationsInput | number
   }
 
 

@@ -69,6 +69,11 @@ model Branch {
   purchaseGSTRecords                                   PurchaseGSTRecord[]
   purchaseGSTPeriods                                   PurchaseGSTPeriod[]
   verificationRequests                                 VerificationRequest[]
+  isDemoBranch                                         Boolean                       @default(false)
+  tenantId                                             String?                       @default("default-tenant")
+  tenant                                               TenantSubscription?           @relation(fields: [tenantId], references: [tenantId])
+
+  @@index([tenantId])
 }
 
 model BranchSettings {
@@ -205,9 +210,12 @@ model User {
   purchaseDebitNotesCreated    PurchaseDebitNote[]     @relation("PurchaseDebitNoteCreatedBy")
   gstPeriodsLocked             PurchaseGSTPeriod[]     @relation("GSTPeriodLockedBy")
   purchaseDocumentsUploaded    PurchaseDocument[]      @relation("PurchaseDocUploader")
+  tenantId                     String?                 @default("default-tenant")
+  tenant                       TenantSubscription?     @relation(fields: [tenantId], references: [tenantId])
 
   @@index([branchId])
   @@index([createdById])
+  @@index([tenantId])
 }
 
 model Transaction {
@@ -4287,4 +4295,72 @@ model PurchaseDocument {
   @@index([purchaseInvoiceId])
   @@index([purchaseBookingId])
   @@index([documentType])
+}
+
+enum SubscriptionTier {
+  DEMO_TRIAL
+  STARTER
+  PROFESSIONAL
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  TRIAL_ACTIVE
+  TRIAL_EXPIRED
+  ACTIVE_PAID
+  SUSPENDED
+  CANCELLED
+}
+
+model TenantSubscription {
+  id           Int                @id @default(autoincrement())
+  tenantId     String             @unique @default(uuid())
+  businessName String
+  contactEmail String             @unique
+  contactPhone String?
+  tier         SubscriptionTier   @default(DEMO_TRIAL)
+  status       SubscriptionStatus @default(TRIAL_ACTIVE)
+
+  // Trial & License Bounds
+  isDemo         Boolean   @default(true)
+  trialStartedAt DateTime  @default(now())
+  trialExpiresAt DateTime? // Set to now() + 14 days for demos
+  licensedUntil  DateTime? // Populated upon full purchase
+  licenseKey     String?   @unique
+
+  // Feature Limits (Gating)
+  maxBranches       Int     @default(1) // 1 for demo, unlimited for enterprise
+  maxInvoicesPerDay Int?    @default(10) // Restricted in demo
+  canExportData     Boolean @default(false) // Disable bulk data export in demo
+  enableRFIDLive    Boolean @default(true) // Allow testing RFID features
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  branches Branch[]
+  users    User[]
+  demoLead DemoLead?
+
+  @@index([tenantId])
+  @@index([status])
+  @@index([tier])
+}
+
+model DemoLead {
+  id                Int       @id @default(autoincrement())
+  name              String
+  email             String    @unique
+  shopName          String
+  phone             String?
+  source            String    @default("WEBSITE_BOOK_DEMO")
+  isConvertedToPaid Boolean   @default(false)
+  convertedAt       DateTime?
+
+  tenantSubscriptionId Int?                @unique
+  tenantSubscription   TenantSubscription? @relation(fields: [tenantSubscriptionId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
 }

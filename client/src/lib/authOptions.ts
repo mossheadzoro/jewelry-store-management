@@ -96,6 +96,24 @@ export const authOptions: NextAuthOptions = {
           // Update user lastLogin timestamp and record session
           if (u.id) {
             const uId = parseInt(u.id, 10);
+            const dbUser = await prisma.user.findUnique({
+              where: { id: uId },
+              include: { tenant: true },
+            });
+
+            const tenantId = dbUser?.tenantId || "default-tenant";
+            token.tenantId = tenantId;
+            token.subscription = {
+              tier: dbUser?.tenant?.tier || "ENTERPRISE",
+              status: dbUser?.tenant?.status || "ACTIVE_PAID",
+              isDemo: dbUser?.tenant?.isDemo ?? false,
+              trialExpiresAt: dbUser?.tenant?.trialExpiresAt ? dbUser.tenant.trialExpiresAt.toISOString() : null,
+              maxBranches: dbUser?.tenant?.maxBranches ?? 1,
+              maxInvoicesPerDay: dbUser?.tenant?.maxInvoicesPerDay ?? null,
+              canExportData: dbUser?.tenant?.canExportData ?? true,
+              enableRFIDLive: dbUser?.tenant?.enableRFIDLive ?? true,
+            };
+
             await prisma.user.update({
               where: { id: uId },
               data: { lastLogin: new Date() },
@@ -108,7 +126,7 @@ export const authOptions: NextAuthOptions = {
 
             const sessionRecord = await prisma.userSessionRecord.create({
               data: {
-                tenantId: "default-tenant",
+                tenantId,
                 userId: uId,
                 sessionTokenHash,
                 device: "Web Browser",
@@ -169,6 +187,8 @@ export const authOptions: NextAuthOptions = {
           session.user.branchId = (token.branchId as string) || "";
           session.user.image = (token.image as string | null) || null;
           (session.user as any).sessionId = token.sessionId as string;
+          (session.user as any).tenantId = (token.tenantId as string) || "default-tenant";
+          (session.user as any).subscription = token.subscription || null;
         }
         return session;
       } catch (err) {
