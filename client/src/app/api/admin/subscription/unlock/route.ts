@@ -113,7 +113,7 @@ export async function POST(req: Request) {
       });
 
       return updatedSub;
-    });
+    }, { maxWait: 15000, timeout: 30000 });
 
     // 6. Send License Certificate Email (async non-blocking)
     const recipientUser = subscription.users[0];
