@@ -1,10 +1,9 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient, Gender, Prisma } from '@prisma/client';
+import { Gender, Prisma } from '@prisma/client';
 import { prisma } from "@/lib/prisma";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/authOptions";
 import { AuditLogService } from "@/lib/audit/AuditLogService";
 import { AuditActions, AuditModules } from "@/lib/audit/AuditRegistry";
+import { requireAuth } from "@/lib/authGuard";
 
 function parseDate(value?: string): Date | null {
   if (!value || value.trim() === "") return null;
@@ -14,7 +13,11 @@ function parseDate(value?: string): Date | null {
 
 export async function POST(req: Request) {
   try {
-    const session = await getServerSession(authOptions);
+    const auth = await requireAuth(req, { module: "CUSTOMERS", requireBranch: false });
+    if ("error" in auth) {
+      return NextResponse.json({ error: auth.error }, { status: auth.status });
+    }
+    const { session, tenantId } = auth;
     const body = await req.json();
 
     const {
@@ -45,6 +48,7 @@ export async function POST(req: Request) {
 
     const newCustomer = await prisma.customer.create({
       data: {
+        tenantId,
         name,
         mobile,
         email: email?.trim() || undefined,

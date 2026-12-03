@@ -51,6 +51,8 @@ export type SystemRoleType = 'ADMIN' | 'MANAGER' | 'SALESMAN' | 'VIEWER';
 export interface SearchRequest {
   query: string;
   userId: number;
+  tenantId: string;
+  tenantBranchIds: number[];
   systemRole: SystemRoleType;
   branchId: number | null;
   assignedBranchIds: number[];
@@ -135,7 +137,8 @@ export interface QueryClassification {
 
 export interface SearchPermissionScope {
   allowedEntities: SearchEntityType[];
-  branchIds: number[];   // empty = all branches
+  tenantId: string;
+  branchIds: number[];   // always scoped to tenant's allowed branches
   isGlobal: boolean;
   additionalFilters?: {
     // For salesman: only invoices they created

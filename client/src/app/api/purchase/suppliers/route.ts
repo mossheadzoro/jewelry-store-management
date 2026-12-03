@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
     const supplierType = searchParams.get("supplierType");
     const isActiveStr = searchParams.get("isActive");
 
-    const where: any = {};
+    const where: any = { tenantId: auth.tenantId };
     if (supplierType && supplierType !== "ALL") where.supplierType = supplierType;
     if (isActiveStr !== null) where.isActive = isActiveStr === "true";
 
@@ -115,6 +115,7 @@ export async function POST(req: NextRequest) {
     const supplier = await prisma.$transaction(async (tx) => {
       const created = await tx.bullionSupplier.create({
         data: {
+          tenantId: auth.tenantId,
           code,
           businessName,
           legalName,

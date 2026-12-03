@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["sin1"],
+  "crons": [
+    {
+      "path": "/api/cron/expire-bookings",
+      "schedule": "0 1 * * *"
+    },
+    {
+      "path": "/api/cron/purge-expired-demos",
+      "schedule": "0 2 * * *"
+    }
+  ]
+}

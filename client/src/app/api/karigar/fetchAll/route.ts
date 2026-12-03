@@ -1,8 +1,14 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { requireAuth } from "@/lib/authGuard"
 
 export async function GET(req: Request) {
   try {
+    const auth = await requireAuth(req, { requireBranch: false })
+    if ("error" in auth) {
+      return NextResponse.json({ error: auth.error }, { status: auth.status })
+    }
+
     const { searchParams } = new URL(req.url)
 
     const search = searchParams.get("search") || ""
@@ -19,6 +25,7 @@ export async function GET(req: Request) {
     /* ---------------- WHERE ---------------- */
 
     const where: any = {
+      tenantId: auth.tenantId,
       AND: [
         search
           ? {

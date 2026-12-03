@@ -145,7 +145,11 @@ export class ReturnEligibilityService {
       ? { id: invoiceIdOrNumber }
       : { invoiceNumber: String(invoiceIdOrNumber).trim() };
 
-    const invoice = await prisma.invoice.findUnique({
+    if (userBranchId) {
+      whereClause.branchId = userBranchId;
+    }
+
+    const invoice = await prisma.invoice.findFirst({
       where: whereClause,
       include: {
         customer: true,

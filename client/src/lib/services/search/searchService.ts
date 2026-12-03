@@ -62,6 +62,8 @@ export async function search(request: SearchRequest): Promise<SearchResponse> {
   const {
     query,
     userId,
+    tenantId,
+    tenantBranchIds,
     systemRole,
     branchId,
     assignedBranchIds,
@@ -75,9 +77,9 @@ export async function search(request: SearchRequest): Promise<SearchResponse> {
   // 1. Classify the query
   const classification = classifyQuery(query);
 
-  // 2. Resolve RBAC permission scope
+  // 2. Resolve RBAC permission scope (strictly within tenantId)
   const permissionScope = resolvePermissionScope(
-    { userId, systemRole, branchId, assignedBranchIds },
+    { userId, tenantId, tenantBranchIds, systemRole, branchId, assignedBranchIds },
     requestedScope,
   );
 

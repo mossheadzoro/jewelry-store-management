@@ -1,20 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/authOptions";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { StaffKycService } from "@/lib/services/StaffKycService";
 import { AuditLogService } from "@/lib/audit/AuditLogService";
 import { AuditActions, AuditModules } from "@/lib/audit/AuditRegistry";
+import { requireAuth } from "@/lib/authGuard";
 
 export async function GET(
   req: NextRequest,
   props: { params: Promise<{ id: string }> }
 ) {
   const params = await props.params;
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireAuth(req, { requireBranch: false });
+  if ("error" in auth) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
   }
 
   try {
@@ -28,7 +27,7 @@ export async function GET(
       },
     });
 
-    if (!user) {
+    if (!user || (user.tenantId || "default-tenant") !== auth.tenantId) {
       return NextResponse.json({ error: "Staff user not found" }, { status: 404 });
     }
 
@@ -56,10 +55,11 @@ export async function PUT(
   props: { params: Promise<{ id: string }> }
 ) {
   const params = await props.params;
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireAuth(req, { requireBranch: false });
+  if ("error" in auth) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
   }
+  const { session, tenantId } = auth;
 
   const actorRole = session.user.role;
   const actorId = parseInt(session.user.id, 10);
@@ -92,7 +92,7 @@ export async function PUT(
       },
     });
 
-    if (!existingUser) {
+    if (!existingUser || (existingUser.tenantId || "default-tenant") !== tenantId) {
       return NextResponse.json({ error: "Staff user not found" }, { status: 404 });
     }
 
@@ -293,10 +293,11 @@ export async function DELETE(
   props: { params: Promise<{ id: string }> }
 ) {
   const params = await props.params;
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireAuth(req, { requireBranch: false });
+  if ("error" in auth) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
   }
+  const { session, tenantId } = auth;
 
   const actorRole = session.user.role;
   if (actorRole !== "ADMIN" && actorRole !== "SUPER_ADMIN" && actorRole !== "OWNER") {
@@ -313,7 +314,7 @@ export async function DELETE(
     }
 
     const existingUser = await prisma.user.findUnique({ where: { id: userId } });
-    if (!existingUser) {
+    if (!existingUser || (existingUser.tenantId || "default-tenant") !== tenantId) {
       return NextResponse.json({ error: "User not found." }, { status: 404 });
     }
 

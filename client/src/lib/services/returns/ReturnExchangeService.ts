@@ -104,9 +104,9 @@ export class ReturnExchangeService {
       }
     }
 
-    // 2. Compute Financial Reversal
-    const originalInvoice = await prisma.invoice.findUnique({
-      where: { invoiceNumber },
+    // 2. Compute Financial Reversal (strictly scoped to branchId)
+    const originalInvoice = await prisma.invoice.findFirst({
+      where: { branchId, invoiceNumber },
       include: {
         items: { include: { product: true } },
         payments: true,

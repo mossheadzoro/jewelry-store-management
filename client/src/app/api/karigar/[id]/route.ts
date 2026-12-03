@@ -1,29 +1,30 @@
 import { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-
-
+import { requireAuth } from "@/lib/authGuard";
 
 export async function GET(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = await params
-    console.log("IDid", id);
+    const auth = await requireAuth(req, { requireBranch: false });
+    if ("error" in auth) {
+      return NextResponse.json({ error: auth.error }, { status: auth.status });
+    }
 
-    const karigar = await prisma.karigar.findUnique({
-  where: { id },
-  include: {
-    jobs: {
-      orderBy: { createdAt: "desc" },
-      include: { jewelleryItems: true },
-    },
-    KarigarHeldMetal: true,
-  },
-})
+    const { id } = await params;
 
-console.log("karigarkarigar", karigar);
+    const karigar = await prisma.karigar.findFirst({
+      where: { id, tenantId: auth.tenantId },
+      include: {
+        jobs: {
+          orderBy: { createdAt: "desc" },
+          include: { jewelleryItems: true },
+        },
+        KarigarHeldMetal: true,
+      },
+    });
 
 
     if (!karigar) {

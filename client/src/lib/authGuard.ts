@@ -59,7 +59,7 @@ export async function requireAuth(
     
     if (branchIdStr) {
       branchId = parseInt(branchIdStr, 10);
-    } else if (req.method === "POST" || req.method === "PUT") {
+    } else if (req.method === "POST" || req.method === "PUT" || req.method === "PATCH") {
       try {
         // Clone request so we don't consume the body for the actual route handler
         const reqClone = req.clone();
@@ -70,7 +70,7 @@ export async function requireAuth(
       }
     }
 
-    // Fallback to user's default branch if they only have one, or if they are ADMIN
+    // Fallback to user's default branch if they only have one
     if (!branchId && session.user.branchId) {
        branchId = parseInt(session.user.branchId, 10);
     }
@@ -79,15 +79,26 @@ export async function requireAuth(
       return { error: "Branch ID is required", status: 400 };
     }
 
-    // If a branchId is specified, ensure the user has access to it
-    if (branchId && user.systemRole !== "ADMIN") {
-      const allowedBranchIds = [
-        user.branchId,
-        ...user.userBranches.map(ub => ub.branchId)
-      ].filter(Boolean);
+    // Ensure the branch belongs to the user's tenant (applies to ALL roles including ADMIN)
+    if (branchId) {
+      const branchRecord = await prisma.branch.findUnique({
+        where: { id: branchId },
+        select: { id: true, tenantId: true },
+      });
 
-      if (!allowedBranchIds.includes(branchId)) {
-        return { error: "Forbidden: You do not have access to this branch", status: 403 };
+      if (!branchRecord || (branchRecord.tenantId || "default-tenant") !== tenantId) {
+        return { error: "Forbidden: Branch does not belong to your organization", status: 403 };
+      }
+
+      if (user.systemRole !== "ADMIN") {
+        const allowedBranchIds = [
+          user.branchId,
+          ...user.userBranches.map(ub => ub.branchId)
+        ].filter(Boolean);
+
+        if (!allowedBranchIds.includes(branchId)) {
+          return { error: "Forbidden: You do not have access to this branch", status: 403 };
+        }
       }
     }
   }
@@ -132,6 +143,17 @@ export async function requireAuth(
     }
   }
 
-  return { session, user, branchId, tenant: user.tenant };
+  return { session, user, branchId, tenantId, tenant: user.tenant };
+}
+
+/**
+ * Helper to fetch all branch IDs belonging to a tenant.
+ */
+export async function getTenantBranchIds(tenantId: string): Promise<number[]> {
+  const branches = await prisma.branch.findMany({
+    where: { tenantId },
+    select: { id: true },
+  });
+  return branches.map((b) => b.id);
 }
 

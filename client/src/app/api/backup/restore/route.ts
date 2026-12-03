@@ -35,10 +35,14 @@ export async function POST(req: NextRequest) {
     };
 
     const warnings: string[] = [];
+    let branchExists: { id: number; tenantId: string | null } | null = null;
 
     // Check branch integrity
     if (targetBranchId) {
-      const branchExists = await prisma.branch.findUnique({ where: { id: parseInt(targetBranchId) } });
+      branchExists = await prisma.branch.findUnique({
+        where: { id: parseInt(targetBranchId) },
+        select: { id: true, tenantId: true },
+      });
       if (!branchExists) {
         warnings.push(`Target Branch ID ${targetBranchId} does not exist in local database. Defaulting to original branch mapping.`);
       }
@@ -96,28 +100,30 @@ export async function POST(req: NextRequest) {
 
     // B. Execute Transactional Restoration
     await prisma.$transaction(async (tx) => {
-      // 1. Customers Restoration (Upsert by phone or name)
+      // 1. Customers Restoration (Upsert by mobile within branch's tenant)
       if (data.customers && data.customers.length > 0) {
+        const tenantId = branchExists?.tenantId || "default-tenant";
         for (const cust of data.customers) {
           const { id, createdAt, updatedAt, ...custBody } = cust;
-          if (cust.phone) {
-            const existing = await tx.customer.findUnique({ where: { phone: cust.phone } });
+          const mobileVal = cust.mobile || cust.phone;
+          if (mobileVal) {
+            const existing = await tx.customer.findFirst({ where: { tenantId, mobile: mobileVal } });
             if (!existing) {
-              await tx.customer.create({ data: custBody });
+              await tx.customer.create({ data: { ...custBody, mobile: mobileVal, tenantId } });
               restoredCount++;
             }
           }
         }
       }
 
-      // 2. Product Items (Stock) Restoration (Upsert by barcode / productCode)
+      // 2. Product Items (Stock) Restoration (Upsert by barcode / productCode within branch)
       if (data.stock && data.stock.length > 0) {
         for (const item of data.stock) {
           const { id, createdAt, updatedAt, branchId, ...itemBody } = item;
           const assignedBranchId = targetBranchId ? parseInt(targetBranchId) : branchId;
 
           if (item.barcode) {
-            const existing = await tx.productItem.findUnique({ where: { barcode: item.barcode } });
+            const existing = await tx.productItem.findFirst({ where: { branchId: assignedBranchId, barcode: item.barcode } });
             if (!existing) {
               await tx.productItem.create({
                 data: {
@@ -131,14 +137,14 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      // 3. Invoices Restoration (Upsert by invoiceNumber)
+      // 3. Invoices Restoration (Upsert by invoiceNumber within branch)
       if (data.invoices && data.invoices.length > 0) {
         for (const inv of data.invoices) {
           const { id, createdAt, updatedAt, branchId, ...invBody } = inv;
           const assignedBranchId = targetBranchId ? parseInt(targetBranchId) : branchId;
 
           if (inv.invoiceNumber) {
-            const existing = await tx.invoice.findUnique({ where: { invoiceNumber: inv.invoiceNumber } });
+            const existing = await tx.invoice.findFirst({ where: { branchId: assignedBranchId, invoiceNumber: inv.invoiceNumber } });
             if (!existing) {
               await tx.invoice.create({
                 data: {

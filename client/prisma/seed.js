@@ -4,11 +4,30 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-  // Create a default branch if it doesn't exist
-  const defaultBranch = await prisma.branch.upsert({
-    where: { email: "main@branch.com" },
+  const defaultTenantId = "default-tenant";
+
+  await prisma.tenantSubscription.upsert({
+    where: { tenantId: defaultTenantId },
     update: {},
     create: {
+      tenantId: defaultTenantId,
+      businessName: "Jewelry Store Main",
+      contactEmail: "admin@jewels.com",
+      tier: "ENTERPRISE",
+      status: "ACTIVE_PAID",
+      isDemo: false,
+      maxBranches: 999,
+      canExportData: true,
+      maxInvoicesPerDay: null,
+    },
+  });
+
+  // Create a default branch if it doesn't exist
+  const defaultBranch = await prisma.branch.upsert({
+    where: { tenantId_email: { tenantId: defaultTenantId, email: "main@branch.com" } },
+    update: {},
+    create: {
+      tenantId: defaultTenantId,
       name: "Main Branch",
       address: "123 Kulpi Road",
       city: "Baruipur",
@@ -25,9 +44,10 @@ async function main() {
 
   // Create Admin Role
   const adminRole = await prisma.role.upsert({
-    where: { name: 'ADMIN' },
+    where: { tenantId_name: { tenantId: defaultTenantId, name: 'ADMIN' } },
     update: {},
     create: {
+      tenantId: defaultTenantId,
       name: 'ADMIN',
       description: 'Super Administrator',
       permissions: { "*": true },
@@ -37,9 +57,10 @@ async function main() {
 
   // Create Manager Role
   const managerRole = await prisma.role.upsert({
-    where: { name: 'MANAGER' },
+    where: { tenantId_name: { tenantId: defaultTenantId, name: 'MANAGER' } },
     update: {},
     create: {
+      tenantId: defaultTenantId,
       name: 'MANAGER',
       description: 'Store Manager',
       permissions: {
@@ -61,9 +82,10 @@ async function main() {
 
   // Create Sales Staff Role
   const salesRole = await prisma.role.upsert({
-    where: { name: 'SALES_STAFF' },
+    where: { tenantId_name: { tenantId: defaultTenantId, name: 'SALES_STAFF' } },
     update: {},
     create: {
+      tenantId: defaultTenantId,
       name: 'SALES_STAFF',
       description: 'Sales Staff',
       permissions: {
@@ -81,9 +103,10 @@ async function main() {
 
   // Create Billing Staff Role
   const billingRole = await prisma.role.upsert({
-    where: { name: 'BILLING_STAFF' },
+    where: { tenantId_name: { tenantId: defaultTenantId, name: 'BILLING_STAFF' } },
     update: {},
     create: {
+      tenantId: defaultTenantId,
       name: 'BILLING_STAFF',
       description: 'Billing & Cash Counter Staff',
       permissions: {
@@ -113,6 +136,7 @@ async function main() {
       gender: "MALE",
       phone: "9876543210",
       branchId: defaultBranch.id,
+      tenantId: defaultTenantId,
     },
   });
 
@@ -132,6 +156,7 @@ async function main() {
       gender: "MALE",
       phone: "9876543211",
       branchId: defaultBranch.id,
+      tenantId: defaultTenantId,
     },
   });
 
@@ -151,6 +176,7 @@ async function main() {
       gender: "MALE",
       phone: "9876543212",
       branchId: defaultBranch.id,
+      tenantId: defaultTenantId,
     },
   });
 

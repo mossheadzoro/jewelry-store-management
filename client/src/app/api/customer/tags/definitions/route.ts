@@ -1,15 +1,23 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { ensureSystemTagsExist } from "../../../../../lib/services/TagRuleEngine";
+import { requireAuth } from "@/lib/authGuard";
 
-// GET: Fetch all active tag definitions
+// GET: Fetch all active tag definitions (scoped to tenant)
 export async function GET(req: Request) {
   try {
-    // Make sure default system tags exist
-    await ensureSystemTagsExist();
+    const auth = await requireAuth(req, { requireBranch: false });
+    if ("error" in auth) {
+      return NextResponse.json({ error: auth.error }, { status: auth.status });
+    }
+    const { tenantId } = auth;
+
+    // Make sure default system tags exist for this tenant
+    await ensureSystemTagsExist(tenantId);
 
     const definitions = await prisma.tagDefinition.findMany({
       where: {
+        tenantId,
         isDeleted: false,
         isActive: true,
       },
@@ -31,6 +39,12 @@ export async function GET(req: Request) {
 // POST: Create a custom manual tag definition
 export async function POST(req: Request) {
   try {
+    const auth = await requireAuth(req, { requireBranch: false });
+    if ("error" in auth) {
+      return NextResponse.json({ error: auth.error }, { status: auth.status });
+    }
+    const { tenantId } = auth;
+
     const body = await req.json();
     const { name, label, description, color } = body;
 
@@ -43,9 +57,9 @@ export async function POST(req: Request) {
 
     const formattedName = name.trim().toUpperCase().replace(/\s+/g, "_");
 
-    // Check if tag already exists
-    const existing = await prisma.tagDefinition.findUnique({
-      where: { name: formattedName },
+    // Check if tag already exists for this tenant
+    const existing = await prisma.tagDefinition.findFirst({
+      where: { tenantId, name: formattedName },
     });
 
     if (existing) {

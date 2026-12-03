@@ -18,8 +18,8 @@ export async function GET(req: Request) {
   const skip = (page - 1) * limit;
 
   try {
-    // Build where clause for search and tags
-    const where: any = {};
+    // Build where clause for search and tags (strictly tenant-isolated)
+    const where: any = { tenantId: auth.tenantId };
     const conditions: any[] = [];
 
     if (search.length >= 2) {

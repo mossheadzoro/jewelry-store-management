@@ -1,16 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/authOptions";
 import { prisma } from "@/lib/prisma";
+import { requireAuth } from "@/lib/authGuard";
 
 export async function GET(req: NextRequest) {
-  const session = await getServerSession(authOptions);
-  if (!session || session.user.role !== "ADMIN") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireAuth(req, { requireBranch: false });
+  if ("error" in auth) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  }
+  if (auth.user.systemRole !== "ADMIN") {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
   }
 
   try {
     const roles = await prisma.role.findMany({
+      where: {
+        OR: [{ tenantId: auth.tenantId }, { tenantId: "default-tenant", isSystem: true }],
+      },
       orderBy: { createdAt: "desc" },
     });
     return NextResponse.json(roles);
@@ -20,17 +25,20 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const session = await getServerSession(authOptions);
-  if (!session || session.user.role !== "ADMIN") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireAuth(req, { requireBranch: false });
+  if ("error" in auth) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  }
+  if (auth.user.systemRole !== "ADMIN") {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
   }
 
   try {
     const body = await req.json();
     const { name, description, permissions } = body;
 
-    const existingRole = await prisma.role.findUnique({
-      where: { name },
+    const existingRole = await prisma.role.findFirst({
+      where: { tenantId: auth.tenantId, name },
     });
 
     if (existingRole) {
@@ -39,6 +47,7 @@ export async function POST(req: NextRequest) {
 
     const role = await prisma.role.create({
       data: {
+        tenantId: auth.tenantId,
         name,
         description,
         permissions: permissions || {},

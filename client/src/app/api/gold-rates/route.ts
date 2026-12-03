@@ -67,34 +67,39 @@ export async function GET(req: NextRequest) {
       return NextResponse.json(liveData);
     }
 
-    // Determine branch ID
+    // Determine branch ID and validate tenant ownership when session is present
     let targetBranchId: number | undefined = branchIdStr ? parseInt(branchIdStr, 10) : undefined;
+    let sessionTenantId: string | undefined;
 
-    if (!targetBranchId) {
-      try {
-        const session = await getServerSession(authOptions);
-        if (session?.user?.branchId) {
-          targetBranchId = parseInt(session.user.branchId, 10);
-        }
-      } catch {
-        // Session not available
+    try {
+      const session = await getServerSession(authOptions);
+      sessionTenantId = (session?.user as any)?.tenantId || undefined;
+      if (!targetBranchId && session?.user?.branchId) {
+        targetBranchId = parseInt(session.user.branchId, 10);
       }
+    } catch {
+      // Session not available
     }
 
-    // Look up branch's gold rate settings
+    // Look up branch's gold rate settings (strictly scoped to targetBranchId & tenant)
     let settings: any = null;
     try {
       if (targetBranchId) {
-        settings = await prisma.globalProductSettings.findUnique({
-          where: { branchId: targetBranchId },
-        });
-      }
-
-      // If no branch-specific settings found, fallback to the first available settings
-      if (!settings) {
-        settings = await prisma.globalProductSettings.findFirst({
-          where: { goldRateConfig: { not: null as any } },
-        });
+        if (sessionTenantId) {
+          const branchRow = await prisma.branch.findUnique({
+            where: { id: targetBranchId },
+            select: { tenantId: true },
+          });
+          if (branchRow && (branchRow.tenantId || "default-tenant") === sessionTenantId) {
+            settings = await prisma.globalProductSettings.findUnique({
+              where: { branchId: targetBranchId },
+            });
+          }
+        } else {
+          settings = await prisma.globalProductSettings.findUnique({
+            where: { branchId: targetBranchId },
+          });
+        }
       }
     } catch (dbErr) {
       console.warn("Could not retrieve globalProductSettings, proceeding with defaults/live rates:", dbErr);

@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { Gender } from "@prisma/client";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/authOptions";
 import { AuditLogService } from "@/lib/audit/AuditLogService";
 import { AuditActions, AuditModules } from "@/lib/audit/AuditRegistry";
+import { requireAuth } from "@/lib/authGuard";
 
 function parseDate(value?: string): Date | null {
   if (!value || value.trim() === "") return null;
@@ -17,6 +16,11 @@ export async function GET(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireAuth(req, { module: "CUSTOMERS", requireBranch: false });
+  if ("error" in auth) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  }
+
   const { id } = await params;
   const customerId = parseInt(id, 10);
 
@@ -25,8 +29,8 @@ export async function GET(
   }
 
   try {
-    const customer = await prisma.customer.findUnique({
-      where: { id: customerId },
+    const customer = await prisma.customer.findFirst({
+      where: { id: customerId, tenantId: auth.tenantId },
       include: {
         CustomerWallet: true,
         CustomerDocument: {
@@ -137,8 +141,12 @@ export async function PUT(
   }
 
   try {
-    const session = await getServerSession(authOptions);
-    const userRole = session?.user?.role || "SALESMAN";
+    const auth = await requireAuth(req, { module: "CUSTOMERS", requireBranch: false });
+    if ("error" in auth) {
+      return NextResponse.json({ error: auth.error }, { status: auth.status });
+    }
+    const { session, tenantId } = auth;
+    const userRole = session.user.role || "SALESMAN";
     const body = await req.json();
 
     const {
@@ -147,9 +155,9 @@ export async function PUT(
       optInWhatsapp, optInSms, optInEmail, optInPromotions, reason
     } = body;
 
-    // Fetch existing customer state before updating
-    const existing = await prisma.customer.findUnique({
-      where: { id: customerId },
+    // Fetch existing customer state before updating (scoped to tenant)
+    const existing = await prisma.customer.findFirst({
+      where: { id: customerId, tenantId },
     });
 
     if (!existing) {
@@ -267,8 +275,12 @@ export async function DELETE(
   }
 
   try {
-    const session = await getServerSession(authOptions);
-    const userRole = session?.user?.role || "SALESMAN";
+    const auth = await requireAuth(req, { module: "CUSTOMERS", requireBranch: false });
+    if ("error" in auth) {
+      return NextResponse.json({ error: auth.error }, { status: auth.status });
+    }
+    const { session, tenantId } = auth;
+    const userRole = session.user.role || "SALESMAN";
 
     // RBAC: Only Managers & Admins can delete
     if (userRole !== "ADMIN" && userRole !== "MANAGER" && userRole !== "SUPER_ADMIN" && userRole !== "OWNER") {
@@ -278,8 +290,8 @@ export async function DELETE(
       );
     }
 
-    const customer = await prisma.customer.findUnique({
-      where: { id: customerId },
+    const customer = await prisma.customer.findFirst({
+      where: { id: customerId, tenantId },
     });
 
     if (!customer) {

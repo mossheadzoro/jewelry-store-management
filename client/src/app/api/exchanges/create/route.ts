@@ -1,20 +1,26 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAuth } from "@/lib/authGuard";
 
 export async function POST(req: Request) {
   try {
-    const { invoiceNumber, oldHuidNumber, newHuidNumber, reason, branchId } = await req.json();
+    const auth = await requireAuth(req, { requireBranch: true });
+    if ("error" in auth) {
+      return NextResponse.json({ error: auth.error }, { status: auth.status });
+    }
+    const { invoiceNumber, oldHuidNumber, newHuidNumber, reason } = await req.json();
+    const branchId = auth.branchId!;
 
-    if (!invoiceNumber || !oldHuidNumber || !newHuidNumber || !branchId) {
+    if (!invoiceNumber || !oldHuidNumber || !newHuidNumber) {
       return NextResponse.json(
         { error: "Missing required fields" },
         { status: 400 }
       );
     }
 
-    // 1. Validate Original Invoice
-    const originalInvoice = await prisma.invoice.findUnique({
-      where: { invoiceNumber },
+    // 1. Validate Original Invoice within branch
+    const originalInvoice = await prisma.invoice.findFirst({
+      where: { branchId, invoiceNumber },
       include: {
         items: {
           include: { product: true }
@@ -56,9 +62,9 @@ export async function POST(req: Request) {
       );
     }
 
-    // 4. Validate New HUID and calculate differences
-    const newProduct = await prisma.productItem.findUnique({
-      where: { huidNumber: newHuidNumber }
+    // 4. Validate New HUID and calculate differences within branch
+    const newProduct = await prisma.productItem.findFirst({
+      where: { branchId, huidNumber: newHuidNumber }
     });
 
     if (!newProduct) {

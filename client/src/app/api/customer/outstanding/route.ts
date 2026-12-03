@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAuth } from "@/lib/authGuard";
 
 export async function GET(req: Request) {
+  const auth = await requireAuth(req, { module: "CUSTOMERS", requireBranch: false });
+  if ("error" in auth) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  }
+
   const { searchParams } = new URL(req.url);
   const search = searchParams.get("search")?.trim() || "";
 
@@ -16,9 +22,10 @@ export async function GET(req: Request) {
         }
       : {};
 
-    // Get customers who have outstanding invoices
+    // Get customers who have outstanding invoices (scoped to tenant)
     const customers = await prisma.customer.findMany({
       where: {
+        tenantId: auth.tenantId,
         ...searchWhere,
         invoices: {
           some: {
@@ -27,6 +34,7 @@ export async function GET(req: Request) {
           },
         },
       },
+      take: 100,
       include: {
         tags: {
           include: {

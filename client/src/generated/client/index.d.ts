@@ -17389,11 +17389,23 @@ export namespace Prisma {
   export type TenantSubscriptionCountOutputType = {
     branches: number
     users: number
+    customers: number
+    karigars: number
+    wholesalers: number
+    bullionSuppliers: number
+    roles: number
+    tagDefinitions: number
   }
 
   export type TenantSubscriptionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     branches?: boolean | TenantSubscriptionCountOutputTypeCountBranchesArgs
     users?: boolean | TenantSubscriptionCountOutputTypeCountUsersArgs
+    customers?: boolean | TenantSubscriptionCountOutputTypeCountCustomersArgs
+    karigars?: boolean | TenantSubscriptionCountOutputTypeCountKarigarsArgs
+    wholesalers?: boolean | TenantSubscriptionCountOutputTypeCountWholesalersArgs
+    bullionSuppliers?: boolean | TenantSubscriptionCountOutputTypeCountBullionSuppliersArgs
+    roles?: boolean | TenantSubscriptionCountOutputTypeCountRolesArgs
+    tagDefinitions?: boolean | TenantSubscriptionCountOutputTypeCountTagDefinitionsArgs
   }
 
   // Custom InputTypes
@@ -17419,6 +17431,48 @@ export namespace Prisma {
    */
   export type TenantSubscriptionCountOutputTypeCountUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: UserWhereInput
+  }
+
+  /**
+   * TenantSubscriptionCountOutputType without action
+   */
+  export type TenantSubscriptionCountOutputTypeCountCustomersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomerWhereInput
+  }
+
+  /**
+   * TenantSubscriptionCountOutputType without action
+   */
+  export type TenantSubscriptionCountOutputTypeCountKarigarsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KarigarWhereInput
+  }
+
+  /**
+   * TenantSubscriptionCountOutputType without action
+   */
+  export type TenantSubscriptionCountOutputTypeCountWholesalersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WholesalerWhereInput
+  }
+
+  /**
+   * TenantSubscriptionCountOutputType without action
+   */
+  export type TenantSubscriptionCountOutputTypeCountBullionSuppliersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BullionSupplierWhereInput
+  }
+
+  /**
+   * TenantSubscriptionCountOutputType without action
+   */
+  export type TenantSubscriptionCountOutputTypeCountRolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RoleWhereInput
+  }
+
+  /**
+   * TenantSubscriptionCountOutputType without action
+   */
+  export type TenantSubscriptionCountOutputTypeCountTagDefinitionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TagDefinitionWhereInput
   }
 
 
@@ -31127,6 +31181,7 @@ export namespace Prisma {
 
   export type CustomerMinAggregateOutputType = {
     id: number | null
+    tenantId: string | null
     name: string | null
     mobile: string | null
     email: string | null
@@ -31152,6 +31207,7 @@ export namespace Prisma {
 
   export type CustomerMaxAggregateOutputType = {
     id: number | null
+    tenantId: string | null
     name: string | null
     mobile: string | null
     email: string | null
@@ -31177,6 +31233,7 @@ export namespace Prisma {
 
   export type CustomerCountAggregateOutputType = {
     id: number
+    tenantId: number
     name: number
     mobile: number
     email: number
@@ -31214,6 +31271,7 @@ export namespace Prisma {
 
   export type CustomerMinAggregateInputType = {
     id?: true
+    tenantId?: true
     name?: true
     mobile?: true
     email?: true
@@ -31239,6 +31297,7 @@ export namespace Prisma {
 
   export type CustomerMaxAggregateInputType = {
     id?: true
+    tenantId?: true
     name?: true
     mobile?: true
     email?: true
@@ -31264,6 +31323,7 @@ export namespace Prisma {
 
   export type CustomerCountAggregateInputType = {
     id?: true
+    tenantId?: true
     name?: true
     mobile?: true
     email?: true
@@ -31376,6 +31436,7 @@ export namespace Prisma {
 
   export type CustomerGroupByOutputType = {
     id: number
+    tenantId: string | null
     name: string
     mobile: string
     email: string | null
@@ -31420,6 +31481,7 @@ export namespace Prisma {
 
   export type CustomerSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     mobile?: boolean
     email?: boolean
@@ -31442,6 +31504,7 @@ export namespace Prisma {
     updatedAt?: boolean
     walletBalance?: boolean
     DraftInvoice?: boolean | Customer$DraftInvoiceArgs<ExtArgs>
+    tenant?: boolean | Customer$tenantArgs<ExtArgs>
     Advance?: boolean | Customer$AdvanceArgs<ExtArgs>
     CustomerDocument?: boolean | Customer$CustomerDocumentArgs<ExtArgs>
     tags?: boolean | Customer$tagsArgs<ExtArgs>
@@ -31465,6 +31528,7 @@ export namespace Prisma {
 
   export type CustomerSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     mobile?: boolean
     email?: boolean
@@ -31486,10 +31550,12 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     walletBalance?: boolean
+    tenant?: boolean | Customer$tenantArgs<ExtArgs>
   }, ExtArgs["result"]["customer"]>
 
   export type CustomerSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     mobile?: boolean
     email?: boolean
@@ -31511,10 +31577,12 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     walletBalance?: boolean
+    tenant?: boolean | Customer$tenantArgs<ExtArgs>
   }, ExtArgs["result"]["customer"]>
 
   export type CustomerSelectScalar = {
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     mobile?: boolean
     email?: boolean
@@ -31538,9 +31606,10 @@ export namespace Prisma {
     walletBalance?: boolean
   }
 
-  export type CustomerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "mobile" | "email" | "pan" | "gstin" | "aadhar" | "address" | "city" | "state" | "pincode" | "gender" | "dob" | "anniversary" | "customerGroup" | "optInWhatsapp" | "optInSms" | "optInEmail" | "optInPromotions" | "createdAt" | "updatedAt" | "walletBalance", ExtArgs["result"]["customer"]>
+  export type CustomerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "name" | "mobile" | "email" | "pan" | "gstin" | "aadhar" | "address" | "city" | "state" | "pincode" | "gender" | "dob" | "anniversary" | "customerGroup" | "optInWhatsapp" | "optInSms" | "optInEmail" | "optInPromotions" | "createdAt" | "updatedAt" | "walletBalance", ExtArgs["result"]["customer"]>
   export type CustomerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     DraftInvoice?: boolean | Customer$DraftInvoiceArgs<ExtArgs>
+    tenant?: boolean | Customer$tenantArgs<ExtArgs>
     Advance?: boolean | Customer$AdvanceArgs<ExtArgs>
     CustomerDocument?: boolean | Customer$CustomerDocumentArgs<ExtArgs>
     tags?: boolean | Customer$tagsArgs<ExtArgs>
@@ -31561,13 +31630,18 @@ export namespace Prisma {
     taxDocuments?: boolean | Customer$taxDocumentsArgs<ExtArgs>
     _count?: boolean | CustomerCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type CustomerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type CustomerIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type CustomerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | Customer$tenantArgs<ExtArgs>
+  }
+  export type CustomerIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | Customer$tenantArgs<ExtArgs>
+  }
 
   export type $CustomerPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Customer"
     objects: {
       DraftInvoice: Prisma.$DraftInvoicePayload<ExtArgs>[]
+      tenant: Prisma.$TenantSubscriptionPayload<ExtArgs> | null
       Advance: Prisma.$AdvancePayload<ExtArgs>[]
       CustomerDocument: Prisma.$CustomerDocumentPayload<ExtArgs>[]
       tags: Prisma.$CustomerTagPayload<ExtArgs>[]
@@ -31589,6 +31663,7 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
+      tenantId: string | null
       name: string
       mobile: string
       email: string | null
@@ -32005,6 +32080,7 @@ export namespace Prisma {
   export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     DraftInvoice<T extends Customer$DraftInvoiceArgs<ExtArgs> = {}>(args?: Subset<T, Customer$DraftInvoiceArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DraftInvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tenant<T extends Customer$tenantArgs<ExtArgs> = {}>(args?: Subset<T, Customer$tenantArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     Advance<T extends Customer$AdvanceArgs<ExtArgs> = {}>(args?: Subset<T, Customer$AdvanceArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdvancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     CustomerDocument<T extends Customer$CustomerDocumentArgs<ExtArgs> = {}>(args?: Subset<T, Customer$CustomerDocumentArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tags<T extends Customer$tagsArgs<ExtArgs> = {}>(args?: Subset<T, Customer$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -32053,6 +32129,7 @@ export namespace Prisma {
    */
   interface CustomerFieldRefs {
     readonly id: FieldRef<"Customer", 'Int'>
+    readonly tenantId: FieldRef<"Customer", 'String'>
     readonly name: FieldRef<"Customer", 'String'>
     readonly mobile: FieldRef<"Customer", 'String'>
     readonly email: FieldRef<"Customer", 'String'>
@@ -32323,6 +32400,10 @@ export namespace Prisma {
      */
     data: CustomerCreateManyInput | CustomerCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -32393,6 +32474,10 @@ export namespace Prisma {
      * Limit how many Customers to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -32483,6 +32568,25 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: DraftInvoiceScalarFieldEnum | DraftInvoiceScalarFieldEnum[]
+  }
+
+  /**
+   * Customer.tenant
+   */
+  export type Customer$tenantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    where?: TenantSubscriptionWhereInput
   }
 
   /**
@@ -42202,6 +42306,7 @@ export namespace Prisma {
 
   export type KarigarMinAggregateOutputType = {
     id: string | null
+    tenantId: string | null
     name: string | null
     phoneNumber: string | null
     whatsappNumber: string | null
@@ -42218,6 +42323,7 @@ export namespace Prisma {
 
   export type KarigarMaxAggregateOutputType = {
     id: string | null
+    tenantId: string | null
     name: string | null
     phoneNumber: string | null
     whatsappNumber: string | null
@@ -42234,6 +42340,7 @@ export namespace Prisma {
 
   export type KarigarCountAggregateOutputType = {
     id: number
+    tenantId: number
     name: number
     phoneNumber: number
     whatsappNumber: number
@@ -42253,6 +42360,7 @@ export namespace Prisma {
 
   export type KarigarMinAggregateInputType = {
     id?: true
+    tenantId?: true
     name?: true
     phoneNumber?: true
     whatsappNumber?: true
@@ -42269,6 +42377,7 @@ export namespace Prisma {
 
   export type KarigarMaxAggregateInputType = {
     id?: true
+    tenantId?: true
     name?: true
     phoneNumber?: true
     whatsappNumber?: true
@@ -42285,6 +42394,7 @@ export namespace Prisma {
 
   export type KarigarCountAggregateInputType = {
     id?: true
+    tenantId?: true
     name?: true
     phoneNumber?: true
     whatsappNumber?: true
@@ -42375,6 +42485,7 @@ export namespace Prisma {
 
   export type KarigarGroupByOutputType = {
     id: string
+    tenantId: string | null
     name: string
     phoneNumber: string
     whatsappNumber: string | null
@@ -42409,6 +42520,7 @@ export namespace Prisma {
 
   export type KarigarSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     phoneNumber?: boolean
     whatsappNumber?: boolean
@@ -42422,6 +42534,7 @@ export namespace Prisma {
     joiningDate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    tenant?: boolean | Karigar$tenantArgs<ExtArgs>
     KarigarHeldMetal?: boolean | Karigar$KarigarHeldMetalArgs<ExtArgs>
     jobs?: boolean | Karigar$jobsArgs<ExtArgs>
     Order?: boolean | Karigar$OrderArgs<ExtArgs>
@@ -42432,6 +42545,7 @@ export namespace Prisma {
 
   export type KarigarSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     phoneNumber?: boolean
     whatsappNumber?: boolean
@@ -42445,10 +42559,12 @@ export namespace Prisma {
     joiningDate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    tenant?: boolean | Karigar$tenantArgs<ExtArgs>
   }, ExtArgs["result"]["karigar"]>
 
   export type KarigarSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     phoneNumber?: boolean
     whatsappNumber?: boolean
@@ -42462,10 +42578,12 @@ export namespace Prisma {
     joiningDate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    tenant?: boolean | Karigar$tenantArgs<ExtArgs>
   }, ExtArgs["result"]["karigar"]>
 
   export type KarigarSelectScalar = {
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     phoneNumber?: boolean
     whatsappNumber?: boolean
@@ -42481,8 +42599,9 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type KarigarOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "phoneNumber" | "whatsappNumber" | "address" | "profilePhoto" | "adharNumber" | "panNumber" | "department" | "speciality" | "isActive" | "joiningDate" | "createdAt" | "updatedAt", ExtArgs["result"]["karigar"]>
+  export type KarigarOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "name" | "phoneNumber" | "whatsappNumber" | "address" | "profilePhoto" | "adharNumber" | "panNumber" | "department" | "speciality" | "isActive" | "joiningDate" | "createdAt" | "updatedAt", ExtArgs["result"]["karigar"]>
   export type KarigarInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | Karigar$tenantArgs<ExtArgs>
     KarigarHeldMetal?: boolean | Karigar$KarigarHeldMetalArgs<ExtArgs>
     jobs?: boolean | Karigar$jobsArgs<ExtArgs>
     Order?: boolean | Karigar$OrderArgs<ExtArgs>
@@ -42490,12 +42609,17 @@ export namespace Prisma {
     purchaseMetalTransfers?: boolean | Karigar$purchaseMetalTransfersArgs<ExtArgs>
     _count?: boolean | KarigarCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type KarigarIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type KarigarIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type KarigarIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | Karigar$tenantArgs<ExtArgs>
+  }
+  export type KarigarIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | Karigar$tenantArgs<ExtArgs>
+  }
 
   export type $KarigarPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Karigar"
     objects: {
+      tenant: Prisma.$TenantSubscriptionPayload<ExtArgs> | null
       KarigarHeldMetal: Prisma.$KarigarHeldMetalPayload<ExtArgs>[]
       jobs: Prisma.$KarigarJobPayload<ExtArgs>[]
       Order: Prisma.$OrderPayload<ExtArgs>[]
@@ -42504,6 +42628,7 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      tenantId: string | null
       name: string
       phoneNumber: string
       whatsappNumber: string | null
@@ -42911,6 +43036,7 @@ export namespace Prisma {
    */
   export interface Prisma__KarigarClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    tenant<T extends Karigar$tenantArgs<ExtArgs> = {}>(args?: Subset<T, Karigar$tenantArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     KarigarHeldMetal<T extends Karigar$KarigarHeldMetalArgs<ExtArgs> = {}>(args?: Subset<T, Karigar$KarigarHeldMetalArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KarigarHeldMetalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     jobs<T extends Karigar$jobsArgs<ExtArgs> = {}>(args?: Subset<T, Karigar$jobsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KarigarJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     Order<T extends Karigar$OrderArgs<ExtArgs> = {}>(args?: Subset<T, Karigar$OrderArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -42946,6 +43072,7 @@ export namespace Prisma {
    */
   interface KarigarFieldRefs {
     readonly id: FieldRef<"Karigar", 'String'>
+    readonly tenantId: FieldRef<"Karigar", 'String'>
     readonly name: FieldRef<"Karigar", 'String'>
     readonly phoneNumber: FieldRef<"Karigar", 'String'>
     readonly whatsappNumber: FieldRef<"Karigar", 'String'>
@@ -43208,6 +43335,10 @@ export namespace Prisma {
      */
     data: KarigarCreateManyInput | KarigarCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KarigarIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -43278,6 +43409,10 @@ export namespace Prisma {
      * Limit how many Karigars to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KarigarIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -43344,6 +43479,25 @@ export namespace Prisma {
      * Limit how many Karigars to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Karigar.tenant
+   */
+  export type Karigar$tenantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    where?: TenantSubscriptionWhereInput
   }
 
   /**
@@ -50921,6 +51075,7 @@ export namespace Prisma {
 
   export type WholesalerMinAggregateOutputType = {
     id: string | null
+    tenantId: string | null
     code: string | null
     name: string | null
     ownerName: string | null
@@ -50945,6 +51100,7 @@ export namespace Prisma {
 
   export type WholesalerMaxAggregateOutputType = {
     id: string | null
+    tenantId: string | null
     code: string | null
     name: string | null
     ownerName: string | null
@@ -50969,6 +51125,7 @@ export namespace Prisma {
 
   export type WholesalerCountAggregateOutputType = {
     id: number
+    tenantId: number
     code: number
     name: number
     ownerName: number
@@ -51009,6 +51166,7 @@ export namespace Prisma {
 
   export type WholesalerMinAggregateInputType = {
     id?: true
+    tenantId?: true
     code?: true
     name?: true
     ownerName?: true
@@ -51033,6 +51191,7 @@ export namespace Prisma {
 
   export type WholesalerMaxAggregateInputType = {
     id?: true
+    tenantId?: true
     code?: true
     name?: true
     ownerName?: true
@@ -51057,6 +51216,7 @@ export namespace Prisma {
 
   export type WholesalerCountAggregateInputType = {
     id?: true
+    tenantId?: true
     code?: true
     name?: true
     ownerName?: true
@@ -51168,6 +51328,7 @@ export namespace Prisma {
 
   export type WholesalerGroupByOutputType = {
     id: string
+    tenantId: string | null
     code: string
     name: string
     ownerName: string | null
@@ -51211,6 +51372,7 @@ export namespace Prisma {
 
   export type WholesalerSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     code?: boolean
     name?: boolean
     ownerName?: boolean
@@ -51231,6 +51393,7 @@ export namespace Prisma {
     branchId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    tenant?: boolean | Wholesaler$tenantArgs<ExtArgs>
     orders?: boolean | Wholesaler$ordersArgs<ExtArgs>
     branch?: boolean | BranchDefaultArgs<ExtArgs>
     ledgerEntries?: boolean | Wholesaler$ledgerEntriesArgs<ExtArgs>
@@ -51241,6 +51404,7 @@ export namespace Prisma {
 
   export type WholesalerSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     code?: boolean
     name?: boolean
     ownerName?: boolean
@@ -51261,11 +51425,13 @@ export namespace Prisma {
     branchId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    tenant?: boolean | Wholesaler$tenantArgs<ExtArgs>
     branch?: boolean | BranchDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["wholesaler"]>
 
   export type WholesalerSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     code?: boolean
     name?: boolean
     ownerName?: boolean
@@ -51286,11 +51452,13 @@ export namespace Prisma {
     branchId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    tenant?: boolean | Wholesaler$tenantArgs<ExtArgs>
     branch?: boolean | BranchDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["wholesaler"]>
 
   export type WholesalerSelectScalar = {
     id?: boolean
+    tenantId?: boolean
     code?: boolean
     name?: boolean
     ownerName?: boolean
@@ -51313,8 +51481,9 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type WholesalerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "ownerName" | "phone" | "whatsapp" | "email" | "gstNumber" | "panNumber" | "address" | "city" | "state" | "pincode" | "country" | "goldBal" | "silverBal" | "moneyBal" | "isActive" | "branchId" | "createdAt" | "updatedAt", ExtArgs["result"]["wholesaler"]>
+  export type WholesalerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "code" | "name" | "ownerName" | "phone" | "whatsapp" | "email" | "gstNumber" | "panNumber" | "address" | "city" | "state" | "pincode" | "country" | "goldBal" | "silverBal" | "moneyBal" | "isActive" | "branchId" | "createdAt" | "updatedAt", ExtArgs["result"]["wholesaler"]>
   export type WholesalerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | Wholesaler$tenantArgs<ExtArgs>
     orders?: boolean | Wholesaler$ordersArgs<ExtArgs>
     branch?: boolean | BranchDefaultArgs<ExtArgs>
     ledgerEntries?: boolean | Wholesaler$ledgerEntriesArgs<ExtArgs>
@@ -51323,15 +51492,18 @@ export namespace Prisma {
     _count?: boolean | WholesalerCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type WholesalerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | Wholesaler$tenantArgs<ExtArgs>
     branch?: boolean | BranchDefaultArgs<ExtArgs>
   }
   export type WholesalerIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | Wholesaler$tenantArgs<ExtArgs>
     branch?: boolean | BranchDefaultArgs<ExtArgs>
   }
 
   export type $WholesalerPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Wholesaler"
     objects: {
+      tenant: Prisma.$TenantSubscriptionPayload<ExtArgs> | null
       orders: Prisma.$OrderPayload<ExtArgs>[]
       branch: Prisma.$BranchPayload<ExtArgs>
       ledgerEntries: Prisma.$WholesalerLedgerEntryPayload<ExtArgs>[]
@@ -51340,6 +51512,7 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      tenantId: string | null
       code: string
       name: string
       ownerName: string | null
@@ -51754,6 +51927,7 @@ export namespace Prisma {
    */
   export interface Prisma__WholesalerClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    tenant<T extends Wholesaler$tenantArgs<ExtArgs> = {}>(args?: Subset<T, Wholesaler$tenantArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     orders<T extends Wholesaler$ordersArgs<ExtArgs> = {}>(args?: Subset<T, Wholesaler$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     branch<T extends BranchDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BranchDefaultArgs<ExtArgs>>): Prisma__BranchClient<$Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     ledgerEntries<T extends Wholesaler$ledgerEntriesArgs<ExtArgs> = {}>(args?: Subset<T, Wholesaler$ledgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WholesalerLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -51789,6 +51963,7 @@ export namespace Prisma {
    */
   interface WholesalerFieldRefs {
     readonly id: FieldRef<"Wholesaler", 'String'>
+    readonly tenantId: FieldRef<"Wholesaler", 'String'>
     readonly code: FieldRef<"Wholesaler", 'String'>
     readonly name: FieldRef<"Wholesaler", 'String'>
     readonly ownerName: FieldRef<"Wholesaler", 'String'>
@@ -52202,6 +52377,25 @@ export namespace Prisma {
      * Limit how many Wholesalers to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Wholesaler.tenant
+   */
+  export type Wholesaler$tenantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    where?: TenantSubscriptionWhereInput
   }
 
   /**
@@ -62201,6 +62395,7 @@ export namespace Prisma {
 
   export type CompanySettingsMinAggregateOutputType = {
     id: string | null
+    tenantId: string | null
     companyName: string | null
     costingMethod: string | null
     requireHuidForSales: boolean | null
@@ -62212,6 +62407,7 @@ export namespace Prisma {
 
   export type CompanySettingsMaxAggregateOutputType = {
     id: string | null
+    tenantId: string | null
     companyName: string | null
     costingMethod: string | null
     requireHuidForSales: boolean | null
@@ -62223,6 +62419,7 @@ export namespace Prisma {
 
   export type CompanySettingsCountAggregateOutputType = {
     id: number
+    tenantId: number
     companyName: number
     costingMethod: number
     requireHuidForSales: number
@@ -62246,6 +62443,7 @@ export namespace Prisma {
 
   export type CompanySettingsMinAggregateInputType = {
     id?: true
+    tenantId?: true
     companyName?: true
     costingMethod?: true
     requireHuidForSales?: true
@@ -62257,6 +62455,7 @@ export namespace Prisma {
 
   export type CompanySettingsMaxAggregateInputType = {
     id?: true
+    tenantId?: true
     companyName?: true
     costingMethod?: true
     requireHuidForSales?: true
@@ -62268,6 +62467,7 @@ export namespace Prisma {
 
   export type CompanySettingsCountAggregateInputType = {
     id?: true
+    tenantId?: true
     companyName?: true
     costingMethod?: true
     requireHuidForSales?: true
@@ -62366,6 +62566,7 @@ export namespace Prisma {
 
   export type CompanySettingsGroupByOutputType = {
     id: string
+    tenantId: string | null
     companyName: string
     costingMethod: string
     requireHuidForSales: boolean
@@ -62396,6 +62597,7 @@ export namespace Prisma {
 
   export type CompanySettingsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     companyName?: boolean
     costingMethod?: boolean
     requireHuidForSales?: boolean
@@ -62403,10 +62605,12 @@ export namespace Prisma {
     financialYearStart?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    tenant?: boolean | CompanySettings$tenantArgs<ExtArgs>
   }, ExtArgs["result"]["companySettings"]>
 
   export type CompanySettingsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     companyName?: boolean
     costingMethod?: boolean
     requireHuidForSales?: boolean
@@ -62414,10 +62618,12 @@ export namespace Prisma {
     financialYearStart?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    tenant?: boolean | CompanySettings$tenantArgs<ExtArgs>
   }, ExtArgs["result"]["companySettings"]>
 
   export type CompanySettingsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     companyName?: boolean
     costingMethod?: boolean
     requireHuidForSales?: boolean
@@ -62425,10 +62631,12 @@ export namespace Prisma {
     financialYearStart?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    tenant?: boolean | CompanySettings$tenantArgs<ExtArgs>
   }, ExtArgs["result"]["companySettings"]>
 
   export type CompanySettingsSelectScalar = {
     id?: boolean
+    tenantId?: boolean
     companyName?: boolean
     costingMethod?: boolean
     requireHuidForSales?: boolean
@@ -62438,13 +62646,25 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type CompanySettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyName" | "costingMethod" | "requireHuidForSales" | "defaultLockDays" | "financialYearStart" | "createdAt" | "updatedAt", ExtArgs["result"]["companySettings"]>
+  export type CompanySettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "companyName" | "costingMethod" | "requireHuidForSales" | "defaultLockDays" | "financialYearStart" | "createdAt" | "updatedAt", ExtArgs["result"]["companySettings"]>
+  export type CompanySettingsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | CompanySettings$tenantArgs<ExtArgs>
+  }
+  export type CompanySettingsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | CompanySettings$tenantArgs<ExtArgs>
+  }
+  export type CompanySettingsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | CompanySettings$tenantArgs<ExtArgs>
+  }
 
   export type $CompanySettingsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "CompanySettings"
-    objects: {}
+    objects: {
+      tenant: Prisma.$TenantSubscriptionPayload<ExtArgs> | null
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      tenantId: string | null
       companyName: string
       costingMethod: string
       requireHuidForSales: boolean
@@ -62846,6 +63066,7 @@ export namespace Prisma {
    */
   export interface Prisma__CompanySettingsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    tenant<T extends CompanySettings$tenantArgs<ExtArgs> = {}>(args?: Subset<T, CompanySettings$tenantArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -62876,6 +63097,7 @@ export namespace Prisma {
    */
   interface CompanySettingsFieldRefs {
     readonly id: FieldRef<"CompanySettings", 'String'>
+    readonly tenantId: FieldRef<"CompanySettings", 'String'>
     readonly companyName: FieldRef<"CompanySettings", 'String'>
     readonly costingMethod: FieldRef<"CompanySettings", 'String'>
     readonly requireHuidForSales: FieldRef<"CompanySettings", 'Boolean'>
@@ -62900,6 +63122,10 @@ export namespace Prisma {
      */
     omit?: CompanySettingsOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanySettingsInclude<ExtArgs> | null
+    /**
      * Filter, which CompanySettings to fetch.
      */
     where: CompanySettingsWhereUniqueInput
@@ -62918,6 +63144,10 @@ export namespace Prisma {
      */
     omit?: CompanySettingsOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanySettingsInclude<ExtArgs> | null
+    /**
      * Filter, which CompanySettings to fetch.
      */
     where: CompanySettingsWhereUniqueInput
@@ -62935,6 +63165,10 @@ export namespace Prisma {
      * Omit specific fields from the CompanySettings
      */
     omit?: CompanySettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanySettingsInclude<ExtArgs> | null
     /**
      * Filter, which CompanySettings to fetch.
      */
@@ -62984,6 +63218,10 @@ export namespace Prisma {
      */
     omit?: CompanySettingsOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanySettingsInclude<ExtArgs> | null
+    /**
      * Filter, which CompanySettings to fetch.
      */
     where?: CompanySettingsWhereInput
@@ -63032,6 +63270,10 @@ export namespace Prisma {
      */
     omit?: CompanySettingsOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanySettingsInclude<ExtArgs> | null
+    /**
      * Filter, which CompanySettings to fetch.
      */
     where?: CompanySettingsWhereInput
@@ -63075,6 +63317,10 @@ export namespace Prisma {
      */
     omit?: CompanySettingsOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanySettingsInclude<ExtArgs> | null
+    /**
      * The data needed to create a CompanySettings.
      */
     data: XOR<CompanySettingsCreateInput, CompanySettingsUncheckedCreateInput>
@@ -63108,6 +63354,10 @@ export namespace Prisma {
      */
     data: CompanySettingsCreateManyInput | CompanySettingsCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanySettingsIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -63122,6 +63372,10 @@ export namespace Prisma {
      * Omit specific fields from the CompanySettings
      */
     omit?: CompanySettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanySettingsInclude<ExtArgs> | null
     /**
      * The data needed to update a CompanySettings.
      */
@@ -63174,6 +63428,10 @@ export namespace Prisma {
      * Limit how many CompanySettings to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanySettingsIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -63188,6 +63446,10 @@ export namespace Prisma {
      * Omit specific fields from the CompanySettings
      */
     omit?: CompanySettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanySettingsInclude<ExtArgs> | null
     /**
      * The filter to search for the CompanySettings to update in case it exists.
      */
@@ -63215,6 +63477,10 @@ export namespace Prisma {
      */
     omit?: CompanySettingsOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanySettingsInclude<ExtArgs> | null
+    /**
      * Filter which CompanySettings to delete.
      */
     where: CompanySettingsWhereUniqueInput
@@ -63235,6 +63501,25 @@ export namespace Prisma {
   }
 
   /**
+   * CompanySettings.tenant
+   */
+  export type CompanySettings$tenantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    where?: TenantSubscriptionWhereInput
+  }
+
+  /**
    * CompanySettings without action
    */
   export type CompanySettingsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -63246,6 +63531,10 @@ export namespace Prisma {
      * Omit specific fields from the CompanySettings
      */
     omit?: CompanySettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanySettingsInclude<ExtArgs> | null
   }
 
 
@@ -67728,6 +68017,7 @@ export namespace Prisma {
 
   export type TagDefinitionMinAggregateOutputType = {
     id: string | null
+    tenantId: string | null
     name: string | null
     label: string | null
     description: string | null
@@ -67743,6 +68033,7 @@ export namespace Prisma {
 
   export type TagDefinitionMaxAggregateOutputType = {
     id: string | null
+    tenantId: string | null
     name: string | null
     label: string | null
     description: string | null
@@ -67758,6 +68049,7 @@ export namespace Prisma {
 
   export type TagDefinitionCountAggregateOutputType = {
     id: number
+    tenantId: number
     name: number
     label: number
     description: number
@@ -67785,6 +68077,7 @@ export namespace Prisma {
 
   export type TagDefinitionMinAggregateInputType = {
     id?: true
+    tenantId?: true
     name?: true
     label?: true
     description?: true
@@ -67800,6 +68093,7 @@ export namespace Prisma {
 
   export type TagDefinitionMaxAggregateInputType = {
     id?: true
+    tenantId?: true
     name?: true
     label?: true
     description?: true
@@ -67815,6 +68109,7 @@ export namespace Prisma {
 
   export type TagDefinitionCountAggregateInputType = {
     id?: true
+    tenantId?: true
     name?: true
     label?: true
     description?: true
@@ -67917,6 +68212,7 @@ export namespace Prisma {
 
   export type TagDefinitionGroupByOutputType = {
     id: string
+    tenantId: string | null
     name: string
     label: string
     description: string | null
@@ -67951,6 +68247,7 @@ export namespace Prisma {
 
   export type TagDefinitionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     label?: boolean
     description?: boolean
@@ -67962,6 +68259,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     createdById?: boolean
+    tenant?: boolean | TagDefinition$tenantArgs<ExtArgs>
     assignments?: boolean | TagDefinition$assignmentsArgs<ExtArgs>
     branch?: boolean | TagDefinition$branchArgs<ExtArgs>
     createdBy?: boolean | TagDefinition$createdByArgs<ExtArgs>
@@ -67970,6 +68268,7 @@ export namespace Prisma {
 
   export type TagDefinitionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     label?: boolean
     description?: boolean
@@ -67981,12 +68280,14 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     createdById?: boolean
+    tenant?: boolean | TagDefinition$tenantArgs<ExtArgs>
     branch?: boolean | TagDefinition$branchArgs<ExtArgs>
     createdBy?: boolean | TagDefinition$createdByArgs<ExtArgs>
   }, ExtArgs["result"]["tagDefinition"]>
 
   export type TagDefinitionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     label?: boolean
     description?: boolean
@@ -67998,12 +68299,14 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     createdById?: boolean
+    tenant?: boolean | TagDefinition$tenantArgs<ExtArgs>
     branch?: boolean | TagDefinition$branchArgs<ExtArgs>
     createdBy?: boolean | TagDefinition$createdByArgs<ExtArgs>
   }, ExtArgs["result"]["tagDefinition"]>
 
   export type TagDefinitionSelectScalar = {
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     label?: boolean
     description?: boolean
@@ -68017,18 +68320,21 @@ export namespace Prisma {
     createdById?: boolean
   }
 
-  export type TagDefinitionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "label" | "description" | "type" | "color" | "isActive" | "isDeleted" | "branchId" | "createdAt" | "updatedAt" | "createdById", ExtArgs["result"]["tagDefinition"]>
+  export type TagDefinitionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "name" | "label" | "description" | "type" | "color" | "isActive" | "isDeleted" | "branchId" | "createdAt" | "updatedAt" | "createdById", ExtArgs["result"]["tagDefinition"]>
   export type TagDefinitionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | TagDefinition$tenantArgs<ExtArgs>
     assignments?: boolean | TagDefinition$assignmentsArgs<ExtArgs>
     branch?: boolean | TagDefinition$branchArgs<ExtArgs>
     createdBy?: boolean | TagDefinition$createdByArgs<ExtArgs>
     _count?: boolean | TagDefinitionCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type TagDefinitionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | TagDefinition$tenantArgs<ExtArgs>
     branch?: boolean | TagDefinition$branchArgs<ExtArgs>
     createdBy?: boolean | TagDefinition$createdByArgs<ExtArgs>
   }
   export type TagDefinitionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | TagDefinition$tenantArgs<ExtArgs>
     branch?: boolean | TagDefinition$branchArgs<ExtArgs>
     createdBy?: boolean | TagDefinition$createdByArgs<ExtArgs>
   }
@@ -68036,12 +68342,14 @@ export namespace Prisma {
   export type $TagDefinitionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "TagDefinition"
     objects: {
+      tenant: Prisma.$TenantSubscriptionPayload<ExtArgs> | null
       assignments: Prisma.$CustomerTagPayload<ExtArgs>[]
       branch: Prisma.$BranchPayload<ExtArgs> | null
       createdBy: Prisma.$UserPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      tenantId: string | null
       name: string
       label: string
       description: string | null
@@ -68447,6 +68755,7 @@ export namespace Prisma {
    */
   export interface Prisma__TagDefinitionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    tenant<T extends TagDefinition$tenantArgs<ExtArgs> = {}>(args?: Subset<T, TagDefinition$tenantArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     assignments<T extends TagDefinition$assignmentsArgs<ExtArgs> = {}>(args?: Subset<T, TagDefinition$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     branch<T extends TagDefinition$branchArgs<ExtArgs> = {}>(args?: Subset<T, TagDefinition$branchArgs<ExtArgs>>): Prisma__BranchClient<$Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     createdBy<T extends TagDefinition$createdByArgs<ExtArgs> = {}>(args?: Subset<T, TagDefinition$createdByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -68480,6 +68789,7 @@ export namespace Prisma {
    */
   interface TagDefinitionFieldRefs {
     readonly id: FieldRef<"TagDefinition", 'String'>
+    readonly tenantId: FieldRef<"TagDefinition", 'String'>
     readonly name: FieldRef<"TagDefinition", 'String'>
     readonly label: FieldRef<"TagDefinition", 'String'>
     readonly description: FieldRef<"TagDefinition", 'String'>
@@ -68884,6 +69194,25 @@ export namespace Prisma {
      * Limit how many TagDefinitions to delete.
      */
     limit?: number
+  }
+
+  /**
+   * TagDefinition.tenant
+   */
+  export type TagDefinition$tenantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    where?: TenantSubscriptionWhereInput
   }
 
   /**
@@ -90882,6 +91211,7 @@ export namespace Prisma {
 
   export type RoleMinAggregateOutputType = {
     id: number | null
+    tenantId: string | null
     name: string | null
     description: string | null
     isSystem: boolean | null
@@ -90891,6 +91221,7 @@ export namespace Prisma {
 
   export type RoleMaxAggregateOutputType = {
     id: number | null
+    tenantId: string | null
     name: string | null
     description: string | null
     isSystem: boolean | null
@@ -90900,6 +91231,7 @@ export namespace Prisma {
 
   export type RoleCountAggregateOutputType = {
     id: number
+    tenantId: number
     name: number
     description: number
     permissions: number
@@ -90920,6 +91252,7 @@ export namespace Prisma {
 
   export type RoleMinAggregateInputType = {
     id?: true
+    tenantId?: true
     name?: true
     description?: true
     isSystem?: true
@@ -90929,6 +91262,7 @@ export namespace Prisma {
 
   export type RoleMaxAggregateInputType = {
     id?: true
+    tenantId?: true
     name?: true
     description?: true
     isSystem?: true
@@ -90938,6 +91272,7 @@ export namespace Prisma {
 
   export type RoleCountAggregateInputType = {
     id?: true
+    tenantId?: true
     name?: true
     description?: true
     permissions?: true
@@ -91035,6 +91370,7 @@ export namespace Prisma {
 
   export type RoleGroupByOutputType = {
     id: number
+    tenantId: string | null
     name: string
     description: string | null
     permissions: JsonValue
@@ -91064,12 +91400,14 @@ export namespace Prisma {
 
   export type RoleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     description?: boolean
     permissions?: boolean
     isSystem?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    tenant?: boolean | Role$tenantArgs<ExtArgs>
     users?: boolean | Role$usersArgs<ExtArgs>
     ApprovalMatrix?: boolean | Role$ApprovalMatrixArgs<ExtArgs>
     _count?: boolean | RoleCountOutputTypeDefaultArgs<ExtArgs>
@@ -91077,26 +91415,31 @@ export namespace Prisma {
 
   export type RoleSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     description?: boolean
     permissions?: boolean
     isSystem?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    tenant?: boolean | Role$tenantArgs<ExtArgs>
   }, ExtArgs["result"]["role"]>
 
   export type RoleSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     description?: boolean
     permissions?: boolean
     isSystem?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    tenant?: boolean | Role$tenantArgs<ExtArgs>
   }, ExtArgs["result"]["role"]>
 
   export type RoleSelectScalar = {
     id?: boolean
+    tenantId?: boolean
     name?: boolean
     description?: boolean
     permissions?: boolean
@@ -91105,23 +91448,30 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type RoleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "permissions" | "isSystem" | "createdAt" | "updatedAt", ExtArgs["result"]["role"]>
+  export type RoleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "name" | "description" | "permissions" | "isSystem" | "createdAt" | "updatedAt", ExtArgs["result"]["role"]>
   export type RoleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | Role$tenantArgs<ExtArgs>
     users?: boolean | Role$usersArgs<ExtArgs>
     ApprovalMatrix?: boolean | Role$ApprovalMatrixArgs<ExtArgs>
     _count?: boolean | RoleCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type RoleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type RoleIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type RoleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | Role$tenantArgs<ExtArgs>
+  }
+  export type RoleIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | Role$tenantArgs<ExtArgs>
+  }
 
   export type $RolePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Role"
     objects: {
+      tenant: Prisma.$TenantSubscriptionPayload<ExtArgs> | null
       users: Prisma.$UserPayload<ExtArgs>[]
       ApprovalMatrix: Prisma.$ApprovalMatrixPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
+      tenantId: string | null
       name: string
       description: string | null
       permissions: Prisma.JsonValue
@@ -91522,6 +91872,7 @@ export namespace Prisma {
    */
   export interface Prisma__RoleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    tenant<T extends Role$tenantArgs<ExtArgs> = {}>(args?: Subset<T, Role$tenantArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     users<T extends Role$usersArgs<ExtArgs> = {}>(args?: Subset<T, Role$usersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     ApprovalMatrix<T extends Role$ApprovalMatrixArgs<ExtArgs> = {}>(args?: Subset<T, Role$ApprovalMatrixArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApprovalMatrixPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -91554,6 +91905,7 @@ export namespace Prisma {
    */
   interface RoleFieldRefs {
     readonly id: FieldRef<"Role", 'Int'>
+    readonly tenantId: FieldRef<"Role", 'String'>
     readonly name: FieldRef<"Role", 'String'>
     readonly description: FieldRef<"Role", 'String'>
     readonly permissions: FieldRef<"Role", 'Json'>
@@ -91809,6 +92161,10 @@ export namespace Prisma {
      */
     data: RoleCreateManyInput | RoleCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -91879,6 +92235,10 @@ export namespace Prisma {
      * Limit how many Roles to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -91945,6 +92305,25 @@ export namespace Prisma {
      * Limit how many Roles to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Role.tenant
+   */
+  export type Role$tenantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    where?: TenantSubscriptionWhereInput
   }
 
   /**
@@ -166236,6 +166615,7 @@ export namespace Prisma {
 
   export type BullionSupplierMinAggregateOutputType = {
     id: string | null
+    tenantId: string | null
     code: string | null
     businessName: string | null
     legalName: string | null
@@ -166273,6 +166653,7 @@ export namespace Prisma {
 
   export type BullionSupplierMaxAggregateOutputType = {
     id: string | null
+    tenantId: string | null
     code: string | null
     businessName: string | null
     legalName: string | null
@@ -166310,6 +166691,7 @@ export namespace Prisma {
 
   export type BullionSupplierCountAggregateOutputType = {
     id: number
+    tenantId: number
     code: number
     businessName: number
     legalName: number
@@ -166371,6 +166753,7 @@ export namespace Prisma {
 
   export type BullionSupplierMinAggregateInputType = {
     id?: true
+    tenantId?: true
     code?: true
     businessName?: true
     legalName?: true
@@ -166408,6 +166791,7 @@ export namespace Prisma {
 
   export type BullionSupplierMaxAggregateInputType = {
     id?: true
+    tenantId?: true
     code?: true
     businessName?: true
     legalName?: true
@@ -166445,6 +166829,7 @@ export namespace Prisma {
 
   export type BullionSupplierCountAggregateInputType = {
     id?: true
+    tenantId?: true
     code?: true
     businessName?: true
     legalName?: true
@@ -166569,6 +166954,7 @@ export namespace Prisma {
 
   export type BullionSupplierGroupByOutputType = {
     id: string
+    tenantId: string | null
     code: string
     businessName: string
     legalName: string | null
@@ -166625,6 +167011,7 @@ export namespace Prisma {
 
   export type BullionSupplierSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     code?: boolean
     businessName?: boolean
     legalName?: boolean
@@ -166658,6 +167045,7 @@ export namespace Prisma {
     notes?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    tenant?: boolean | BullionSupplier$tenantArgs<ExtArgs>
     branch?: boolean | BullionSupplier$branchArgs<ExtArgs>
     bookings?: boolean | BullionSupplier$bookingsArgs<ExtArgs>
     invoices?: boolean | BullionSupplier$invoicesArgs<ExtArgs>
@@ -166674,6 +167062,7 @@ export namespace Prisma {
 
   export type BullionSupplierSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     code?: boolean
     businessName?: boolean
     legalName?: boolean
@@ -166707,11 +167096,13 @@ export namespace Prisma {
     notes?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    tenant?: boolean | BullionSupplier$tenantArgs<ExtArgs>
     branch?: boolean | BullionSupplier$branchArgs<ExtArgs>
   }, ExtArgs["result"]["bullionSupplier"]>
 
   export type BullionSupplierSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     code?: boolean
     businessName?: boolean
     legalName?: boolean
@@ -166745,11 +167136,13 @@ export namespace Prisma {
     notes?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    tenant?: boolean | BullionSupplier$tenantArgs<ExtArgs>
     branch?: boolean | BullionSupplier$branchArgs<ExtArgs>
   }, ExtArgs["result"]["bullionSupplier"]>
 
   export type BullionSupplierSelectScalar = {
     id?: boolean
+    tenantId?: boolean
     code?: boolean
     businessName?: boolean
     legalName?: boolean
@@ -166785,8 +167178,9 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type BullionSupplierOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "businessName" | "legalName" | "gstin" | "pan" | "supplierType" | "contactPerson" | "phone" | "email" | "address" | "city" | "state" | "stateCode" | "pincode" | "country" | "bankName" | "accountNumber" | "ifscCode" | "branchName" | "paymentTermsDays" | "creditLimit" | "gstStatus" | "defaultPlaceOfSupply" | "isActive" | "openingPayable" | "currentPayable" | "totalPurchasedValue" | "totalGoldPurchasedGm" | "totalSilverPurchasedGm" | "branchId" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["bullionSupplier"]>
+  export type BullionSupplierOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "code" | "businessName" | "legalName" | "gstin" | "pan" | "supplierType" | "contactPerson" | "phone" | "email" | "address" | "city" | "state" | "stateCode" | "pincode" | "country" | "bankName" | "accountNumber" | "ifscCode" | "branchName" | "paymentTermsDays" | "creditLimit" | "gstStatus" | "defaultPlaceOfSupply" | "isActive" | "openingPayable" | "currentPayable" | "totalPurchasedValue" | "totalGoldPurchasedGm" | "totalSilverPurchasedGm" | "branchId" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["bullionSupplier"]>
   export type BullionSupplierInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | BullionSupplier$tenantArgs<ExtArgs>
     branch?: boolean | BullionSupplier$branchArgs<ExtArgs>
     bookings?: boolean | BullionSupplier$bookingsArgs<ExtArgs>
     invoices?: boolean | BullionSupplier$invoicesArgs<ExtArgs>
@@ -166801,15 +167195,18 @@ export namespace Prisma {
     _count?: boolean | BullionSupplierCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type BullionSupplierIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | BullionSupplier$tenantArgs<ExtArgs>
     branch?: boolean | BullionSupplier$branchArgs<ExtArgs>
   }
   export type BullionSupplierIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | BullionSupplier$tenantArgs<ExtArgs>
     branch?: boolean | BullionSupplier$branchArgs<ExtArgs>
   }
 
   export type $BullionSupplierPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "BullionSupplier"
     objects: {
+      tenant: Prisma.$TenantSubscriptionPayload<ExtArgs> | null
       branch: Prisma.$BranchPayload<ExtArgs> | null
       bookings: Prisma.$PurchaseBookingPayload<ExtArgs>[]
       invoices: Prisma.$PurchaseInvoicePayload<ExtArgs>[]
@@ -166824,6 +167221,7 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      tenantId: string | null
       code: string
       businessName: string
       legalName: string | null
@@ -167251,6 +167649,7 @@ export namespace Prisma {
    */
   export interface Prisma__BullionSupplierClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    tenant<T extends BullionSupplier$tenantArgs<ExtArgs> = {}>(args?: Subset<T, BullionSupplier$tenantArgs<ExtArgs>>): Prisma__TenantSubscriptionClient<$Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     branch<T extends BullionSupplier$branchArgs<ExtArgs> = {}>(args?: Subset<T, BullionSupplier$branchArgs<ExtArgs>>): Prisma__BranchClient<$Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     bookings<T extends BullionSupplier$bookingsArgs<ExtArgs> = {}>(args?: Subset<T, BullionSupplier$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchaseBookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invoices<T extends BullionSupplier$invoicesArgs<ExtArgs> = {}>(args?: Subset<T, BullionSupplier$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchaseInvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -167292,6 +167691,7 @@ export namespace Prisma {
    */
   interface BullionSupplierFieldRefs {
     readonly id: FieldRef<"BullionSupplier", 'String'>
+    readonly tenantId: FieldRef<"BullionSupplier", 'String'>
     readonly code: FieldRef<"BullionSupplier", 'String'>
     readonly businessName: FieldRef<"BullionSupplier", 'String'>
     readonly legalName: FieldRef<"BullionSupplier", 'String'>
@@ -167718,6 +168118,25 @@ export namespace Prisma {
      * Limit how many BullionSuppliers to delete.
      */
     limit?: number
+  }
+
+  /**
+   * BullionSupplier.tenant
+   */
+  export type BullionSupplier$tenantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscription
+     */
+    select?: TenantSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantSubscription
+     */
+    omit?: TenantSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantSubscriptionInclude<ExtArgs> | null
+    where?: TenantSubscriptionWhereInput
   }
 
   /**
@@ -189018,6 +189437,8 @@ export namespace Prisma {
     isDemo: boolean | null
     trialStartedAt: Date | null
     trialExpiresAt: Date | null
+    purgeScheduledAt: Date | null
+    purgedAt: Date | null
     licensedUntil: Date | null
     licenseKey: string | null
     maxBranches: number | null
@@ -189039,6 +189460,8 @@ export namespace Prisma {
     isDemo: boolean | null
     trialStartedAt: Date | null
     trialExpiresAt: Date | null
+    purgeScheduledAt: Date | null
+    purgedAt: Date | null
     licensedUntil: Date | null
     licenseKey: string | null
     maxBranches: number | null
@@ -189060,6 +189483,8 @@ export namespace Prisma {
     isDemo: number
     trialStartedAt: number
     trialExpiresAt: number
+    purgeScheduledAt: number
+    purgedAt: number
     licensedUntil: number
     licenseKey: number
     maxBranches: number
@@ -189095,6 +189520,8 @@ export namespace Prisma {
     isDemo?: true
     trialStartedAt?: true
     trialExpiresAt?: true
+    purgeScheduledAt?: true
+    purgedAt?: true
     licensedUntil?: true
     licenseKey?: true
     maxBranches?: true
@@ -189116,6 +189543,8 @@ export namespace Prisma {
     isDemo?: true
     trialStartedAt?: true
     trialExpiresAt?: true
+    purgeScheduledAt?: true
+    purgedAt?: true
     licensedUntil?: true
     licenseKey?: true
     maxBranches?: true
@@ -189137,6 +189566,8 @@ export namespace Prisma {
     isDemo?: true
     trialStartedAt?: true
     trialExpiresAt?: true
+    purgeScheduledAt?: true
+    purgedAt?: true
     licensedUntil?: true
     licenseKey?: true
     maxBranches?: true
@@ -189245,6 +189676,8 @@ export namespace Prisma {
     isDemo: boolean
     trialStartedAt: Date
     trialExpiresAt: Date | null
+    purgeScheduledAt: Date | null
+    purgedAt: Date | null
     licensedUntil: Date | null
     licenseKey: string | null
     maxBranches: number
@@ -189285,6 +189718,8 @@ export namespace Prisma {
     isDemo?: boolean
     trialStartedAt?: boolean
     trialExpiresAt?: boolean
+    purgeScheduledAt?: boolean
+    purgedAt?: boolean
     licensedUntil?: boolean
     licenseKey?: boolean
     maxBranches?: boolean
@@ -189295,6 +189730,13 @@ export namespace Prisma {
     updatedAt?: boolean
     branches?: boolean | TenantSubscription$branchesArgs<ExtArgs>
     users?: boolean | TenantSubscription$usersArgs<ExtArgs>
+    customers?: boolean | TenantSubscription$customersArgs<ExtArgs>
+    karigars?: boolean | TenantSubscription$karigarsArgs<ExtArgs>
+    wholesalers?: boolean | TenantSubscription$wholesalersArgs<ExtArgs>
+    bullionSuppliers?: boolean | TenantSubscription$bullionSuppliersArgs<ExtArgs>
+    roles?: boolean | TenantSubscription$rolesArgs<ExtArgs>
+    companySettings?: boolean | TenantSubscription$companySettingsArgs<ExtArgs>
+    tagDefinitions?: boolean | TenantSubscription$tagDefinitionsArgs<ExtArgs>
     demoLead?: boolean | TenantSubscription$demoLeadArgs<ExtArgs>
     _count?: boolean | TenantSubscriptionCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tenantSubscription"]>
@@ -189310,6 +189752,8 @@ export namespace Prisma {
     isDemo?: boolean
     trialStartedAt?: boolean
     trialExpiresAt?: boolean
+    purgeScheduledAt?: boolean
+    purgedAt?: boolean
     licensedUntil?: boolean
     licenseKey?: boolean
     maxBranches?: boolean
@@ -189331,6 +189775,8 @@ export namespace Prisma {
     isDemo?: boolean
     trialStartedAt?: boolean
     trialExpiresAt?: boolean
+    purgeScheduledAt?: boolean
+    purgedAt?: boolean
     licensedUntil?: boolean
     licenseKey?: boolean
     maxBranches?: boolean
@@ -189352,6 +189798,8 @@ export namespace Prisma {
     isDemo?: boolean
     trialStartedAt?: boolean
     trialExpiresAt?: boolean
+    purgeScheduledAt?: boolean
+    purgedAt?: boolean
     licensedUntil?: boolean
     licenseKey?: boolean
     maxBranches?: boolean
@@ -189362,10 +189810,17 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type TenantSubscriptionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "businessName" | "contactEmail" | "contactPhone" | "tier" | "status" | "isDemo" | "trialStartedAt" | "trialExpiresAt" | "licensedUntil" | "licenseKey" | "maxBranches" | "maxInvoicesPerDay" | "canExportData" | "enableRFIDLive" | "createdAt" | "updatedAt", ExtArgs["result"]["tenantSubscription"]>
+  export type TenantSubscriptionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "businessName" | "contactEmail" | "contactPhone" | "tier" | "status" | "isDemo" | "trialStartedAt" | "trialExpiresAt" | "purgeScheduledAt" | "purgedAt" | "licensedUntil" | "licenseKey" | "maxBranches" | "maxInvoicesPerDay" | "canExportData" | "enableRFIDLive" | "createdAt" | "updatedAt", ExtArgs["result"]["tenantSubscription"]>
   export type TenantSubscriptionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     branches?: boolean | TenantSubscription$branchesArgs<ExtArgs>
     users?: boolean | TenantSubscription$usersArgs<ExtArgs>
+    customers?: boolean | TenantSubscription$customersArgs<ExtArgs>
+    karigars?: boolean | TenantSubscription$karigarsArgs<ExtArgs>
+    wholesalers?: boolean | TenantSubscription$wholesalersArgs<ExtArgs>
+    bullionSuppliers?: boolean | TenantSubscription$bullionSuppliersArgs<ExtArgs>
+    roles?: boolean | TenantSubscription$rolesArgs<ExtArgs>
+    companySettings?: boolean | TenantSubscription$companySettingsArgs<ExtArgs>
+    tagDefinitions?: boolean | TenantSubscription$tagDefinitionsArgs<ExtArgs>
     demoLead?: boolean | TenantSubscription$demoLeadArgs<ExtArgs>
     _count?: boolean | TenantSubscriptionCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -189377,6 +189832,13 @@ export namespace Prisma {
     objects: {
       branches: Prisma.$BranchPayload<ExtArgs>[]
       users: Prisma.$UserPayload<ExtArgs>[]
+      customers: Prisma.$CustomerPayload<ExtArgs>[]
+      karigars: Prisma.$KarigarPayload<ExtArgs>[]
+      wholesalers: Prisma.$WholesalerPayload<ExtArgs>[]
+      bullionSuppliers: Prisma.$BullionSupplierPayload<ExtArgs>[]
+      roles: Prisma.$RolePayload<ExtArgs>[]
+      companySettings: Prisma.$CompanySettingsPayload<ExtArgs> | null
+      tagDefinitions: Prisma.$TagDefinitionPayload<ExtArgs>[]
       demoLead: Prisma.$DemoLeadPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -189390,6 +189852,8 @@ export namespace Prisma {
       isDemo: boolean
       trialStartedAt: Date
       trialExpiresAt: Date | null
+      purgeScheduledAt: Date | null
+      purgedAt: Date | null
       licensedUntil: Date | null
       licenseKey: string | null
       maxBranches: number
@@ -189794,6 +190258,13 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     branches<T extends TenantSubscription$branchesArgs<ExtArgs> = {}>(args?: Subset<T, TenantSubscription$branchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     users<T extends TenantSubscription$usersArgs<ExtArgs> = {}>(args?: Subset<T, TenantSubscription$usersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    customers<T extends TenantSubscription$customersArgs<ExtArgs> = {}>(args?: Subset<T, TenantSubscription$customersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    karigars<T extends TenantSubscription$karigarsArgs<ExtArgs> = {}>(args?: Subset<T, TenantSubscription$karigarsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KarigarPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    wholesalers<T extends TenantSubscription$wholesalersArgs<ExtArgs> = {}>(args?: Subset<T, TenantSubscription$wholesalersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WholesalerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    bullionSuppliers<T extends TenantSubscription$bullionSuppliersArgs<ExtArgs> = {}>(args?: Subset<T, TenantSubscription$bullionSuppliersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BullionSupplierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    roles<T extends TenantSubscription$rolesArgs<ExtArgs> = {}>(args?: Subset<T, TenantSubscription$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    companySettings<T extends TenantSubscription$companySettingsArgs<ExtArgs> = {}>(args?: Subset<T, TenantSubscription$companySettingsArgs<ExtArgs>>): Prisma__CompanySettingsClient<$Result.GetResult<Prisma.$CompanySettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    tagDefinitions<T extends TenantSubscription$tagDefinitionsArgs<ExtArgs> = {}>(args?: Subset<T, TenantSubscription$tagDefinitionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TagDefinitionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     demoLead<T extends TenantSubscription$demoLeadArgs<ExtArgs> = {}>(args?: Subset<T, TenantSubscription$demoLeadArgs<ExtArgs>>): Prisma__DemoLeadClient<$Result.GetResult<Prisma.$DemoLeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -189834,6 +190305,8 @@ export namespace Prisma {
     readonly isDemo: FieldRef<"TenantSubscription", 'Boolean'>
     readonly trialStartedAt: FieldRef<"TenantSubscription", 'DateTime'>
     readonly trialExpiresAt: FieldRef<"TenantSubscription", 'DateTime'>
+    readonly purgeScheduledAt: FieldRef<"TenantSubscription", 'DateTime'>
+    readonly purgedAt: FieldRef<"TenantSubscription", 'DateTime'>
     readonly licensedUntil: FieldRef<"TenantSubscription", 'DateTime'>
     readonly licenseKey: FieldRef<"TenantSubscription", 'String'>
     readonly maxBranches: FieldRef<"TenantSubscription", 'Int'>
@@ -190275,6 +190748,169 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
+  }
+
+  /**
+   * TenantSubscription.customers
+   */
+  export type TenantSubscription$customersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerInclude<ExtArgs> | null
+    where?: CustomerWhereInput
+    orderBy?: CustomerOrderByWithRelationInput | CustomerOrderByWithRelationInput[]
+    cursor?: CustomerWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CustomerScalarFieldEnum | CustomerScalarFieldEnum[]
+  }
+
+  /**
+   * TenantSubscription.karigars
+   */
+  export type TenantSubscription$karigarsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Karigar
+     */
+    select?: KarigarSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Karigar
+     */
+    omit?: KarigarOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KarigarInclude<ExtArgs> | null
+    where?: KarigarWhereInput
+    orderBy?: KarigarOrderByWithRelationInput | KarigarOrderByWithRelationInput[]
+    cursor?: KarigarWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: KarigarScalarFieldEnum | KarigarScalarFieldEnum[]
+  }
+
+  /**
+   * TenantSubscription.wholesalers
+   */
+  export type TenantSubscription$wholesalersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Wholesaler
+     */
+    select?: WholesalerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Wholesaler
+     */
+    omit?: WholesalerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WholesalerInclude<ExtArgs> | null
+    where?: WholesalerWhereInput
+    orderBy?: WholesalerOrderByWithRelationInput | WholesalerOrderByWithRelationInput[]
+    cursor?: WholesalerWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WholesalerScalarFieldEnum | WholesalerScalarFieldEnum[]
+  }
+
+  /**
+   * TenantSubscription.bullionSuppliers
+   */
+  export type TenantSubscription$bullionSuppliersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BullionSupplier
+     */
+    select?: BullionSupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BullionSupplier
+     */
+    omit?: BullionSupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BullionSupplierInclude<ExtArgs> | null
+    where?: BullionSupplierWhereInput
+    orderBy?: BullionSupplierOrderByWithRelationInput | BullionSupplierOrderByWithRelationInput[]
+    cursor?: BullionSupplierWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BullionSupplierScalarFieldEnum | BullionSupplierScalarFieldEnum[]
+  }
+
+  /**
+   * TenantSubscription.roles
+   */
+  export type TenantSubscription$rolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    where?: RoleWhereInput
+    orderBy?: RoleOrderByWithRelationInput | RoleOrderByWithRelationInput[]
+    cursor?: RoleWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RoleScalarFieldEnum | RoleScalarFieldEnum[]
+  }
+
+  /**
+   * TenantSubscription.companySettings
+   */
+  export type TenantSubscription$companySettingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanySettings
+     */
+    select?: CompanySettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanySettings
+     */
+    omit?: CompanySettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanySettingsInclude<ExtArgs> | null
+    where?: CompanySettingsWhereInput
+  }
+
+  /**
+   * TenantSubscription.tagDefinitions
+   */
+  export type TenantSubscription$tagDefinitionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TagDefinition
+     */
+    select?: TagDefinitionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TagDefinition
+     */
+    omit?: TagDefinitionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TagDefinitionInclude<ExtArgs> | null
+    where?: TagDefinitionWhereInput
+    orderBy?: TagDefinitionOrderByWithRelationInput | TagDefinitionOrderByWithRelationInput[]
+    cursor?: TagDefinitionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TagDefinitionScalarFieldEnum | TagDefinitionScalarFieldEnum[]
   }
 
   /**
@@ -191698,6 +192334,7 @@ export namespace Prisma {
 
   export const CustomerScalarFieldEnum: {
     id: 'id',
+    tenantId: 'tenantId',
     name: 'name',
     mobile: 'mobile',
     email: 'email',
@@ -191867,6 +192504,7 @@ export namespace Prisma {
 
   export const KarigarScalarFieldEnum: {
     id: 'id',
+    tenantId: 'tenantId',
     name: 'name',
     phoneNumber: 'phoneNumber',
     whatsappNumber: 'whatsappNumber',
@@ -191992,6 +192630,7 @@ export namespace Prisma {
 
   export const WholesalerScalarFieldEnum: {
     id: 'id',
+    tenantId: 'tenantId',
     code: 'code',
     name: 'name',
     ownerName: 'ownerName',
@@ -192162,6 +192801,7 @@ export namespace Prisma {
 
   export const CompanySettingsScalarFieldEnum: {
     id: 'id',
+    tenantId: 'tenantId',
     companyName: 'companyName',
     costingMethod: 'costingMethod',
     requireHuidForSales: 'requireHuidForSales',
@@ -192233,6 +192873,7 @@ export namespace Prisma {
 
   export const TagDefinitionScalarFieldEnum: {
     id: 'id',
+    tenantId: 'tenantId',
     name: 'name',
     label: 'label',
     description: 'description',
@@ -192561,6 +193202,7 @@ export namespace Prisma {
 
   export const RoleScalarFieldEnum: {
     id: 'id',
+    tenantId: 'tenantId',
     name: 'name',
     description: 'description',
     permissions: 'permissions',
@@ -193798,6 +194440,7 @@ export namespace Prisma {
 
   export const BullionSupplierScalarFieldEnum: {
     id: 'id',
+    tenantId: 'tenantId',
     code: 'code',
     businessName: 'businessName',
     legalName: 'legalName',
@@ -194272,6 +194915,8 @@ export namespace Prisma {
     isDemo: 'isDemo',
     trialStartedAt: 'trialStartedAt',
     trialExpiresAt: 'trialExpiresAt',
+    purgeScheduledAt: 'purgeScheduledAt',
+    purgedAt: 'purgedAt',
     licensedUntil: 'licensedUntil',
     licenseKey: 'licenseKey',
     maxBranches: 'maxBranches',
@@ -195774,17 +196419,19 @@ export namespace Prisma {
 
   export type BranchWhereUniqueInput = Prisma.AtLeast<{
     id?: number
-    name?: string
-    email?: string
+    tenantId_name?: BranchTenantIdNameCompoundUniqueInput
+    tenantId_email?: BranchTenantIdEmailCompoundUniqueInput
     AND?: BranchWhereInput | BranchWhereInput[]
     OR?: BranchWhereInput[]
     NOT?: BranchWhereInput | BranchWhereInput[]
+    name?: StringFilter<"Branch"> | string
     address?: StringFilter<"Branch"> | string
     city?: StringFilter<"Branch"> | string
     state?: StringFilter<"Branch"> | string
     pincode?: StringFilter<"Branch"> | string
     country?: StringFilter<"Branch"> | string
     phone?: StringFilter<"Branch"> | string
+    email?: StringFilter<"Branch"> | string
     createdAt?: DateTimeFilter<"Branch"> | Date | string
     updatedAt?: DateTimeFilter<"Branch"> | Date | string
     isDemoBranch?: BoolFilter<"Branch"> | boolean
@@ -195838,7 +196485,7 @@ export namespace Prisma {
     purchaseGSTPeriods?: PurchaseGSTPeriodListRelationFilter
     verificationRequests?: VerificationRequestListRelationFilter
     tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
-  }, "id" | "name" | "email">
+  }, "id" | "tenantId_name" | "tenantId_email">
 
   export type BranchOrderByWithAggregationInput = {
     id?: SortOrder
@@ -196698,13 +197345,16 @@ export namespace Prisma {
 
   export type ProductItemWhereUniqueInput = Prisma.AtLeast<{
     id?: number
-    barcode?: string
-    productCode?: string
-    huidNumber?: string
+    branchId_barcode?: ProductItemBranchIdBarcodeCompoundUniqueInput
+    branchId_productCode?: ProductItemBranchIdProductCodeCompoundUniqueInput
+    branchId_huidNumber?: ProductItemBranchIdHuidNumberCompoundUniqueInput
     AND?: ProductItemWhereInput | ProductItemWhereInput[]
     OR?: ProductItemWhereInput[]
     NOT?: ProductItemWhereInput | ProductItemWhereInput[]
     name?: StringFilter<"ProductItem"> | string
+    barcode?: StringFilter<"ProductItem"> | string
+    productCode?: StringFilter<"ProductItem"> | string
+    huidNumber?: StringNullableFilter<"ProductItem"> | string | null
     gsWeight?: FloatFilter<"ProductItem"> | number
     ntWeight?: FloatFilter<"ProductItem"> | number
     purity?: FloatFilter<"ProductItem"> | number
@@ -196738,7 +197388,7 @@ export namespace Prisma {
     rfidExceptions?: RFIDExceptionListRelationFilter
     rfidAssignments?: RFIDAssignmentHistoryListRelationFilter
     returnExchangeItems?: ReturnExchangeItemListRelationFilter
-  }, "id" | "barcode" | "productCode" | "huidNumber">
+  }, "id" | "branchId_barcode" | "branchId_productCode" | "branchId_huidNumber">
 
   export type ProductItemOrderByWithAggregationInput = {
     id?: SortOrder
@@ -196933,6 +197583,7 @@ export namespace Prisma {
     OR?: CustomerWhereInput[]
     NOT?: CustomerWhereInput | CustomerWhereInput[]
     id?: IntFilter<"Customer"> | number
+    tenantId?: StringNullableFilter<"Customer"> | string | null
     name?: StringFilter<"Customer"> | string
     mobile?: StringFilter<"Customer"> | string
     email?: StringNullableFilter<"Customer"> | string | null
@@ -196955,6 +197606,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Customer"> | Date | string
     walletBalance?: FloatFilter<"Customer"> | number
     DraftInvoice?: DraftInvoiceListRelationFilter
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
     Advance?: AdvanceListRelationFilter
     CustomerDocument?: CustomerDocumentListRelationFilter
     tags?: CustomerTagListRelationFilter
@@ -196977,6 +197629,7 @@ export namespace Prisma {
 
   export type CustomerOrderByWithRelationInput = {
     id?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     name?: SortOrder
     mobile?: SortOrder
     email?: SortOrderInput | SortOrder
@@ -196999,6 +197652,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     walletBalance?: SortOrder
     DraftInvoice?: DraftInvoiceOrderByRelationAggregateInput
+    tenant?: TenantSubscriptionOrderByWithRelationInput
     Advance?: AdvanceOrderByRelationAggregateInput
     CustomerDocument?: CustomerDocumentOrderByRelationAggregateInput
     tags?: CustomerTagOrderByRelationAggregateInput
@@ -197021,15 +197675,21 @@ export namespace Prisma {
 
   export type CustomerWhereUniqueInput = Prisma.AtLeast<{
     id?: number
-    mobile?: string
-    email?: string
-    pan?: string
-    gstin?: string
-    aadhar?: string
+    tenantId_mobile?: CustomerTenantIdMobileCompoundUniqueInput
+    tenantId_email?: CustomerTenantIdEmailCompoundUniqueInput
+    tenantId_pan?: CustomerTenantIdPanCompoundUniqueInput
+    tenantId_gstin?: CustomerTenantIdGstinCompoundUniqueInput
+    tenantId_aadhar?: CustomerTenantIdAadharCompoundUniqueInput
     AND?: CustomerWhereInput | CustomerWhereInput[]
     OR?: CustomerWhereInput[]
     NOT?: CustomerWhereInput | CustomerWhereInput[]
+    tenantId?: StringNullableFilter<"Customer"> | string | null
     name?: StringFilter<"Customer"> | string
+    mobile?: StringFilter<"Customer"> | string
+    email?: StringNullableFilter<"Customer"> | string | null
+    pan?: StringNullableFilter<"Customer"> | string | null
+    gstin?: StringNullableFilter<"Customer"> | string | null
+    aadhar?: StringNullableFilter<"Customer"> | string | null
     address?: StringFilter<"Customer"> | string
     city?: StringFilter<"Customer"> | string
     state?: StringFilter<"Customer"> | string
@@ -197046,6 +197706,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Customer"> | Date | string
     walletBalance?: FloatFilter<"Customer"> | number
     DraftInvoice?: DraftInvoiceListRelationFilter
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
     Advance?: AdvanceListRelationFilter
     CustomerDocument?: CustomerDocumentListRelationFilter
     tags?: CustomerTagListRelationFilter
@@ -197064,10 +197725,11 @@ export namespace Prisma {
     returnExchangeTransactions?: ReturnExchangeTransactionListRelationFilter
     refundTransactions?: RefundTransactionListRelationFilter
     taxDocuments?: TaxDocumentListRelationFilter
-  }, "id" | "mobile" | "email" | "pan" | "gstin" | "aadhar">
+  }, "id" | "tenantId_mobile" | "tenantId_email" | "tenantId_pan" | "tenantId_gstin" | "tenantId_aadhar">
 
   export type CustomerOrderByWithAggregationInput = {
     id?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     name?: SortOrder
     mobile?: SortOrder
     email?: SortOrderInput | SortOrder
@@ -197101,6 +197763,7 @@ export namespace Prisma {
     OR?: CustomerScalarWhereWithAggregatesInput[]
     NOT?: CustomerScalarWhereWithAggregatesInput | CustomerScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Customer"> | number
+    tenantId?: StringNullableWithAggregatesFilter<"Customer"> | string | null
     name?: StringWithAggregatesFilter<"Customer"> | string
     mobile?: StringWithAggregatesFilter<"Customer"> | string
     email?: StringNullableWithAggregatesFilter<"Customer"> | string | null
@@ -197292,10 +197955,11 @@ export namespace Prisma {
 
   export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
     id?: number
-    invoiceNumber?: string
+    branchId_invoiceNumber?: InvoiceBranchIdInvoiceNumberCompoundUniqueInput
     AND?: InvoiceWhereInput | InvoiceWhereInput[]
     OR?: InvoiceWhereInput[]
     NOT?: InvoiceWhereInput | InvoiceWhereInput[]
+    invoiceNumber?: StringFilter<"Invoice"> | string
     customerId?: IntFilter<"Invoice"> | number
     branchId?: IntFilter<"Invoice"> | number
     createdById?: IntNullableFilter<"Invoice"> | number | null
@@ -197336,7 +198000,7 @@ export namespace Prisma {
     returnExchangeTransactions?: ReturnExchangeTransactionListRelationFilter
     replacementForExchanges?: ReturnExchangeTransactionListRelationFilter
     taxDocuments?: TaxDocumentListRelationFilter
-  }, "id" | "invoiceNumber">
+  }, "id" | "branchId_invoiceNumber">
 
   export type InvoiceOrderByWithAggregationInput = {
     id?: SortOrder
@@ -197655,10 +198319,11 @@ export namespace Prisma {
 
   export type OrderWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    orderNumber?: string
+    branchId_orderNumber?: OrderBranchIdOrderNumberCompoundUniqueInput
     AND?: OrderWhereInput | OrderWhereInput[]
     OR?: OrderWhereInput[]
     NOT?: OrderWhereInput | OrderWhereInput[]
+    orderNumber?: StringFilter<"Order"> | string
     customerId?: IntNullableFilter<"Order"> | number | null
     customerName?: StringFilter<"Order"> | string
     customerMobile?: StringFilter<"Order"> | string
@@ -197682,7 +198347,7 @@ export namespace Prisma {
     versions?: OrderVersionListRelationFilter
     approvals?: OrderApprovalListRelationFilter
     delayReasons?: OrderDelayReasonListRelationFilter
-  }, "id" | "orderNumber">
+  }, "id" | "branchId_orderNumber">
 
   export type OrderOrderByWithAggregationInput = {
     id?: SortOrder
@@ -197920,6 +198585,7 @@ export namespace Prisma {
     OR?: KarigarWhereInput[]
     NOT?: KarigarWhereInput | KarigarWhereInput[]
     id?: StringFilter<"Karigar"> | string
+    tenantId?: StringNullableFilter<"Karigar"> | string | null
     name?: StringFilter<"Karigar"> | string
     phoneNumber?: StringFilter<"Karigar"> | string
     whatsappNumber?: StringNullableFilter<"Karigar"> | string | null
@@ -197933,6 +198599,7 @@ export namespace Prisma {
     joiningDate?: DateTimeFilter<"Karigar"> | Date | string
     createdAt?: DateTimeFilter<"Karigar"> | Date | string
     updatedAt?: DateTimeFilter<"Karigar"> | Date | string
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
     KarigarHeldMetal?: KarigarHeldMetalListRelationFilter
     jobs?: KarigarJobListRelationFilter
     Order?: OrderListRelationFilter
@@ -197942,6 +198609,7 @@ export namespace Prisma {
 
   export type KarigarOrderByWithRelationInput = {
     id?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     name?: SortOrder
     phoneNumber?: SortOrder
     whatsappNumber?: SortOrderInput | SortOrder
@@ -197955,6 +198623,7 @@ export namespace Prisma {
     joiningDate?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    tenant?: TenantSubscriptionOrderByWithRelationInput
     KarigarHeldMetal?: KarigarHeldMetalOrderByRelationAggregateInput
     jobs?: KarigarJobOrderByRelationAggregateInput
     Order?: OrderOrderByRelationAggregateInput
@@ -197964,11 +198633,13 @@ export namespace Prisma {
 
   export type KarigarWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    phoneNumber?: string
+    tenantId_phoneNumber?: KarigarTenantIdPhoneNumberCompoundUniqueInput
     AND?: KarigarWhereInput | KarigarWhereInput[]
     OR?: KarigarWhereInput[]
     NOT?: KarigarWhereInput | KarigarWhereInput[]
+    tenantId?: StringNullableFilter<"Karigar"> | string | null
     name?: StringFilter<"Karigar"> | string
+    phoneNumber?: StringFilter<"Karigar"> | string
     whatsappNumber?: StringNullableFilter<"Karigar"> | string | null
     address?: StringNullableFilter<"Karigar"> | string | null
     profilePhoto?: StringNullableFilter<"Karigar"> | string | null
@@ -197980,15 +198651,17 @@ export namespace Prisma {
     joiningDate?: DateTimeFilter<"Karigar"> | Date | string
     createdAt?: DateTimeFilter<"Karigar"> | Date | string
     updatedAt?: DateTimeFilter<"Karigar"> | Date | string
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
     KarigarHeldMetal?: KarigarHeldMetalListRelationFilter
     jobs?: KarigarJobListRelationFilter
     Order?: OrderListRelationFilter
     capacity?: XOR<KarigarCapacityNullableScalarRelationFilter, KarigarCapacityWhereInput> | null
     purchaseMetalTransfers?: PurchaseMetalTransferListRelationFilter
-  }, "id" | "phoneNumber">
+  }, "id" | "tenantId_phoneNumber">
 
   export type KarigarOrderByWithAggregationInput = {
     id?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     name?: SortOrder
     phoneNumber?: SortOrder
     whatsappNumber?: SortOrderInput | SortOrder
@@ -198012,6 +198685,7 @@ export namespace Prisma {
     OR?: KarigarScalarWhereWithAggregatesInput[]
     NOT?: KarigarScalarWhereWithAggregatesInput | KarigarScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Karigar"> | string
+    tenantId?: StringNullableWithAggregatesFilter<"Karigar"> | string | null
     name?: StringWithAggregatesFilter<"Karigar"> | string
     phoneNumber?: StringWithAggregatesFilter<"Karigar"> | string
     whatsappNumber?: StringNullableWithAggregatesFilter<"Karigar"> | string | null
@@ -198600,6 +199274,7 @@ export namespace Prisma {
     OR?: WholesalerWhereInput[]
     NOT?: WholesalerWhereInput | WholesalerWhereInput[]
     id?: StringFilter<"Wholesaler"> | string
+    tenantId?: StringNullableFilter<"Wholesaler"> | string | null
     code?: StringFilter<"Wholesaler"> | string
     name?: StringFilter<"Wholesaler"> | string
     ownerName?: StringNullableFilter<"Wholesaler"> | string | null
@@ -198620,6 +199295,7 @@ export namespace Prisma {
     branchId?: IntFilter<"Wholesaler"> | number
     createdAt?: DateTimeFilter<"Wholesaler"> | Date | string
     updatedAt?: DateTimeFilter<"Wholesaler"> | Date | string
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
     orders?: OrderListRelationFilter
     branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
     ledgerEntries?: WholesalerLedgerEntryListRelationFilter
@@ -198629,6 +199305,7 @@ export namespace Prisma {
 
   export type WholesalerOrderByWithRelationInput = {
     id?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     code?: SortOrder
     name?: SortOrder
     ownerName?: SortOrderInput | SortOrder
@@ -198649,6 +199326,7 @@ export namespace Prisma {
     branchId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    tenant?: TenantSubscriptionOrderByWithRelationInput
     orders?: OrderOrderByRelationAggregateInput
     branch?: BranchOrderByWithRelationInput
     ledgerEntries?: WholesalerLedgerEntryOrderByRelationAggregateInput
@@ -198658,13 +199336,16 @@ export namespace Prisma {
 
   export type WholesalerWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    code?: string
-    phone?: string
+    tenantId_code?: WholesalerTenantIdCodeCompoundUniqueInput
+    tenantId_phone?: WholesalerTenantIdPhoneCompoundUniqueInput
     AND?: WholesalerWhereInput | WholesalerWhereInput[]
     OR?: WholesalerWhereInput[]
     NOT?: WholesalerWhereInput | WholesalerWhereInput[]
+    tenantId?: StringNullableFilter<"Wholesaler"> | string | null
+    code?: StringFilter<"Wholesaler"> | string
     name?: StringFilter<"Wholesaler"> | string
     ownerName?: StringNullableFilter<"Wholesaler"> | string | null
+    phone?: StringFilter<"Wholesaler"> | string
     whatsapp?: StringNullableFilter<"Wholesaler"> | string | null
     email?: StringNullableFilter<"Wholesaler"> | string | null
     gstNumber?: StringNullableFilter<"Wholesaler"> | string | null
@@ -198681,15 +199362,17 @@ export namespace Prisma {
     branchId?: IntFilter<"Wholesaler"> | number
     createdAt?: DateTimeFilter<"Wholesaler"> | Date | string
     updatedAt?: DateTimeFilter<"Wholesaler"> | Date | string
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
     orders?: OrderListRelationFilter
     branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
     ledgerEntries?: WholesalerLedgerEntryListRelationFilter
     transactions?: WholesalerTransactionListRelationFilter
     purchaseMetalTransfers?: PurchaseMetalTransferListRelationFilter
-  }, "id" | "code" | "phone">
+  }, "id" | "tenantId_code" | "tenantId_phone">
 
   export type WholesalerOrderByWithAggregationInput = {
     id?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     code?: SortOrder
     name?: SortOrder
     ownerName?: SortOrderInput | SortOrder
@@ -198722,6 +199405,7 @@ export namespace Prisma {
     OR?: WholesalerScalarWhereWithAggregatesInput[]
     NOT?: WholesalerScalarWhereWithAggregatesInput | WholesalerScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Wholesaler"> | string
+    tenantId?: StringNullableWithAggregatesFilter<"Wholesaler"> | string | null
     code?: StringWithAggregatesFilter<"Wholesaler"> | string
     name?: StringWithAggregatesFilter<"Wholesaler"> | string
     ownerName?: StringNullableWithAggregatesFilter<"Wholesaler"> | string | null
@@ -199516,6 +200200,7 @@ export namespace Prisma {
     OR?: CompanySettingsWhereInput[]
     NOT?: CompanySettingsWhereInput | CompanySettingsWhereInput[]
     id?: StringFilter<"CompanySettings"> | string
+    tenantId?: StringNullableFilter<"CompanySettings"> | string | null
     companyName?: StringFilter<"CompanySettings"> | string
     costingMethod?: StringFilter<"CompanySettings"> | string
     requireHuidForSales?: BoolFilter<"CompanySettings"> | boolean
@@ -199523,10 +200208,12 @@ export namespace Prisma {
     financialYearStart?: IntFilter<"CompanySettings"> | number
     createdAt?: DateTimeFilter<"CompanySettings"> | Date | string
     updatedAt?: DateTimeFilter<"CompanySettings"> | Date | string
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
   }
 
   export type CompanySettingsOrderByWithRelationInput = {
     id?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     companyName?: SortOrder
     costingMethod?: SortOrder
     requireHuidForSales?: SortOrder
@@ -199534,10 +200221,12 @@ export namespace Prisma {
     financialYearStart?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    tenant?: TenantSubscriptionOrderByWithRelationInput
   }
 
   export type CompanySettingsWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    tenantId?: string
     AND?: CompanySettingsWhereInput | CompanySettingsWhereInput[]
     OR?: CompanySettingsWhereInput[]
     NOT?: CompanySettingsWhereInput | CompanySettingsWhereInput[]
@@ -199548,10 +200237,12 @@ export namespace Prisma {
     financialYearStart?: IntFilter<"CompanySettings"> | number
     createdAt?: DateTimeFilter<"CompanySettings"> | Date | string
     updatedAt?: DateTimeFilter<"CompanySettings"> | Date | string
-  }, "id">
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
+  }, "id" | "tenantId">
 
   export type CompanySettingsOrderByWithAggregationInput = {
     id?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     companyName?: SortOrder
     costingMethod?: SortOrder
     requireHuidForSales?: SortOrder
@@ -199571,6 +200262,7 @@ export namespace Prisma {
     OR?: CompanySettingsScalarWhereWithAggregatesInput[]
     NOT?: CompanySettingsScalarWhereWithAggregatesInput | CompanySettingsScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"CompanySettings"> | string
+    tenantId?: StringNullableWithAggregatesFilter<"CompanySettings"> | string | null
     companyName?: StringWithAggregatesFilter<"CompanySettings"> | string
     costingMethod?: StringWithAggregatesFilter<"CompanySettings"> | string
     requireHuidForSales?: BoolWithAggregatesFilter<"CompanySettings"> | boolean
@@ -199879,6 +200571,7 @@ export namespace Prisma {
     OR?: TagDefinitionWhereInput[]
     NOT?: TagDefinitionWhereInput | TagDefinitionWhereInput[]
     id?: StringFilter<"TagDefinition"> | string
+    tenantId?: StringNullableFilter<"TagDefinition"> | string | null
     name?: StringFilter<"TagDefinition"> | string
     label?: StringFilter<"TagDefinition"> | string
     description?: StringNullableFilter<"TagDefinition"> | string | null
@@ -199890,6 +200583,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"TagDefinition"> | Date | string
     updatedAt?: DateTimeFilter<"TagDefinition"> | Date | string
     createdById?: IntNullableFilter<"TagDefinition"> | number | null
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
     assignments?: CustomerTagListRelationFilter
     branch?: XOR<BranchNullableScalarRelationFilter, BranchWhereInput> | null
     createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -199897,6 +200591,7 @@ export namespace Prisma {
 
   export type TagDefinitionOrderByWithRelationInput = {
     id?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     name?: SortOrder
     label?: SortOrder
     description?: SortOrderInput | SortOrder
@@ -199908,6 +200603,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     createdById?: SortOrderInput | SortOrder
+    tenant?: TenantSubscriptionOrderByWithRelationInput
     assignments?: CustomerTagOrderByRelationAggregateInput
     branch?: BranchOrderByWithRelationInput
     createdBy?: UserOrderByWithRelationInput
@@ -199915,10 +200611,12 @@ export namespace Prisma {
 
   export type TagDefinitionWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    name?: string
+    tenantId_name?: TagDefinitionTenantIdNameCompoundUniqueInput
     AND?: TagDefinitionWhereInput | TagDefinitionWhereInput[]
     OR?: TagDefinitionWhereInput[]
     NOT?: TagDefinitionWhereInput | TagDefinitionWhereInput[]
+    tenantId?: StringNullableFilter<"TagDefinition"> | string | null
+    name?: StringFilter<"TagDefinition"> | string
     label?: StringFilter<"TagDefinition"> | string
     description?: StringNullableFilter<"TagDefinition"> | string | null
     type?: EnumTagTypeFilter<"TagDefinition"> | $Enums.TagType
@@ -199929,13 +200627,15 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"TagDefinition"> | Date | string
     updatedAt?: DateTimeFilter<"TagDefinition"> | Date | string
     createdById?: IntNullableFilter<"TagDefinition"> | number | null
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
     assignments?: CustomerTagListRelationFilter
     branch?: XOR<BranchNullableScalarRelationFilter, BranchWhereInput> | null
     createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
-  }, "id" | "name">
+  }, "id" | "tenantId_name">
 
   export type TagDefinitionOrderByWithAggregationInput = {
     id?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     name?: SortOrder
     label?: SortOrder
     description?: SortOrderInput | SortOrder
@@ -199959,6 +200659,7 @@ export namespace Prisma {
     OR?: TagDefinitionScalarWhereWithAggregatesInput[]
     NOT?: TagDefinitionScalarWhereWithAggregatesInput | TagDefinitionScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"TagDefinition"> | string
+    tenantId?: StringNullableWithAggregatesFilter<"TagDefinition"> | string | null
     name?: StringWithAggregatesFilter<"TagDefinition"> | string
     label?: StringWithAggregatesFilter<"TagDefinition"> | string
     description?: StringNullableWithAggregatesFilter<"TagDefinition"> | string | null
@@ -201272,10 +201973,11 @@ export namespace Prisma {
 
   export type DraftInvoiceWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    draftNumber?: string
+    branchId_draftNumber?: DraftInvoiceBranchIdDraftNumberCompoundUniqueInput
     AND?: DraftInvoiceWhereInput | DraftInvoiceWhereInput[]
     OR?: DraftInvoiceWhereInput[]
     NOT?: DraftInvoiceWhereInput | DraftInvoiceWhereInput[]
+    draftNumber?: StringFilter<"DraftInvoice"> | string
     branchId?: IntFilter<"DraftInvoice"> | number
     customerId?: IntNullableFilter<"DraftInvoice"> | number | null
     billingData?: StringFilter<"DraftInvoice"> | string
@@ -201284,7 +201986,7 @@ export namespace Prisma {
     expiresAt?: DateTimeFilter<"DraftInvoice"> | Date | string
     branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
     customer?: XOR<CustomerNullableScalarRelationFilter, CustomerWhereInput> | null
-  }, "id" | "draftNumber">
+  }, "id" | "branchId_draftNumber">
 
   export type DraftInvoiceOrderByWithAggregationInput = {
     id?: SortOrder
@@ -201639,45 +202341,53 @@ export namespace Prisma {
     OR?: RoleWhereInput[]
     NOT?: RoleWhereInput | RoleWhereInput[]
     id?: IntFilter<"Role"> | number
+    tenantId?: StringNullableFilter<"Role"> | string | null
     name?: StringFilter<"Role"> | string
     description?: StringNullableFilter<"Role"> | string | null
     permissions?: JsonFilter<"Role">
     isSystem?: BoolFilter<"Role"> | boolean
     createdAt?: DateTimeFilter<"Role"> | Date | string
     updatedAt?: DateTimeFilter<"Role"> | Date | string
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
     users?: UserListRelationFilter
     ApprovalMatrix?: ApprovalMatrixListRelationFilter
   }
 
   export type RoleOrderByWithRelationInput = {
     id?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     name?: SortOrder
     description?: SortOrderInput | SortOrder
     permissions?: SortOrder
     isSystem?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    tenant?: TenantSubscriptionOrderByWithRelationInput
     users?: UserOrderByRelationAggregateInput
     ApprovalMatrix?: ApprovalMatrixOrderByRelationAggregateInput
   }
 
   export type RoleWhereUniqueInput = Prisma.AtLeast<{
     id?: number
-    name?: string
+    tenantId_name?: RoleTenantIdNameCompoundUniqueInput
     AND?: RoleWhereInput | RoleWhereInput[]
     OR?: RoleWhereInput[]
     NOT?: RoleWhereInput | RoleWhereInput[]
+    tenantId?: StringNullableFilter<"Role"> | string | null
+    name?: StringFilter<"Role"> | string
     description?: StringNullableFilter<"Role"> | string | null
     permissions?: JsonFilter<"Role">
     isSystem?: BoolFilter<"Role"> | boolean
     createdAt?: DateTimeFilter<"Role"> | Date | string
     updatedAt?: DateTimeFilter<"Role"> | Date | string
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
     users?: UserListRelationFilter
     ApprovalMatrix?: ApprovalMatrixListRelationFilter
-  }, "id" | "name">
+  }, "id" | "tenantId_name">
 
   export type RoleOrderByWithAggregationInput = {
     id?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     name?: SortOrder
     description?: SortOrderInput | SortOrder
     permissions?: SortOrder
@@ -201696,6 +202406,7 @@ export namespace Prisma {
     OR?: RoleScalarWhereWithAggregatesInput[]
     NOT?: RoleScalarWhereWithAggregatesInput | RoleScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Role"> | number
+    tenantId?: StringNullableWithAggregatesFilter<"Role"> | string | null
     name?: StringWithAggregatesFilter<"Role"> | string
     description?: StringNullableWithAggregatesFilter<"Role"> | string | null
     permissions?: JsonWithAggregatesFilter<"Role">
@@ -208163,6 +208874,7 @@ export namespace Prisma {
     OR?: BullionSupplierWhereInput[]
     NOT?: BullionSupplierWhereInput | BullionSupplierWhereInput[]
     id?: StringFilter<"BullionSupplier"> | string
+    tenantId?: StringNullableFilter<"BullionSupplier"> | string | null
     code?: StringFilter<"BullionSupplier"> | string
     businessName?: StringFilter<"BullionSupplier"> | string
     legalName?: StringNullableFilter<"BullionSupplier"> | string | null
@@ -208196,6 +208908,7 @@ export namespace Prisma {
     notes?: StringNullableFilter<"BullionSupplier"> | string | null
     createdAt?: DateTimeFilter<"BullionSupplier"> | Date | string
     updatedAt?: DateTimeFilter<"BullionSupplier"> | Date | string
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
     branch?: XOR<BranchNullableScalarRelationFilter, BranchWhereInput> | null
     bookings?: PurchaseBookingListRelationFilter
     invoices?: PurchaseInvoiceListRelationFilter
@@ -208211,6 +208924,7 @@ export namespace Prisma {
 
   export type BullionSupplierOrderByWithRelationInput = {
     id?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     code?: SortOrder
     businessName?: SortOrder
     legalName?: SortOrderInput | SortOrder
@@ -208244,6 +208958,7 @@ export namespace Prisma {
     notes?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    tenant?: TenantSubscriptionOrderByWithRelationInput
     branch?: BranchOrderByWithRelationInput
     bookings?: PurchaseBookingOrderByRelationAggregateInput
     invoices?: PurchaseInvoiceOrderByRelationAggregateInput
@@ -208259,10 +208974,12 @@ export namespace Prisma {
 
   export type BullionSupplierWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    code?: string
+    tenantId_code?: BullionSupplierTenantIdCodeCompoundUniqueInput
     AND?: BullionSupplierWhereInput | BullionSupplierWhereInput[]
     OR?: BullionSupplierWhereInput[]
     NOT?: BullionSupplierWhereInput | BullionSupplierWhereInput[]
+    tenantId?: StringNullableFilter<"BullionSupplier"> | string | null
+    code?: StringFilter<"BullionSupplier"> | string
     businessName?: StringFilter<"BullionSupplier"> | string
     legalName?: StringNullableFilter<"BullionSupplier"> | string | null
     gstin?: StringNullableFilter<"BullionSupplier"> | string | null
@@ -208295,6 +209012,7 @@ export namespace Prisma {
     notes?: StringNullableFilter<"BullionSupplier"> | string | null
     createdAt?: DateTimeFilter<"BullionSupplier"> | Date | string
     updatedAt?: DateTimeFilter<"BullionSupplier"> | Date | string
+    tenant?: XOR<TenantSubscriptionNullableScalarRelationFilter, TenantSubscriptionWhereInput> | null
     branch?: XOR<BranchNullableScalarRelationFilter, BranchWhereInput> | null
     bookings?: PurchaseBookingListRelationFilter
     invoices?: PurchaseInvoiceListRelationFilter
@@ -208306,10 +209024,11 @@ export namespace Prisma {
     ledgerEntries?: SupplierLedgerEntryListRelationFilter
     documents?: PurchaseDocumentListRelationFilter
     gstRecords?: PurchaseGSTRecordListRelationFilter
-  }, "id" | "code">
+  }, "id" | "tenantId_code">
 
   export type BullionSupplierOrderByWithAggregationInput = {
     id?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     code?: SortOrder
     businessName?: SortOrder
     legalName?: SortOrderInput | SortOrder
@@ -208355,6 +209074,7 @@ export namespace Prisma {
     OR?: BullionSupplierScalarWhereWithAggregatesInput[]
     NOT?: BullionSupplierScalarWhereWithAggregatesInput | BullionSupplierScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"BullionSupplier"> | string
+    tenantId?: StringNullableWithAggregatesFilter<"BullionSupplier"> | string | null
     code?: StringWithAggregatesFilter<"BullionSupplier"> | string
     businessName?: StringWithAggregatesFilter<"BullionSupplier"> | string
     legalName?: StringNullableWithAggregatesFilter<"BullionSupplier"> | string | null
@@ -210763,6 +211483,8 @@ export namespace Prisma {
     isDemo?: BoolFilter<"TenantSubscription"> | boolean
     trialStartedAt?: DateTimeFilter<"TenantSubscription"> | Date | string
     trialExpiresAt?: DateTimeNullableFilter<"TenantSubscription"> | Date | string | null
+    purgeScheduledAt?: DateTimeNullableFilter<"TenantSubscription"> | Date | string | null
+    purgedAt?: DateTimeNullableFilter<"TenantSubscription"> | Date | string | null
     licensedUntil?: DateTimeNullableFilter<"TenantSubscription"> | Date | string | null
     licenseKey?: StringNullableFilter<"TenantSubscription"> | string | null
     maxBranches?: IntFilter<"TenantSubscription"> | number
@@ -210773,6 +211495,13 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"TenantSubscription"> | Date | string
     branches?: BranchListRelationFilter
     users?: UserListRelationFilter
+    customers?: CustomerListRelationFilter
+    karigars?: KarigarListRelationFilter
+    wholesalers?: WholesalerListRelationFilter
+    bullionSuppliers?: BullionSupplierListRelationFilter
+    roles?: RoleListRelationFilter
+    companySettings?: XOR<CompanySettingsNullableScalarRelationFilter, CompanySettingsWhereInput> | null
+    tagDefinitions?: TagDefinitionListRelationFilter
     demoLead?: XOR<DemoLeadNullableScalarRelationFilter, DemoLeadWhereInput> | null
   }
 
@@ -210787,6 +211516,8 @@ export namespace Prisma {
     isDemo?: SortOrder
     trialStartedAt?: SortOrder
     trialExpiresAt?: SortOrderInput | SortOrder
+    purgeScheduledAt?: SortOrderInput | SortOrder
+    purgedAt?: SortOrderInput | SortOrder
     licensedUntil?: SortOrderInput | SortOrder
     licenseKey?: SortOrderInput | SortOrder
     maxBranches?: SortOrder
@@ -210797,6 +211528,13 @@ export namespace Prisma {
     updatedAt?: SortOrder
     branches?: BranchOrderByRelationAggregateInput
     users?: UserOrderByRelationAggregateInput
+    customers?: CustomerOrderByRelationAggregateInput
+    karigars?: KarigarOrderByRelationAggregateInput
+    wholesalers?: WholesalerOrderByRelationAggregateInput
+    bullionSuppliers?: BullionSupplierOrderByRelationAggregateInput
+    roles?: RoleOrderByRelationAggregateInput
+    companySettings?: CompanySettingsOrderByWithRelationInput
+    tagDefinitions?: TagDefinitionOrderByRelationAggregateInput
     demoLead?: DemoLeadOrderByWithRelationInput
   }
 
@@ -210815,6 +211553,8 @@ export namespace Prisma {
     isDemo?: BoolFilter<"TenantSubscription"> | boolean
     trialStartedAt?: DateTimeFilter<"TenantSubscription"> | Date | string
     trialExpiresAt?: DateTimeNullableFilter<"TenantSubscription"> | Date | string | null
+    purgeScheduledAt?: DateTimeNullableFilter<"TenantSubscription"> | Date | string | null
+    purgedAt?: DateTimeNullableFilter<"TenantSubscription"> | Date | string | null
     licensedUntil?: DateTimeNullableFilter<"TenantSubscription"> | Date | string | null
     maxBranches?: IntFilter<"TenantSubscription"> | number
     maxInvoicesPerDay?: IntNullableFilter<"TenantSubscription"> | number | null
@@ -210824,6 +211564,13 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"TenantSubscription"> | Date | string
     branches?: BranchListRelationFilter
     users?: UserListRelationFilter
+    customers?: CustomerListRelationFilter
+    karigars?: KarigarListRelationFilter
+    wholesalers?: WholesalerListRelationFilter
+    bullionSuppliers?: BullionSupplierListRelationFilter
+    roles?: RoleListRelationFilter
+    companySettings?: XOR<CompanySettingsNullableScalarRelationFilter, CompanySettingsWhereInput> | null
+    tagDefinitions?: TagDefinitionListRelationFilter
     demoLead?: XOR<DemoLeadNullableScalarRelationFilter, DemoLeadWhereInput> | null
   }, "id" | "tenantId" | "contactEmail" | "licenseKey">
 
@@ -210838,6 +211585,8 @@ export namespace Prisma {
     isDemo?: SortOrder
     trialStartedAt?: SortOrder
     trialExpiresAt?: SortOrderInput | SortOrder
+    purgeScheduledAt?: SortOrderInput | SortOrder
+    purgedAt?: SortOrderInput | SortOrder
     licensedUntil?: SortOrderInput | SortOrder
     licenseKey?: SortOrderInput | SortOrder
     maxBranches?: SortOrder
@@ -210867,6 +211616,8 @@ export namespace Prisma {
     isDemo?: BoolWithAggregatesFilter<"TenantSubscription"> | boolean
     trialStartedAt?: DateTimeWithAggregatesFilter<"TenantSubscription"> | Date | string
     trialExpiresAt?: DateTimeNullableWithAggregatesFilter<"TenantSubscription"> | Date | string | null
+    purgeScheduledAt?: DateTimeNullableWithAggregatesFilter<"TenantSubscription"> | Date | string | null
+    purgedAt?: DateTimeNullableWithAggregatesFilter<"TenantSubscription"> | Date | string | null
     licensedUntil?: DateTimeNullableWithAggregatesFilter<"TenantSubscription"> | Date | string | null
     licenseKey?: StringNullableWithAggregatesFilter<"TenantSubscription"> | string | null
     maxBranches?: IntWithAggregatesFilter<"TenantSubscription"> | number
@@ -212516,6 +213267,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -212538,6 +213290,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -212603,6 +213356,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -212625,6 +213379,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -212669,6 +213424,7 @@ export namespace Prisma {
 
   export type CustomerCreateManyInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -212718,6 +213474,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -213623,6 +214380,7 @@ export namespace Prisma {
     joiningDate?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutKarigarsInput
     KarigarHeldMetal?: KarigarHeldMetalCreateNestedManyWithoutKarigarInput
     jobs?: KarigarJobCreateNestedManyWithoutKarigarInput
     Order?: OrderCreateNestedManyWithoutKarigarInput
@@ -213632,6 +214390,7 @@ export namespace Prisma {
 
   export type KarigarUncheckedCreateInput = {
     id?: string
+    tenantId?: string | null
     name: string
     phoneNumber: string
     whatsappNumber?: string | null
@@ -213667,6 +214426,7 @@ export namespace Prisma {
     joiningDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutKarigarsNestedInput
     KarigarHeldMetal?: KarigarHeldMetalUpdateManyWithoutKarigarNestedInput
     jobs?: KarigarJobUpdateManyWithoutKarigarNestedInput
     Order?: OrderUpdateManyWithoutKarigarNestedInput
@@ -213676,6 +214436,7 @@ export namespace Prisma {
 
   export type KarigarUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     phoneNumber?: StringFieldUpdateOperationsInput | string
     whatsappNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -213698,6 +214459,7 @@ export namespace Prisma {
 
   export type KarigarCreateManyInput = {
     id?: string
+    tenantId?: string | null
     name: string
     phoneNumber: string
     whatsappNumber?: string | null
@@ -213732,6 +214494,7 @@ export namespace Prisma {
 
   export type KarigarUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     phoneNumber?: StringFieldUpdateOperationsInput | string
     whatsappNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -214386,6 +215149,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutWholesalersInput
     orders?: OrderCreateNestedManyWithoutWholesalerInput
     branch: BranchCreateNestedOneWithoutWholesalersInput
     ledgerEntries?: WholesalerLedgerEntryCreateNestedManyWithoutWholesalerInput
@@ -214395,6 +215159,7 @@ export namespace Prisma {
 
   export type WholesalerUncheckedCreateInput = {
     id?: string
+    tenantId?: string | null
     code: string
     name: string
     ownerName?: string | null
@@ -214442,6 +215207,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutWholesalersNestedInput
     orders?: OrderUpdateManyWithoutWholesalerNestedInput
     branch?: BranchUpdateOneRequiredWithoutWholesalersNestedInput
     ledgerEntries?: WholesalerLedgerEntryUpdateManyWithoutWholesalerNestedInput
@@ -214451,6 +215217,7 @@ export namespace Prisma {
 
   export type WholesalerUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     ownerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -214479,6 +215246,7 @@ export namespace Prisma {
 
   export type WholesalerCreateManyInput = {
     id?: string
+    tenantId?: string | null
     code: string
     name: string
     ownerName?: string | null
@@ -214526,6 +215294,7 @@ export namespace Prisma {
 
   export type WholesalerUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     ownerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -215390,10 +216159,12 @@ export namespace Prisma {
     financialYearStart?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCompanySettingsInput
   }
 
   export type CompanySettingsUncheckedCreateInput = {
     id?: string
+    tenantId?: string | null
     companyName?: string
     costingMethod?: string
     requireHuidForSales?: boolean
@@ -215412,10 +216183,12 @@ export namespace Prisma {
     financialYearStart?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutCompanySettingsNestedInput
   }
 
   export type CompanySettingsUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     companyName?: StringFieldUpdateOperationsInput | string
     costingMethod?: StringFieldUpdateOperationsInput | string
     requireHuidForSales?: BoolFieldUpdateOperationsInput | boolean
@@ -215427,6 +216200,7 @@ export namespace Prisma {
 
   export type CompanySettingsCreateManyInput = {
     id?: string
+    tenantId?: string | null
     companyName?: string
     costingMethod?: string
     requireHuidForSales?: boolean
@@ -215449,6 +216223,7 @@ export namespace Prisma {
 
   export type CompanySettingsUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     companyName?: StringFieldUpdateOperationsInput | string
     costingMethod?: StringFieldUpdateOperationsInput | string
     requireHuidForSales?: BoolFieldUpdateOperationsInput | boolean
@@ -215780,6 +216555,7 @@ export namespace Prisma {
     isDeleted?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutTagDefinitionsInput
     assignments?: CustomerTagCreateNestedManyWithoutTagDefinitionInput
     branch?: BranchCreateNestedOneWithoutTagDefinitionsInput
     createdBy?: UserCreateNestedOneWithoutTagsCreatedInput
@@ -215787,6 +216563,7 @@ export namespace Prisma {
 
   export type TagDefinitionUncheckedCreateInput = {
     id?: string
+    tenantId?: string | null
     name: string
     label: string
     description?: string | null
@@ -215812,6 +216589,7 @@ export namespace Prisma {
     isDeleted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutTagDefinitionsNestedInput
     assignments?: CustomerTagUpdateManyWithoutTagDefinitionNestedInput
     branch?: BranchUpdateOneWithoutTagDefinitionsNestedInput
     createdBy?: UserUpdateOneWithoutTagsCreatedNestedInput
@@ -215819,6 +216597,7 @@ export namespace Prisma {
 
   export type TagDefinitionUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -215835,6 +216614,7 @@ export namespace Prisma {
 
   export type TagDefinitionCreateManyInput = {
     id?: string
+    tenantId?: string | null
     name: string
     label: string
     description?: string | null
@@ -215863,6 +216643,7 @@ export namespace Prisma {
 
   export type TagDefinitionUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -217682,12 +218463,14 @@ export namespace Prisma {
     isSystem?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutRolesInput
     users?: UserCreateNestedManyWithoutRoleInput
     ApprovalMatrix?: ApprovalMatrixCreateNestedManyWithoutRoleInput
   }
 
   export type RoleUncheckedCreateInput = {
     id?: number
+    tenantId?: string | null
     name: string
     description?: string | null
     permissions: JsonNullValueInput | InputJsonValue
@@ -217705,12 +218488,14 @@ export namespace Prisma {
     isSystem?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutRolesNestedInput
     users?: UserUpdateManyWithoutRoleNestedInput
     ApprovalMatrix?: ApprovalMatrixUpdateManyWithoutRoleNestedInput
   }
 
   export type RoleUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     permissions?: JsonNullValueInput | InputJsonValue
@@ -217723,6 +218508,7 @@ export namespace Prisma {
 
   export type RoleCreateManyInput = {
     id?: number
+    tenantId?: string | null
     name: string
     description?: string | null
     permissions: JsonNullValueInput | InputJsonValue
@@ -217742,6 +218528,7 @@ export namespace Prisma {
 
   export type RoleUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     permissions?: JsonNullValueInput | InputJsonValue
@@ -225114,6 +225901,7 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBullionSuppliersInput
     branch?: BranchCreateNestedOneWithoutBullionSuppliersInput
     bookings?: PurchaseBookingCreateNestedManyWithoutSupplierInput
     invoices?: PurchaseInvoiceCreateNestedManyWithoutSupplierInput
@@ -225129,6 +225917,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedCreateInput = {
     id?: string
+    tenantId?: string | null
     code: string
     businessName: string
     legalName?: string | null
@@ -225208,6 +225997,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutBullionSuppliersNestedInput
     branch?: BranchUpdateOneWithoutBullionSuppliersNestedInput
     bookings?: PurchaseBookingUpdateManyWithoutSupplierNestedInput
     invoices?: PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
@@ -225223,6 +226013,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     businessName?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -225270,6 +226061,7 @@ export namespace Prisma {
 
   export type BullionSupplierCreateManyInput = {
     id?: string
+    tenantId?: string | null
     code: string
     businessName: string
     legalName?: string | null
@@ -225343,6 +226135,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     businessName?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -228097,6 +228890,8 @@ export namespace Prisma {
     isDemo?: boolean
     trialStartedAt?: Date | string
     trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
     licensedUntil?: Date | string | null
     licenseKey?: string | null
     maxBranches?: number
@@ -228107,6 +228902,13 @@ export namespace Prisma {
     updatedAt?: Date | string
     branches?: BranchCreateNestedManyWithoutTenantInput
     users?: UserCreateNestedManyWithoutTenantInput
+    customers?: CustomerCreateNestedManyWithoutTenantInput
+    karigars?: KarigarCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierCreateNestedManyWithoutTenantInput
+    roles?: RoleCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionCreateNestedManyWithoutTenantInput
     demoLead?: DemoLeadCreateNestedOneWithoutTenantSubscriptionInput
   }
 
@@ -228121,6 +228923,8 @@ export namespace Prisma {
     isDemo?: boolean
     trialStartedAt?: Date | string
     trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
     licensedUntil?: Date | string | null
     licenseKey?: string | null
     maxBranches?: number
@@ -228131,6 +228935,13 @@ export namespace Prisma {
     updatedAt?: Date | string
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     users?: UserUncheckedCreateNestedManyWithoutTenantInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutTenantInput
+    karigars?: KarigarUncheckedCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerUncheckedCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierUncheckedCreateNestedManyWithoutTenantInput
+    roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsUncheckedCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionUncheckedCreateNestedManyWithoutTenantInput
     demoLead?: DemoLeadUncheckedCreateNestedOneWithoutTenantSubscriptionInput
   }
 
@@ -228144,6 +228955,8 @@ export namespace Prisma {
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
     maxBranches?: IntFieldUpdateOperationsInput | number
@@ -228154,6 +228967,13 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branches?: BranchUpdateManyWithoutTenantNestedInput
     users?: UserUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUpdateManyWithoutTenantNestedInput
+    roles?: RoleUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUpdateManyWithoutTenantNestedInput
     demoLead?: DemoLeadUpdateOneWithoutTenantSubscriptionNestedInput
   }
 
@@ -228168,6 +228988,8 @@ export namespace Prisma {
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
     maxBranches?: IntFieldUpdateOperationsInput | number
@@ -228178,6 +229000,13 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     users?: UserUncheckedUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUncheckedUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUncheckedUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUncheckedUpdateManyWithoutTenantNestedInput
+    roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUncheckedUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUncheckedUpdateManyWithoutTenantNestedInput
     demoLead?: DemoLeadUncheckedUpdateOneWithoutTenantSubscriptionNestedInput
   }
 
@@ -228192,6 +229021,8 @@ export namespace Prisma {
     isDemo?: boolean
     trialStartedAt?: Date | string
     trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
     licensedUntil?: Date | string | null
     licenseKey?: string | null
     maxBranches?: number
@@ -228212,6 +229043,8 @@ export namespace Prisma {
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
     maxBranches?: IntFieldUpdateOperationsInput | number
@@ -228233,6 +229066,8 @@ export namespace Prisma {
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
     maxBranches?: IntFieldUpdateOperationsInput | number
@@ -228842,6 +229677,16 @@ export namespace Prisma {
 
   export type VerificationRequestOrderByRelationAggregateInput = {
     _count?: SortOrder
+  }
+
+  export type BranchTenantIdNameCompoundUniqueInput = {
+    tenantId: string
+    name: string
+  }
+
+  export type BranchTenantIdEmailCompoundUniqueInput = {
+    tenantId: string
+    email: string
   }
 
   export type BranchCountOrderByAggregateInput = {
@@ -229866,6 +230711,21 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type ProductItemBranchIdBarcodeCompoundUniqueInput = {
+    branchId: number
+    barcode: string
+  }
+
+  export type ProductItemBranchIdProductCodeCompoundUniqueInput = {
+    branchId: number
+    productCode: string
+  }
+
+  export type ProductItemBranchIdHuidNumberCompoundUniqueInput = {
+    branchId: number
+    huidNumber: string
+  }
+
   export type ProductItemCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -230136,8 +230996,34 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type CustomerTenantIdMobileCompoundUniqueInput = {
+    tenantId: string
+    mobile: string
+  }
+
+  export type CustomerTenantIdEmailCompoundUniqueInput = {
+    tenantId: string
+    email: string
+  }
+
+  export type CustomerTenantIdPanCompoundUniqueInput = {
+    tenantId: string
+    pan: string
+  }
+
+  export type CustomerTenantIdGstinCompoundUniqueInput = {
+    tenantId: string
+    gstin: string
+  }
+
+  export type CustomerTenantIdAadharCompoundUniqueInput = {
+    tenantId: string
+    aadhar: string
+  }
+
   export type CustomerCountOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     name?: SortOrder
     mobile?: SortOrder
     email?: SortOrder
@@ -230168,6 +231054,7 @@ export namespace Prisma {
 
   export type CustomerMaxOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     name?: SortOrder
     mobile?: SortOrder
     email?: SortOrder
@@ -230193,6 +231080,7 @@ export namespace Prisma {
 
   export type CustomerMinOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     name?: SortOrder
     mobile?: SortOrder
     email?: SortOrder
@@ -230299,6 +231187,11 @@ export namespace Prisma {
 
   export type InvoicePaymentOrderByRelationAggregateInput = {
     _count?: SortOrder
+  }
+
+  export type InvoiceBranchIdInvoiceNumberCompoundUniqueInput = {
+    branchId: number
+    invoiceNumber: string
   }
 
   export type InvoiceCountOrderByAggregateInput = {
@@ -230648,6 +231541,11 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type OrderBranchIdOrderNumberCompoundUniqueInput = {
+    branchId: number
+    orderNumber: string
+  }
+
   export type OrderCountOrderByAggregateInput = {
     id?: SortOrder
     orderNumber?: SortOrder
@@ -230949,8 +231847,14 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type KarigarTenantIdPhoneNumberCompoundUniqueInput = {
+    tenantId: string
+    phoneNumber: string
+  }
+
   export type KarigarCountOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     name?: SortOrder
     phoneNumber?: SortOrder
     whatsappNumber?: SortOrder
@@ -230968,6 +231872,7 @@ export namespace Prisma {
 
   export type KarigarMaxOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     name?: SortOrder
     phoneNumber?: SortOrder
     whatsappNumber?: SortOrder
@@ -230984,6 +231889,7 @@ export namespace Prisma {
 
   export type KarigarMinOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     name?: SortOrder
     phoneNumber?: SortOrder
     whatsappNumber?: SortOrder
@@ -231503,8 +232409,19 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type WholesalerTenantIdCodeCompoundUniqueInput = {
+    tenantId: string
+    code: string
+  }
+
+  export type WholesalerTenantIdPhoneCompoundUniqueInput = {
+    tenantId: string
+    phone: string
+  }
+
   export type WholesalerCountOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     code?: SortOrder
     name?: SortOrder
     ownerName?: SortOrder
@@ -231536,6 +232453,7 @@ export namespace Prisma {
 
   export type WholesalerMaxOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     code?: SortOrder
     name?: SortOrder
     ownerName?: SortOrder
@@ -231560,6 +232478,7 @@ export namespace Prisma {
 
   export type WholesalerMinOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     code?: SortOrder
     name?: SortOrder
     ownerName?: SortOrder
@@ -232194,6 +233113,7 @@ export namespace Prisma {
 
   export type CompanySettingsCountOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     companyName?: SortOrder
     costingMethod?: SortOrder
     requireHuidForSales?: SortOrder
@@ -232210,6 +233130,7 @@ export namespace Prisma {
 
   export type CompanySettingsMaxOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     companyName?: SortOrder
     costingMethod?: SortOrder
     requireHuidForSales?: SortOrder
@@ -232221,6 +233142,7 @@ export namespace Prisma {
 
   export type CompanySettingsMinOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     companyName?: SortOrder
     costingMethod?: SortOrder
     requireHuidForSales?: SortOrder
@@ -232428,8 +233350,14 @@ export namespace Prisma {
     not?: NestedEnumTagTypeFilter<$PrismaModel> | $Enums.TagType
   }
 
+  export type TagDefinitionTenantIdNameCompoundUniqueInput = {
+    tenantId: string
+    name: string
+  }
+
   export type TagDefinitionCountOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     name?: SortOrder
     label?: SortOrder
     description?: SortOrder
@@ -232450,6 +233378,7 @@ export namespace Prisma {
 
   export type TagDefinitionMaxOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     name?: SortOrder
     label?: SortOrder
     description?: SortOrder
@@ -232465,6 +233394,7 @@ export namespace Prisma {
 
   export type TagDefinitionMinOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     name?: SortOrder
     label?: SortOrder
     description?: SortOrder
@@ -233431,6 +234361,11 @@ export namespace Prisma {
     cancellationCharge?: SortOrder
   }
 
+  export type DraftInvoiceBranchIdDraftNumberCompoundUniqueInput = {
+    branchId: number
+    draftNumber: string
+  }
+
   export type DraftInvoiceCountOrderByAggregateInput = {
     id?: SortOrder
     draftNumber?: SortOrder
@@ -233792,8 +234727,14 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type RoleTenantIdNameCompoundUniqueInput = {
+    tenantId: string
+    name: string
+  }
+
   export type RoleCountOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     name?: SortOrder
     description?: SortOrder
     permissions?: SortOrder
@@ -233808,6 +234749,7 @@ export namespace Prisma {
 
   export type RoleMaxOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     name?: SortOrder
     description?: SortOrder
     isSystem?: SortOrder
@@ -233817,6 +234759,7 @@ export namespace Prisma {
 
   export type RoleMinOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     name?: SortOrder
     description?: SortOrder
     isSystem?: SortOrder
@@ -238372,8 +239315,14 @@ export namespace Prisma {
     not?: NestedEnumSupplierGSTStatusFilter<$PrismaModel> | $Enums.SupplierGSTStatus
   }
 
+  export type BullionSupplierTenantIdCodeCompoundUniqueInput = {
+    tenantId: string
+    code: string
+  }
+
   export type BullionSupplierCountOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     code?: SortOrder
     businessName?: SortOrder
     legalName?: SortOrder
@@ -238422,6 +239371,7 @@ export namespace Prisma {
 
   export type BullionSupplierMaxOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     code?: SortOrder
     businessName?: SortOrder
     legalName?: SortOrder
@@ -238459,6 +239409,7 @@ export namespace Prisma {
 
   export type BullionSupplierMinOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     code?: SortOrder
     businessName?: SortOrder
     legalName?: SortOrder
@@ -240526,12 +241477,47 @@ export namespace Prisma {
     none?: BranchWhereInput
   }
 
+  export type CustomerListRelationFilter = {
+    every?: CustomerWhereInput
+    some?: CustomerWhereInput
+    none?: CustomerWhereInput
+  }
+
+  export type KarigarListRelationFilter = {
+    every?: KarigarWhereInput
+    some?: KarigarWhereInput
+    none?: KarigarWhereInput
+  }
+
+  export type RoleListRelationFilter = {
+    every?: RoleWhereInput
+    some?: RoleWhereInput
+    none?: RoleWhereInput
+  }
+
+  export type CompanySettingsNullableScalarRelationFilter = {
+    is?: CompanySettingsWhereInput | null
+    isNot?: CompanySettingsWhereInput | null
+  }
+
   export type DemoLeadNullableScalarRelationFilter = {
     is?: DemoLeadWhereInput | null
     isNot?: DemoLeadWhereInput | null
   }
 
   export type BranchOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CustomerOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type KarigarOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RoleOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -240546,6 +241532,8 @@ export namespace Prisma {
     isDemo?: SortOrder
     trialStartedAt?: SortOrder
     trialExpiresAt?: SortOrder
+    purgeScheduledAt?: SortOrder
+    purgedAt?: SortOrder
     licensedUntil?: SortOrder
     licenseKey?: SortOrder
     maxBranches?: SortOrder
@@ -240573,6 +241561,8 @@ export namespace Prisma {
     isDemo?: SortOrder
     trialStartedAt?: SortOrder
     trialExpiresAt?: SortOrder
+    purgeScheduledAt?: SortOrder
+    purgedAt?: SortOrder
     licensedUntil?: SortOrder
     licenseKey?: SortOrder
     maxBranches?: SortOrder
@@ -240594,6 +241584,8 @@ export namespace Prisma {
     isDemo?: SortOrder
     trialStartedAt?: SortOrder
     trialExpiresAt?: SortOrder
+    purgeScheduledAt?: SortOrder
+    purgedAt?: SortOrder
     licensedUntil?: SortOrder
     licenseKey?: SortOrder
     maxBranches?: SortOrder
@@ -246312,6 +247304,12 @@ export namespace Prisma {
     connect?: DraftInvoiceWhereUniqueInput | DraftInvoiceWhereUniqueInput[]
   }
 
+  export type TenantSubscriptionCreateNestedOneWithoutCustomersInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutCustomersInput, TenantSubscriptionUncheckedCreateWithoutCustomersInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutCustomersInput
+    connect?: TenantSubscriptionWhereUniqueInput
+  }
+
   export type AdvanceCreateNestedManyWithoutCustomerInput = {
     create?: XOR<AdvanceCreateWithoutCustomerInput, AdvanceUncheckedCreateWithoutCustomerInput> | AdvanceCreateWithoutCustomerInput[] | AdvanceUncheckedCreateWithoutCustomerInput[]
     connectOrCreate?: AdvanceCreateOrConnectWithoutCustomerInput | AdvanceCreateOrConnectWithoutCustomerInput[]
@@ -246585,6 +247583,16 @@ export namespace Prisma {
     update?: DraftInvoiceUpdateWithWhereUniqueWithoutCustomerInput | DraftInvoiceUpdateWithWhereUniqueWithoutCustomerInput[]
     updateMany?: DraftInvoiceUpdateManyWithWhereWithoutCustomerInput | DraftInvoiceUpdateManyWithWhereWithoutCustomerInput[]
     deleteMany?: DraftInvoiceScalarWhereInput | DraftInvoiceScalarWhereInput[]
+  }
+
+  export type TenantSubscriptionUpdateOneWithoutCustomersNestedInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutCustomersInput, TenantSubscriptionUncheckedCreateWithoutCustomersInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutCustomersInput
+    upsert?: TenantSubscriptionUpsertWithoutCustomersInput
+    disconnect?: TenantSubscriptionWhereInput | boolean
+    delete?: TenantSubscriptionWhereInput | boolean
+    connect?: TenantSubscriptionWhereUniqueInput
+    update?: XOR<XOR<TenantSubscriptionUpdateToOneWithWhereWithoutCustomersInput, TenantSubscriptionUpdateWithoutCustomersInput>, TenantSubscriptionUncheckedUpdateWithoutCustomersInput>
   }
 
   export type AdvanceUpdateManyWithoutCustomerNestedInput = {
@@ -247966,6 +248974,12 @@ export namespace Prisma {
     set: string[]
   }
 
+  export type TenantSubscriptionCreateNestedOneWithoutKarigarsInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutKarigarsInput, TenantSubscriptionUncheckedCreateWithoutKarigarsInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutKarigarsInput
+    connect?: TenantSubscriptionWhereUniqueInput
+  }
+
   export type KarigarHeldMetalCreateNestedManyWithoutKarigarInput = {
     create?: XOR<KarigarHeldMetalCreateWithoutKarigarInput, KarigarHeldMetalUncheckedCreateWithoutKarigarInput> | KarigarHeldMetalCreateWithoutKarigarInput[] | KarigarHeldMetalUncheckedCreateWithoutKarigarInput[]
     connectOrCreate?: KarigarHeldMetalCreateOrConnectWithoutKarigarInput | KarigarHeldMetalCreateOrConnectWithoutKarigarInput[]
@@ -248041,6 +249055,16 @@ export namespace Prisma {
   export type KarigarUpdatespecialityInput = {
     set?: string[]
     push?: string | string[]
+  }
+
+  export type TenantSubscriptionUpdateOneWithoutKarigarsNestedInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutKarigarsInput, TenantSubscriptionUncheckedCreateWithoutKarigarsInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutKarigarsInput
+    upsert?: TenantSubscriptionUpsertWithoutKarigarsInput
+    disconnect?: TenantSubscriptionWhereInput | boolean
+    delete?: TenantSubscriptionWhereInput | boolean
+    connect?: TenantSubscriptionWhereUniqueInput
+    update?: XOR<XOR<TenantSubscriptionUpdateToOneWithWhereWithoutKarigarsInput, TenantSubscriptionUpdateWithoutKarigarsInput>, TenantSubscriptionUncheckedUpdateWithoutKarigarsInput>
   }
 
   export type KarigarHeldMetalUpdateManyWithoutKarigarNestedInput = {
@@ -248567,6 +249591,12 @@ export namespace Prisma {
     update?: XOR<XOR<MetalExchangeSessionUpdateToOneWithWhereWithoutMetalExchangeAuditInput, MetalExchangeSessionUpdateWithoutMetalExchangeAuditInput>, MetalExchangeSessionUncheckedUpdateWithoutMetalExchangeAuditInput>
   }
 
+  export type TenantSubscriptionCreateNestedOneWithoutWholesalersInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutWholesalersInput, TenantSubscriptionUncheckedCreateWithoutWholesalersInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutWholesalersInput
+    connect?: TenantSubscriptionWhereUniqueInput
+  }
+
   export type OrderCreateNestedManyWithoutWholesalerInput = {
     create?: XOR<OrderCreateWithoutWholesalerInput, OrderUncheckedCreateWithoutWholesalerInput> | OrderCreateWithoutWholesalerInput[] | OrderUncheckedCreateWithoutWholesalerInput[]
     connectOrCreate?: OrderCreateOrConnectWithoutWholesalerInput | OrderCreateOrConnectWithoutWholesalerInput[]
@@ -248627,6 +249657,16 @@ export namespace Prisma {
     connectOrCreate?: PurchaseMetalTransferCreateOrConnectWithoutWholesalerInput | PurchaseMetalTransferCreateOrConnectWithoutWholesalerInput[]
     createMany?: PurchaseMetalTransferCreateManyWholesalerInputEnvelope
     connect?: PurchaseMetalTransferWhereUniqueInput | PurchaseMetalTransferWhereUniqueInput[]
+  }
+
+  export type TenantSubscriptionUpdateOneWithoutWholesalersNestedInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutWholesalersInput, TenantSubscriptionUncheckedCreateWithoutWholesalersInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutWholesalersInput
+    upsert?: TenantSubscriptionUpsertWithoutWholesalersInput
+    disconnect?: TenantSubscriptionWhereInput | boolean
+    delete?: TenantSubscriptionWhereInput | boolean
+    connect?: TenantSubscriptionWhereUniqueInput
+    update?: XOR<XOR<TenantSubscriptionUpdateToOneWithWhereWithoutWholesalersInput, TenantSubscriptionUpdateWithoutWholesalersInput>, TenantSubscriptionUncheckedUpdateWithoutWholesalersInput>
   }
 
   export type OrderUpdateManyWithoutWholesalerNestedInput = {
@@ -249163,6 +250203,22 @@ export namespace Prisma {
     update?: XOR<XOR<ProductItemUpdateToOneWithWhereWithoutAuditItemsInput, ProductItemUpdateWithoutAuditItemsInput>, ProductItemUncheckedUpdateWithoutAuditItemsInput>
   }
 
+  export type TenantSubscriptionCreateNestedOneWithoutCompanySettingsInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutCompanySettingsInput, TenantSubscriptionUncheckedCreateWithoutCompanySettingsInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutCompanySettingsInput
+    connect?: TenantSubscriptionWhereUniqueInput
+  }
+
+  export type TenantSubscriptionUpdateOneWithoutCompanySettingsNestedInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutCompanySettingsInput, TenantSubscriptionUncheckedCreateWithoutCompanySettingsInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutCompanySettingsInput
+    upsert?: TenantSubscriptionUpsertWithoutCompanySettingsInput
+    disconnect?: TenantSubscriptionWhereInput | boolean
+    delete?: TenantSubscriptionWhereInput | boolean
+    connect?: TenantSubscriptionWhereUniqueInput
+    update?: XOR<XOR<TenantSubscriptionUpdateToOneWithWhereWithoutCompanySettingsInput, TenantSubscriptionUpdateWithoutCompanySettingsInput>, TenantSubscriptionUncheckedUpdateWithoutCompanySettingsInput>
+  }
+
   export type BranchCreateNestedOneWithoutBranchCostsInput = {
     create?: XOR<BranchCreateWithoutBranchCostsInput, BranchUncheckedCreateWithoutBranchCostsInput>
     connectOrCreate?: BranchCreateOrConnectWithoutBranchCostsInput
@@ -249228,6 +250284,12 @@ export namespace Prisma {
     push?: string | string[]
   }
 
+  export type TenantSubscriptionCreateNestedOneWithoutTagDefinitionsInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutTagDefinitionsInput, TenantSubscriptionUncheckedCreateWithoutTagDefinitionsInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutTagDefinitionsInput
+    connect?: TenantSubscriptionWhereUniqueInput
+  }
+
   export type CustomerTagCreateNestedManyWithoutTagDefinitionInput = {
     create?: XOR<CustomerTagCreateWithoutTagDefinitionInput, CustomerTagUncheckedCreateWithoutTagDefinitionInput> | CustomerTagCreateWithoutTagDefinitionInput[] | CustomerTagUncheckedCreateWithoutTagDefinitionInput[]
     connectOrCreate?: CustomerTagCreateOrConnectWithoutTagDefinitionInput | CustomerTagCreateOrConnectWithoutTagDefinitionInput[]
@@ -249256,6 +250318,16 @@ export namespace Prisma {
 
   export type EnumTagTypeFieldUpdateOperationsInput = {
     set?: $Enums.TagType
+  }
+
+  export type TenantSubscriptionUpdateOneWithoutTagDefinitionsNestedInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutTagDefinitionsInput, TenantSubscriptionUncheckedCreateWithoutTagDefinitionsInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutTagDefinitionsInput
+    upsert?: TenantSubscriptionUpsertWithoutTagDefinitionsInput
+    disconnect?: TenantSubscriptionWhereInput | boolean
+    delete?: TenantSubscriptionWhereInput | boolean
+    connect?: TenantSubscriptionWhereUniqueInput
+    update?: XOR<XOR<TenantSubscriptionUpdateToOneWithWhereWithoutTagDefinitionsInput, TenantSubscriptionUpdateWithoutTagDefinitionsInput>, TenantSubscriptionUncheckedUpdateWithoutTagDefinitionsInput>
   }
 
   export type CustomerTagUpdateManyWithoutTagDefinitionNestedInput = {
@@ -250248,6 +251320,12 @@ export namespace Prisma {
     update?: XOR<XOR<SavingSchemeUpdateToOneWithWhereWithoutRedemptionsInput, SavingSchemeUpdateWithoutRedemptionsInput>, SavingSchemeUncheckedUpdateWithoutRedemptionsInput>
   }
 
+  export type TenantSubscriptionCreateNestedOneWithoutRolesInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutRolesInput, TenantSubscriptionUncheckedCreateWithoutRolesInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutRolesInput
+    connect?: TenantSubscriptionWhereUniqueInput
+  }
+
   export type UserCreateNestedManyWithoutRoleInput = {
     create?: XOR<UserCreateWithoutRoleInput, UserUncheckedCreateWithoutRoleInput> | UserCreateWithoutRoleInput[] | UserUncheckedCreateWithoutRoleInput[]
     connectOrCreate?: UserCreateOrConnectWithoutRoleInput | UserCreateOrConnectWithoutRoleInput[]
@@ -250274,6 +251352,16 @@ export namespace Prisma {
     connectOrCreate?: ApprovalMatrixCreateOrConnectWithoutRoleInput | ApprovalMatrixCreateOrConnectWithoutRoleInput[]
     createMany?: ApprovalMatrixCreateManyRoleInputEnvelope
     connect?: ApprovalMatrixWhereUniqueInput | ApprovalMatrixWhereUniqueInput[]
+  }
+
+  export type TenantSubscriptionUpdateOneWithoutRolesNestedInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutRolesInput, TenantSubscriptionUncheckedCreateWithoutRolesInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutRolesInput
+    upsert?: TenantSubscriptionUpsertWithoutRolesInput
+    disconnect?: TenantSubscriptionWhereInput | boolean
+    delete?: TenantSubscriptionWhereInput | boolean
+    connect?: TenantSubscriptionWhereUniqueInput
+    update?: XOR<XOR<TenantSubscriptionUpdateToOneWithWhereWithoutRolesInput, TenantSubscriptionUpdateWithoutRolesInput>, TenantSubscriptionUncheckedUpdateWithoutRolesInput>
   }
 
   export type UserUpdateManyWithoutRoleNestedInput = {
@@ -253257,6 +254345,12 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutVerificationAuditsInput, UserUpdateWithoutVerificationAuditsInput>, UserUncheckedUpdateWithoutVerificationAuditsInput>
   }
 
+  export type TenantSubscriptionCreateNestedOneWithoutBullionSuppliersInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutBullionSuppliersInput, TenantSubscriptionUncheckedCreateWithoutBullionSuppliersInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutBullionSuppliersInput
+    connect?: TenantSubscriptionWhereUniqueInput
+  }
+
   export type BranchCreateNestedOneWithoutBullionSuppliersInput = {
     create?: XOR<BranchCreateWithoutBullionSuppliersInput, BranchUncheckedCreateWithoutBullionSuppliersInput>
     connectOrCreate?: BranchCreateOrConnectWithoutBullionSuppliersInput
@@ -253409,6 +254503,16 @@ export namespace Prisma {
 
   export type EnumSupplierGSTStatusFieldUpdateOperationsInput = {
     set?: $Enums.SupplierGSTStatus
+  }
+
+  export type TenantSubscriptionUpdateOneWithoutBullionSuppliersNestedInput = {
+    create?: XOR<TenantSubscriptionCreateWithoutBullionSuppliersInput, TenantSubscriptionUncheckedCreateWithoutBullionSuppliersInput>
+    connectOrCreate?: TenantSubscriptionCreateOrConnectWithoutBullionSuppliersInput
+    upsert?: TenantSubscriptionUpsertWithoutBullionSuppliersInput
+    disconnect?: TenantSubscriptionWhereInput | boolean
+    delete?: TenantSubscriptionWhereInput | boolean
+    connect?: TenantSubscriptionWhereUniqueInput
+    update?: XOR<XOR<TenantSubscriptionUpdateToOneWithWhereWithoutBullionSuppliersInput, TenantSubscriptionUpdateWithoutBullionSuppliersInput>, TenantSubscriptionUncheckedUpdateWithoutBullionSuppliersInput>
   }
 
   export type BranchUpdateOneWithoutBullionSuppliersNestedInput = {
@@ -255635,6 +256739,54 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
   }
 
+  export type CustomerCreateNestedManyWithoutTenantInput = {
+    create?: XOR<CustomerCreateWithoutTenantInput, CustomerUncheckedCreateWithoutTenantInput> | CustomerCreateWithoutTenantInput[] | CustomerUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutTenantInput | CustomerCreateOrConnectWithoutTenantInput[]
+    createMany?: CustomerCreateManyTenantInputEnvelope
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+  }
+
+  export type KarigarCreateNestedManyWithoutTenantInput = {
+    create?: XOR<KarigarCreateWithoutTenantInput, KarigarUncheckedCreateWithoutTenantInput> | KarigarCreateWithoutTenantInput[] | KarigarUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: KarigarCreateOrConnectWithoutTenantInput | KarigarCreateOrConnectWithoutTenantInput[]
+    createMany?: KarigarCreateManyTenantInputEnvelope
+    connect?: KarigarWhereUniqueInput | KarigarWhereUniqueInput[]
+  }
+
+  export type WholesalerCreateNestedManyWithoutTenantInput = {
+    create?: XOR<WholesalerCreateWithoutTenantInput, WholesalerUncheckedCreateWithoutTenantInput> | WholesalerCreateWithoutTenantInput[] | WholesalerUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: WholesalerCreateOrConnectWithoutTenantInput | WholesalerCreateOrConnectWithoutTenantInput[]
+    createMany?: WholesalerCreateManyTenantInputEnvelope
+    connect?: WholesalerWhereUniqueInput | WholesalerWhereUniqueInput[]
+  }
+
+  export type BullionSupplierCreateNestedManyWithoutTenantInput = {
+    create?: XOR<BullionSupplierCreateWithoutTenantInput, BullionSupplierUncheckedCreateWithoutTenantInput> | BullionSupplierCreateWithoutTenantInput[] | BullionSupplierUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: BullionSupplierCreateOrConnectWithoutTenantInput | BullionSupplierCreateOrConnectWithoutTenantInput[]
+    createMany?: BullionSupplierCreateManyTenantInputEnvelope
+    connect?: BullionSupplierWhereUniqueInput | BullionSupplierWhereUniqueInput[]
+  }
+
+  export type RoleCreateNestedManyWithoutTenantInput = {
+    create?: XOR<RoleCreateWithoutTenantInput, RoleUncheckedCreateWithoutTenantInput> | RoleCreateWithoutTenantInput[] | RoleUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: RoleCreateOrConnectWithoutTenantInput | RoleCreateOrConnectWithoutTenantInput[]
+    createMany?: RoleCreateManyTenantInputEnvelope
+    connect?: RoleWhereUniqueInput | RoleWhereUniqueInput[]
+  }
+
+  export type CompanySettingsCreateNestedOneWithoutTenantInput = {
+    create?: XOR<CompanySettingsCreateWithoutTenantInput, CompanySettingsUncheckedCreateWithoutTenantInput>
+    connectOrCreate?: CompanySettingsCreateOrConnectWithoutTenantInput
+    connect?: CompanySettingsWhereUniqueInput
+  }
+
+  export type TagDefinitionCreateNestedManyWithoutTenantInput = {
+    create?: XOR<TagDefinitionCreateWithoutTenantInput, TagDefinitionUncheckedCreateWithoutTenantInput> | TagDefinitionCreateWithoutTenantInput[] | TagDefinitionUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: TagDefinitionCreateOrConnectWithoutTenantInput | TagDefinitionCreateOrConnectWithoutTenantInput[]
+    createMany?: TagDefinitionCreateManyTenantInputEnvelope
+    connect?: TagDefinitionWhereUniqueInput | TagDefinitionWhereUniqueInput[]
+  }
+
   export type DemoLeadCreateNestedOneWithoutTenantSubscriptionInput = {
     create?: XOR<DemoLeadCreateWithoutTenantSubscriptionInput, DemoLeadUncheckedCreateWithoutTenantSubscriptionInput>
     connectOrCreate?: DemoLeadCreateOrConnectWithoutTenantSubscriptionInput
@@ -255653,6 +256805,54 @@ export namespace Prisma {
     connectOrCreate?: UserCreateOrConnectWithoutTenantInput | UserCreateOrConnectWithoutTenantInput[]
     createMany?: UserCreateManyTenantInputEnvelope
     connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+  }
+
+  export type CustomerUncheckedCreateNestedManyWithoutTenantInput = {
+    create?: XOR<CustomerCreateWithoutTenantInput, CustomerUncheckedCreateWithoutTenantInput> | CustomerCreateWithoutTenantInput[] | CustomerUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutTenantInput | CustomerCreateOrConnectWithoutTenantInput[]
+    createMany?: CustomerCreateManyTenantInputEnvelope
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+  }
+
+  export type KarigarUncheckedCreateNestedManyWithoutTenantInput = {
+    create?: XOR<KarigarCreateWithoutTenantInput, KarigarUncheckedCreateWithoutTenantInput> | KarigarCreateWithoutTenantInput[] | KarigarUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: KarigarCreateOrConnectWithoutTenantInput | KarigarCreateOrConnectWithoutTenantInput[]
+    createMany?: KarigarCreateManyTenantInputEnvelope
+    connect?: KarigarWhereUniqueInput | KarigarWhereUniqueInput[]
+  }
+
+  export type WholesalerUncheckedCreateNestedManyWithoutTenantInput = {
+    create?: XOR<WholesalerCreateWithoutTenantInput, WholesalerUncheckedCreateWithoutTenantInput> | WholesalerCreateWithoutTenantInput[] | WholesalerUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: WholesalerCreateOrConnectWithoutTenantInput | WholesalerCreateOrConnectWithoutTenantInput[]
+    createMany?: WholesalerCreateManyTenantInputEnvelope
+    connect?: WholesalerWhereUniqueInput | WholesalerWhereUniqueInput[]
+  }
+
+  export type BullionSupplierUncheckedCreateNestedManyWithoutTenantInput = {
+    create?: XOR<BullionSupplierCreateWithoutTenantInput, BullionSupplierUncheckedCreateWithoutTenantInput> | BullionSupplierCreateWithoutTenantInput[] | BullionSupplierUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: BullionSupplierCreateOrConnectWithoutTenantInput | BullionSupplierCreateOrConnectWithoutTenantInput[]
+    createMany?: BullionSupplierCreateManyTenantInputEnvelope
+    connect?: BullionSupplierWhereUniqueInput | BullionSupplierWhereUniqueInput[]
+  }
+
+  export type RoleUncheckedCreateNestedManyWithoutTenantInput = {
+    create?: XOR<RoleCreateWithoutTenantInput, RoleUncheckedCreateWithoutTenantInput> | RoleCreateWithoutTenantInput[] | RoleUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: RoleCreateOrConnectWithoutTenantInput | RoleCreateOrConnectWithoutTenantInput[]
+    createMany?: RoleCreateManyTenantInputEnvelope
+    connect?: RoleWhereUniqueInput | RoleWhereUniqueInput[]
+  }
+
+  export type CompanySettingsUncheckedCreateNestedOneWithoutTenantInput = {
+    create?: XOR<CompanySettingsCreateWithoutTenantInput, CompanySettingsUncheckedCreateWithoutTenantInput>
+    connectOrCreate?: CompanySettingsCreateOrConnectWithoutTenantInput
+    connect?: CompanySettingsWhereUniqueInput
+  }
+
+  export type TagDefinitionUncheckedCreateNestedManyWithoutTenantInput = {
+    create?: XOR<TagDefinitionCreateWithoutTenantInput, TagDefinitionUncheckedCreateWithoutTenantInput> | TagDefinitionCreateWithoutTenantInput[] | TagDefinitionUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: TagDefinitionCreateOrConnectWithoutTenantInput | TagDefinitionCreateOrConnectWithoutTenantInput[]
+    createMany?: TagDefinitionCreateManyTenantInputEnvelope
+    connect?: TagDefinitionWhereUniqueInput | TagDefinitionWhereUniqueInput[]
   }
 
   export type DemoLeadUncheckedCreateNestedOneWithoutTenantSubscriptionInput = {
@@ -255697,6 +256897,100 @@ export namespace Prisma {
     deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
   }
 
+  export type CustomerUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<CustomerCreateWithoutTenantInput, CustomerUncheckedCreateWithoutTenantInput> | CustomerCreateWithoutTenantInput[] | CustomerUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutTenantInput | CustomerCreateOrConnectWithoutTenantInput[]
+    upsert?: CustomerUpsertWithWhereUniqueWithoutTenantInput | CustomerUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: CustomerCreateManyTenantInputEnvelope
+    set?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    disconnect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    delete?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    update?: CustomerUpdateWithWhereUniqueWithoutTenantInput | CustomerUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: CustomerUpdateManyWithWhereWithoutTenantInput | CustomerUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
+  }
+
+  export type KarigarUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<KarigarCreateWithoutTenantInput, KarigarUncheckedCreateWithoutTenantInput> | KarigarCreateWithoutTenantInput[] | KarigarUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: KarigarCreateOrConnectWithoutTenantInput | KarigarCreateOrConnectWithoutTenantInput[]
+    upsert?: KarigarUpsertWithWhereUniqueWithoutTenantInput | KarigarUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: KarigarCreateManyTenantInputEnvelope
+    set?: KarigarWhereUniqueInput | KarigarWhereUniqueInput[]
+    disconnect?: KarigarWhereUniqueInput | KarigarWhereUniqueInput[]
+    delete?: KarigarWhereUniqueInput | KarigarWhereUniqueInput[]
+    connect?: KarigarWhereUniqueInput | KarigarWhereUniqueInput[]
+    update?: KarigarUpdateWithWhereUniqueWithoutTenantInput | KarigarUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: KarigarUpdateManyWithWhereWithoutTenantInput | KarigarUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: KarigarScalarWhereInput | KarigarScalarWhereInput[]
+  }
+
+  export type WholesalerUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<WholesalerCreateWithoutTenantInput, WholesalerUncheckedCreateWithoutTenantInput> | WholesalerCreateWithoutTenantInput[] | WholesalerUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: WholesalerCreateOrConnectWithoutTenantInput | WholesalerCreateOrConnectWithoutTenantInput[]
+    upsert?: WholesalerUpsertWithWhereUniqueWithoutTenantInput | WholesalerUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: WholesalerCreateManyTenantInputEnvelope
+    set?: WholesalerWhereUniqueInput | WholesalerWhereUniqueInput[]
+    disconnect?: WholesalerWhereUniqueInput | WholesalerWhereUniqueInput[]
+    delete?: WholesalerWhereUniqueInput | WholesalerWhereUniqueInput[]
+    connect?: WholesalerWhereUniqueInput | WholesalerWhereUniqueInput[]
+    update?: WholesalerUpdateWithWhereUniqueWithoutTenantInput | WholesalerUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: WholesalerUpdateManyWithWhereWithoutTenantInput | WholesalerUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: WholesalerScalarWhereInput | WholesalerScalarWhereInput[]
+  }
+
+  export type BullionSupplierUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<BullionSupplierCreateWithoutTenantInput, BullionSupplierUncheckedCreateWithoutTenantInput> | BullionSupplierCreateWithoutTenantInput[] | BullionSupplierUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: BullionSupplierCreateOrConnectWithoutTenantInput | BullionSupplierCreateOrConnectWithoutTenantInput[]
+    upsert?: BullionSupplierUpsertWithWhereUniqueWithoutTenantInput | BullionSupplierUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: BullionSupplierCreateManyTenantInputEnvelope
+    set?: BullionSupplierWhereUniqueInput | BullionSupplierWhereUniqueInput[]
+    disconnect?: BullionSupplierWhereUniqueInput | BullionSupplierWhereUniqueInput[]
+    delete?: BullionSupplierWhereUniqueInput | BullionSupplierWhereUniqueInput[]
+    connect?: BullionSupplierWhereUniqueInput | BullionSupplierWhereUniqueInput[]
+    update?: BullionSupplierUpdateWithWhereUniqueWithoutTenantInput | BullionSupplierUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: BullionSupplierUpdateManyWithWhereWithoutTenantInput | BullionSupplierUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: BullionSupplierScalarWhereInput | BullionSupplierScalarWhereInput[]
+  }
+
+  export type RoleUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<RoleCreateWithoutTenantInput, RoleUncheckedCreateWithoutTenantInput> | RoleCreateWithoutTenantInput[] | RoleUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: RoleCreateOrConnectWithoutTenantInput | RoleCreateOrConnectWithoutTenantInput[]
+    upsert?: RoleUpsertWithWhereUniqueWithoutTenantInput | RoleUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: RoleCreateManyTenantInputEnvelope
+    set?: RoleWhereUniqueInput | RoleWhereUniqueInput[]
+    disconnect?: RoleWhereUniqueInput | RoleWhereUniqueInput[]
+    delete?: RoleWhereUniqueInput | RoleWhereUniqueInput[]
+    connect?: RoleWhereUniqueInput | RoleWhereUniqueInput[]
+    update?: RoleUpdateWithWhereUniqueWithoutTenantInput | RoleUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: RoleUpdateManyWithWhereWithoutTenantInput | RoleUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: RoleScalarWhereInput | RoleScalarWhereInput[]
+  }
+
+  export type CompanySettingsUpdateOneWithoutTenantNestedInput = {
+    create?: XOR<CompanySettingsCreateWithoutTenantInput, CompanySettingsUncheckedCreateWithoutTenantInput>
+    connectOrCreate?: CompanySettingsCreateOrConnectWithoutTenantInput
+    upsert?: CompanySettingsUpsertWithoutTenantInput
+    disconnect?: CompanySettingsWhereInput | boolean
+    delete?: CompanySettingsWhereInput | boolean
+    connect?: CompanySettingsWhereUniqueInput
+    update?: XOR<XOR<CompanySettingsUpdateToOneWithWhereWithoutTenantInput, CompanySettingsUpdateWithoutTenantInput>, CompanySettingsUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type TagDefinitionUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<TagDefinitionCreateWithoutTenantInput, TagDefinitionUncheckedCreateWithoutTenantInput> | TagDefinitionCreateWithoutTenantInput[] | TagDefinitionUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: TagDefinitionCreateOrConnectWithoutTenantInput | TagDefinitionCreateOrConnectWithoutTenantInput[]
+    upsert?: TagDefinitionUpsertWithWhereUniqueWithoutTenantInput | TagDefinitionUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: TagDefinitionCreateManyTenantInputEnvelope
+    set?: TagDefinitionWhereUniqueInput | TagDefinitionWhereUniqueInput[]
+    disconnect?: TagDefinitionWhereUniqueInput | TagDefinitionWhereUniqueInput[]
+    delete?: TagDefinitionWhereUniqueInput | TagDefinitionWhereUniqueInput[]
+    connect?: TagDefinitionWhereUniqueInput | TagDefinitionWhereUniqueInput[]
+    update?: TagDefinitionUpdateWithWhereUniqueWithoutTenantInput | TagDefinitionUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: TagDefinitionUpdateManyWithWhereWithoutTenantInput | TagDefinitionUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: TagDefinitionScalarWhereInput | TagDefinitionScalarWhereInput[]
+  }
+
   export type DemoLeadUpdateOneWithoutTenantSubscriptionNestedInput = {
     create?: XOR<DemoLeadCreateWithoutTenantSubscriptionInput, DemoLeadUncheckedCreateWithoutTenantSubscriptionInput>
     connectOrCreate?: DemoLeadCreateOrConnectWithoutTenantSubscriptionInput
@@ -255733,6 +257027,100 @@ export namespace Prisma {
     update?: UserUpdateWithWhereUniqueWithoutTenantInput | UserUpdateWithWhereUniqueWithoutTenantInput[]
     updateMany?: UserUpdateManyWithWhereWithoutTenantInput | UserUpdateManyWithWhereWithoutTenantInput[]
     deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  }
+
+  export type CustomerUncheckedUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<CustomerCreateWithoutTenantInput, CustomerUncheckedCreateWithoutTenantInput> | CustomerCreateWithoutTenantInput[] | CustomerUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutTenantInput | CustomerCreateOrConnectWithoutTenantInput[]
+    upsert?: CustomerUpsertWithWhereUniqueWithoutTenantInput | CustomerUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: CustomerCreateManyTenantInputEnvelope
+    set?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    disconnect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    delete?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    update?: CustomerUpdateWithWhereUniqueWithoutTenantInput | CustomerUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: CustomerUpdateManyWithWhereWithoutTenantInput | CustomerUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
+  }
+
+  export type KarigarUncheckedUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<KarigarCreateWithoutTenantInput, KarigarUncheckedCreateWithoutTenantInput> | KarigarCreateWithoutTenantInput[] | KarigarUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: KarigarCreateOrConnectWithoutTenantInput | KarigarCreateOrConnectWithoutTenantInput[]
+    upsert?: KarigarUpsertWithWhereUniqueWithoutTenantInput | KarigarUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: KarigarCreateManyTenantInputEnvelope
+    set?: KarigarWhereUniqueInput | KarigarWhereUniqueInput[]
+    disconnect?: KarigarWhereUniqueInput | KarigarWhereUniqueInput[]
+    delete?: KarigarWhereUniqueInput | KarigarWhereUniqueInput[]
+    connect?: KarigarWhereUniqueInput | KarigarWhereUniqueInput[]
+    update?: KarigarUpdateWithWhereUniqueWithoutTenantInput | KarigarUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: KarigarUpdateManyWithWhereWithoutTenantInput | KarigarUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: KarigarScalarWhereInput | KarigarScalarWhereInput[]
+  }
+
+  export type WholesalerUncheckedUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<WholesalerCreateWithoutTenantInput, WholesalerUncheckedCreateWithoutTenantInput> | WholesalerCreateWithoutTenantInput[] | WholesalerUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: WholesalerCreateOrConnectWithoutTenantInput | WholesalerCreateOrConnectWithoutTenantInput[]
+    upsert?: WholesalerUpsertWithWhereUniqueWithoutTenantInput | WholesalerUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: WholesalerCreateManyTenantInputEnvelope
+    set?: WholesalerWhereUniqueInput | WholesalerWhereUniqueInput[]
+    disconnect?: WholesalerWhereUniqueInput | WholesalerWhereUniqueInput[]
+    delete?: WholesalerWhereUniqueInput | WholesalerWhereUniqueInput[]
+    connect?: WholesalerWhereUniqueInput | WholesalerWhereUniqueInput[]
+    update?: WholesalerUpdateWithWhereUniqueWithoutTenantInput | WholesalerUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: WholesalerUpdateManyWithWhereWithoutTenantInput | WholesalerUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: WholesalerScalarWhereInput | WholesalerScalarWhereInput[]
+  }
+
+  export type BullionSupplierUncheckedUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<BullionSupplierCreateWithoutTenantInput, BullionSupplierUncheckedCreateWithoutTenantInput> | BullionSupplierCreateWithoutTenantInput[] | BullionSupplierUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: BullionSupplierCreateOrConnectWithoutTenantInput | BullionSupplierCreateOrConnectWithoutTenantInput[]
+    upsert?: BullionSupplierUpsertWithWhereUniqueWithoutTenantInput | BullionSupplierUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: BullionSupplierCreateManyTenantInputEnvelope
+    set?: BullionSupplierWhereUniqueInput | BullionSupplierWhereUniqueInput[]
+    disconnect?: BullionSupplierWhereUniqueInput | BullionSupplierWhereUniqueInput[]
+    delete?: BullionSupplierWhereUniqueInput | BullionSupplierWhereUniqueInput[]
+    connect?: BullionSupplierWhereUniqueInput | BullionSupplierWhereUniqueInput[]
+    update?: BullionSupplierUpdateWithWhereUniqueWithoutTenantInput | BullionSupplierUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: BullionSupplierUpdateManyWithWhereWithoutTenantInput | BullionSupplierUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: BullionSupplierScalarWhereInput | BullionSupplierScalarWhereInput[]
+  }
+
+  export type RoleUncheckedUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<RoleCreateWithoutTenantInput, RoleUncheckedCreateWithoutTenantInput> | RoleCreateWithoutTenantInput[] | RoleUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: RoleCreateOrConnectWithoutTenantInput | RoleCreateOrConnectWithoutTenantInput[]
+    upsert?: RoleUpsertWithWhereUniqueWithoutTenantInput | RoleUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: RoleCreateManyTenantInputEnvelope
+    set?: RoleWhereUniqueInput | RoleWhereUniqueInput[]
+    disconnect?: RoleWhereUniqueInput | RoleWhereUniqueInput[]
+    delete?: RoleWhereUniqueInput | RoleWhereUniqueInput[]
+    connect?: RoleWhereUniqueInput | RoleWhereUniqueInput[]
+    update?: RoleUpdateWithWhereUniqueWithoutTenantInput | RoleUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: RoleUpdateManyWithWhereWithoutTenantInput | RoleUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: RoleScalarWhereInput | RoleScalarWhereInput[]
+  }
+
+  export type CompanySettingsUncheckedUpdateOneWithoutTenantNestedInput = {
+    create?: XOR<CompanySettingsCreateWithoutTenantInput, CompanySettingsUncheckedCreateWithoutTenantInput>
+    connectOrCreate?: CompanySettingsCreateOrConnectWithoutTenantInput
+    upsert?: CompanySettingsUpsertWithoutTenantInput
+    disconnect?: CompanySettingsWhereInput | boolean
+    delete?: CompanySettingsWhereInput | boolean
+    connect?: CompanySettingsWhereUniqueInput
+    update?: XOR<XOR<CompanySettingsUpdateToOneWithWhereWithoutTenantInput, CompanySettingsUpdateWithoutTenantInput>, CompanySettingsUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type TagDefinitionUncheckedUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<TagDefinitionCreateWithoutTenantInput, TagDefinitionUncheckedCreateWithoutTenantInput> | TagDefinitionCreateWithoutTenantInput[] | TagDefinitionUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: TagDefinitionCreateOrConnectWithoutTenantInput | TagDefinitionCreateOrConnectWithoutTenantInput[]
+    upsert?: TagDefinitionUpsertWithWhereUniqueWithoutTenantInput | TagDefinitionUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: TagDefinitionCreateManyTenantInputEnvelope
+    set?: TagDefinitionWhereUniqueInput | TagDefinitionWhereUniqueInput[]
+    disconnect?: TagDefinitionWhereUniqueInput | TagDefinitionWhereUniqueInput[]
+    delete?: TagDefinitionWhereUniqueInput | TagDefinitionWhereUniqueInput[]
+    connect?: TagDefinitionWhereUniqueInput | TagDefinitionWhereUniqueInput[]
+    update?: TagDefinitionUpdateWithWhereUniqueWithoutTenantInput | TagDefinitionUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: TagDefinitionUpdateManyWithWhereWithoutTenantInput | TagDefinitionUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: TagDefinitionScalarWhereInput | TagDefinitionScalarWhereInput[]
   }
 
   export type DemoLeadUncheckedUpdateOneWithoutTenantSubscriptionNestedInput = {
@@ -258413,12 +259801,14 @@ export namespace Prisma {
     isDeleted?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutTagDefinitionsInput
     assignments?: CustomerTagCreateNestedManyWithoutTagDefinitionInput
     createdBy?: UserCreateNestedOneWithoutTagsCreatedInput
   }
 
   export type TagDefinitionUncheckedCreateWithoutBranchInput = {
     id?: string
+    tenantId?: string | null
     name: string
     label: string
     description?: string | null
@@ -258695,6 +260085,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutWholesalersInput
     orders?: OrderCreateNestedManyWithoutWholesalerInput
     ledgerEntries?: WholesalerLedgerEntryCreateNestedManyWithoutWholesalerInput
     transactions?: WholesalerTransactionCreateNestedManyWithoutWholesalerInput
@@ -258703,6 +260094,7 @@ export namespace Prisma {
 
   export type WholesalerUncheckedCreateWithoutBranchInput = {
     id?: string
+    tenantId?: string | null
     code: string
     name: string
     ownerName?: string | null
@@ -259549,6 +260941,7 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBullionSuppliersInput
     bookings?: PurchaseBookingCreateNestedManyWithoutSupplierInput
     invoices?: PurchaseInvoiceCreateNestedManyWithoutSupplierInput
     payments?: PurchasePaymentCreateNestedManyWithoutSupplierInput
@@ -259563,6 +260956,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedCreateWithoutBranchInput = {
     id?: string
+    tenantId?: string | null
     code: string
     businessName: string
     legalName?: string | null
@@ -260425,6 +261819,8 @@ export namespace Prisma {
     isDemo?: boolean
     trialStartedAt?: Date | string
     trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
     licensedUntil?: Date | string | null
     licenseKey?: string | null
     maxBranches?: number
@@ -260434,6 +261830,13 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     users?: UserCreateNestedManyWithoutTenantInput
+    customers?: CustomerCreateNestedManyWithoutTenantInput
+    karigars?: KarigarCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierCreateNestedManyWithoutTenantInput
+    roles?: RoleCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionCreateNestedManyWithoutTenantInput
     demoLead?: DemoLeadCreateNestedOneWithoutTenantSubscriptionInput
   }
 
@@ -260448,6 +261851,8 @@ export namespace Prisma {
     isDemo?: boolean
     trialStartedAt?: Date | string
     trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
     licensedUntil?: Date | string | null
     licenseKey?: string | null
     maxBranches?: number
@@ -260457,6 +261862,13 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutTenantInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutTenantInput
+    karigars?: KarigarUncheckedCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerUncheckedCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierUncheckedCreateNestedManyWithoutTenantInput
+    roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsUncheckedCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionUncheckedCreateNestedManyWithoutTenantInput
     demoLead?: DemoLeadUncheckedCreateNestedOneWithoutTenantSubscriptionInput
   }
 
@@ -261070,6 +262482,7 @@ export namespace Prisma {
     OR?: TagDefinitionScalarWhereInput[]
     NOT?: TagDefinitionScalarWhereInput | TagDefinitionScalarWhereInput[]
     id?: StringFilter<"TagDefinition"> | string
+    tenantId?: StringNullableFilter<"TagDefinition"> | string | null
     name?: StringFilter<"TagDefinition"> | string
     label?: StringFilter<"TagDefinition"> | string
     description?: StringNullableFilter<"TagDefinition"> | string | null
@@ -261188,6 +262601,7 @@ export namespace Prisma {
     OR?: WholesalerScalarWhereInput[]
     NOT?: WholesalerScalarWhereInput | WholesalerScalarWhereInput[]
     id?: StringFilter<"Wholesaler"> | string
+    tenantId?: StringNullableFilter<"Wholesaler"> | string | null
     code?: StringFilter<"Wholesaler"> | string
     name?: StringFilter<"Wholesaler"> | string
     ownerName?: StringNullableFilter<"Wholesaler"> | string | null
@@ -261892,6 +263306,7 @@ export namespace Prisma {
     OR?: BullionSupplierScalarWhereInput[]
     NOT?: BullionSupplierScalarWhereInput | BullionSupplierScalarWhereInput[]
     id?: StringFilter<"BullionSupplier"> | string
+    tenantId?: StringNullableFilter<"BullionSupplier"> | string | null
     code?: StringFilter<"BullionSupplier"> | string
     businessName?: StringFilter<"BullionSupplier"> | string
     legalName?: StringNullableFilter<"BullionSupplier"> | string | null
@@ -262487,6 +263902,8 @@ export namespace Prisma {
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
     maxBranches?: IntFieldUpdateOperationsInput | number
@@ -262496,6 +263913,13 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUpdateManyWithoutTenantNestedInput
+    roles?: RoleUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUpdateManyWithoutTenantNestedInput
     demoLead?: DemoLeadUpdateOneWithoutTenantSubscriptionNestedInput
   }
 
@@ -262510,6 +263934,8 @@ export namespace Prisma {
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
     maxBranches?: IntFieldUpdateOperationsInput | number
@@ -262519,6 +263945,13 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUncheckedUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUncheckedUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUncheckedUpdateManyWithoutTenantNestedInput
+    roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUncheckedUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUncheckedUpdateManyWithoutTenantNestedInput
     demoLead?: DemoLeadUncheckedUpdateOneWithoutTenantSubscriptionNestedInput
   }
 
@@ -262795,11 +264228,13 @@ export namespace Prisma {
     isSystem?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutRolesInput
     ApprovalMatrix?: ApprovalMatrixCreateNestedManyWithoutRoleInput
   }
 
   export type RoleUncheckedCreateWithoutUsersInput = {
     id?: number
+    tenantId?: string | null
     name: string
     description?: string | null
     permissions: JsonNullValueInput | InputJsonValue
@@ -263512,12 +264947,14 @@ export namespace Prisma {
     isDeleted?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutTagDefinitionsInput
     assignments?: CustomerTagCreateNestedManyWithoutTagDefinitionInput
     branch?: BranchCreateNestedOneWithoutTagDefinitionsInput
   }
 
   export type TagDefinitionUncheckedCreateWithoutCreatedByInput = {
     id?: string
+    tenantId?: string | null
     name: string
     label: string
     description?: string | null
@@ -266797,6 +268234,8 @@ export namespace Prisma {
     isDemo?: boolean
     trialStartedAt?: Date | string
     trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
     licensedUntil?: Date | string | null
     licenseKey?: string | null
     maxBranches?: number
@@ -266806,6 +268245,13 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     branches?: BranchCreateNestedManyWithoutTenantInput
+    customers?: CustomerCreateNestedManyWithoutTenantInput
+    karigars?: KarigarCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierCreateNestedManyWithoutTenantInput
+    roles?: RoleCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionCreateNestedManyWithoutTenantInput
     demoLead?: DemoLeadCreateNestedOneWithoutTenantSubscriptionInput
   }
 
@@ -266820,6 +268266,8 @@ export namespace Prisma {
     isDemo?: boolean
     trialStartedAt?: Date | string
     trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
     licensedUntil?: Date | string | null
     licenseKey?: string | null
     maxBranches?: number
@@ -266829,6 +268277,13 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutTenantInput
+    karigars?: KarigarUncheckedCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerUncheckedCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierUncheckedCreateNestedManyWithoutTenantInput
+    roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsUncheckedCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionUncheckedCreateNestedManyWithoutTenantInput
     demoLead?: DemoLeadUncheckedCreateNestedOneWithoutTenantSubscriptionInput
   }
 
@@ -266855,11 +268310,13 @@ export namespace Prisma {
     isSystem?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutRolesNestedInput
     ApprovalMatrix?: ApprovalMatrixUpdateManyWithoutRoleNestedInput
   }
 
   export type RoleUncheckedUpdateWithoutUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     permissions?: JsonNullValueInput | InputJsonValue
@@ -268696,6 +270153,8 @@ export namespace Prisma {
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
     maxBranches?: IntFieldUpdateOperationsInput | number
@@ -268705,6 +270164,13 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branches?: BranchUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUpdateManyWithoutTenantNestedInput
+    roles?: RoleUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUpdateManyWithoutTenantNestedInput
     demoLead?: DemoLeadUpdateOneWithoutTenantSubscriptionNestedInput
   }
 
@@ -268719,6 +270185,8 @@ export namespace Prisma {
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
     maxBranches?: IntFieldUpdateOperationsInput | number
@@ -268728,6 +270196,13 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUncheckedUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUncheckedUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUncheckedUpdateManyWithoutTenantNestedInput
+    roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUncheckedUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUncheckedUpdateManyWithoutTenantNestedInput
     demoLead?: DemoLeadUncheckedUpdateOneWithoutTenantSubscriptionNestedInput
   }
 
@@ -271343,6 +272818,74 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type TenantSubscriptionCreateWithoutCustomersInput = {
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchCreateNestedManyWithoutTenantInput
+    users?: UserCreateNestedManyWithoutTenantInput
+    karigars?: KarigarCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierCreateNestedManyWithoutTenantInput
+    roles?: RoleCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionUncheckedCreateWithoutCustomersInput = {
+    id?: number
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
+    users?: UserUncheckedCreateNestedManyWithoutTenantInput
+    karigars?: KarigarUncheckedCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerUncheckedCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierUncheckedCreateNestedManyWithoutTenantInput
+    roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsUncheckedCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionUncheckedCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadUncheckedCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionCreateOrConnectWithoutCustomersInput = {
+    where: TenantSubscriptionWhereUniqueInput
+    create: XOR<TenantSubscriptionCreateWithoutCustomersInput, TenantSubscriptionUncheckedCreateWithoutCustomersInput>
+  }
+
   export type AdvanceCreateWithoutCustomerInput = {
     id?: string
     advanceReceiptNumber: string
@@ -272242,6 +273785,80 @@ export namespace Prisma {
     data: XOR<DraftInvoiceUpdateManyMutationInput, DraftInvoiceUncheckedUpdateManyWithoutCustomerInput>
   }
 
+  export type TenantSubscriptionUpsertWithoutCustomersInput = {
+    update: XOR<TenantSubscriptionUpdateWithoutCustomersInput, TenantSubscriptionUncheckedUpdateWithoutCustomersInput>
+    create: XOR<TenantSubscriptionCreateWithoutCustomersInput, TenantSubscriptionUncheckedCreateWithoutCustomersInput>
+    where?: TenantSubscriptionWhereInput
+  }
+
+  export type TenantSubscriptionUpdateToOneWithWhereWithoutCustomersInput = {
+    where?: TenantSubscriptionWhereInput
+    data: XOR<TenantSubscriptionUpdateWithoutCustomersInput, TenantSubscriptionUncheckedUpdateWithoutCustomersInput>
+  }
+
+  export type TenantSubscriptionUpdateWithoutCustomersInput = {
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUpdateManyWithoutTenantNestedInput
+    users?: UserUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUpdateManyWithoutTenantNestedInput
+    roles?: RoleUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
+  export type TenantSubscriptionUncheckedUpdateWithoutCustomersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
+    users?: UserUncheckedUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUncheckedUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUncheckedUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUncheckedUpdateManyWithoutTenantNestedInput
+    roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUncheckedUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUncheckedUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUncheckedUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
   export type AdvanceUpsertWithWhereUniqueWithoutCustomerInput = {
     where: AdvanceWhereUniqueInput
     update: XOR<AdvanceUpdateWithoutCustomerInput, AdvanceUncheckedUpdateWithoutCustomerInput>
@@ -272816,6 +274433,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -272837,6 +274455,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutPurchasesInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -273133,6 +274752,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -273154,6 +274774,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutPurchasesInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -273640,6 +275261,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -273661,6 +275283,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutInvoicesInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -274491,6 +276114,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -274512,6 +276136,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutInvoicesInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -275337,6 +276962,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -275358,6 +276984,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutOrderInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -275419,6 +277046,7 @@ export namespace Prisma {
     joiningDate?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutKarigarsInput
     KarigarHeldMetal?: KarigarHeldMetalCreateNestedManyWithoutKarigarInput
     jobs?: KarigarJobCreateNestedManyWithoutKarigarInput
     capacity?: KarigarCapacityCreateNestedOneWithoutKarigarInput
@@ -275427,6 +277055,7 @@ export namespace Prisma {
 
   export type KarigarUncheckedCreateWithoutOrderInput = {
     id?: string
+    tenantId?: string | null
     name: string
     phoneNumber: string
     whatsappNumber?: string | null
@@ -275678,6 +277307,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutWholesalersInput
     branch: BranchCreateNestedOneWithoutWholesalersInput
     ledgerEntries?: WholesalerLedgerEntryCreateNestedManyWithoutWholesalerInput
     transactions?: WholesalerTransactionCreateNestedManyWithoutWholesalerInput
@@ -275686,6 +277316,7 @@ export namespace Prisma {
 
   export type WholesalerUncheckedCreateWithoutOrdersInput = {
     id?: string
+    tenantId?: string | null
     code: string
     name: string
     ownerName?: string | null
@@ -275905,6 +277536,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -275926,6 +277558,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutOrderInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -275993,6 +277626,7 @@ export namespace Prisma {
     joiningDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutKarigarsNestedInput
     KarigarHeldMetal?: KarigarHeldMetalUpdateManyWithoutKarigarNestedInput
     jobs?: KarigarJobUpdateManyWithoutKarigarNestedInput
     capacity?: KarigarCapacityUpdateOneWithoutKarigarNestedInput
@@ -276001,6 +277635,7 @@ export namespace Prisma {
 
   export type KarigarUncheckedUpdateWithoutOrderInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     phoneNumber?: StringFieldUpdateOperationsInput | string
     whatsappNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -276264,6 +277899,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutWholesalersNestedInput
     branch?: BranchUpdateOneRequiredWithoutWholesalersNestedInput
     ledgerEntries?: WholesalerLedgerEntryUpdateManyWithoutWholesalerNestedInput
     transactions?: WholesalerTransactionUpdateManyWithoutWholesalerNestedInput
@@ -276272,6 +277908,7 @@ export namespace Prisma {
 
   export type WholesalerUncheckedUpdateWithoutOrdersInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     ownerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -276555,6 +278192,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
     CustomerWallet?: CustomerWalletCreateNestedOneWithoutCustomerInput
@@ -276576,6 +278214,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutAdvanceInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -276707,6 +278346,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
     CustomerWallet?: CustomerWalletUpdateOneWithoutCustomerNestedInput
@@ -276728,6 +278368,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutAdvanceInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -276824,6 +278465,74 @@ export namespace Prisma {
     versions?: OrderVersionUncheckedUpdateManyWithoutOrderNestedInput
     approvals?: OrderApprovalUncheckedUpdateManyWithoutOrderNestedInput
     delayReasons?: OrderDelayReasonUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type TenantSubscriptionCreateWithoutKarigarsInput = {
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchCreateNestedManyWithoutTenantInput
+    users?: UserCreateNestedManyWithoutTenantInput
+    customers?: CustomerCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierCreateNestedManyWithoutTenantInput
+    roles?: RoleCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionUncheckedCreateWithoutKarigarsInput = {
+    id?: number
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
+    users?: UserUncheckedCreateNestedManyWithoutTenantInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerUncheckedCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierUncheckedCreateNestedManyWithoutTenantInput
+    roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsUncheckedCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionUncheckedCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadUncheckedCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionCreateOrConnectWithoutKarigarsInput = {
+    where: TenantSubscriptionWhereUniqueInput
+    create: XOR<TenantSubscriptionCreateWithoutKarigarsInput, TenantSubscriptionUncheckedCreateWithoutKarigarsInput>
   }
 
   export type KarigarHeldMetalCreateWithoutKarigarInput = {
@@ -277049,6 +278758,80 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type TenantSubscriptionUpsertWithoutKarigarsInput = {
+    update: XOR<TenantSubscriptionUpdateWithoutKarigarsInput, TenantSubscriptionUncheckedUpdateWithoutKarigarsInput>
+    create: XOR<TenantSubscriptionCreateWithoutKarigarsInput, TenantSubscriptionUncheckedCreateWithoutKarigarsInput>
+    where?: TenantSubscriptionWhereInput
+  }
+
+  export type TenantSubscriptionUpdateToOneWithWhereWithoutKarigarsInput = {
+    where?: TenantSubscriptionWhereInput
+    data: XOR<TenantSubscriptionUpdateWithoutKarigarsInput, TenantSubscriptionUncheckedUpdateWithoutKarigarsInput>
+  }
+
+  export type TenantSubscriptionUpdateWithoutKarigarsInput = {
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUpdateManyWithoutTenantNestedInput
+    users?: UserUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUpdateManyWithoutTenantNestedInput
+    roles?: RoleUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
+  export type TenantSubscriptionUncheckedUpdateWithoutKarigarsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
+    users?: UserUncheckedUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUncheckedUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUncheckedUpdateManyWithoutTenantNestedInput
+    roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUncheckedUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUncheckedUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUncheckedUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
   export type KarigarHeldMetalUpsertWithWhereUniqueWithoutKarigarInput = {
     where: KarigarHeldMetalWhereUniqueInput
     update: XOR<KarigarHeldMetalUpdateWithoutKarigarInput, KarigarHeldMetalUncheckedUpdateWithoutKarigarInput>
@@ -277214,6 +278997,7 @@ export namespace Prisma {
     joiningDate?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutKarigarsInput
     KarigarHeldMetal?: KarigarHeldMetalCreateNestedManyWithoutKarigarInput
     Order?: OrderCreateNestedManyWithoutKarigarInput
     capacity?: KarigarCapacityCreateNestedOneWithoutKarigarInput
@@ -277222,6 +279006,7 @@ export namespace Prisma {
 
   export type KarigarUncheckedCreateWithoutJobsInput = {
     id?: string
+    tenantId?: string | null
     name: string
     phoneNumber: string
     whatsappNumber?: string | null
@@ -277316,6 +279101,7 @@ export namespace Prisma {
     joiningDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutKarigarsNestedInput
     KarigarHeldMetal?: KarigarHeldMetalUpdateManyWithoutKarigarNestedInput
     Order?: OrderUpdateManyWithoutKarigarNestedInput
     capacity?: KarigarCapacityUpdateOneWithoutKarigarNestedInput
@@ -277324,6 +279110,7 @@ export namespace Prisma {
 
   export type KarigarUncheckedUpdateWithoutJobsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     phoneNumber?: StringFieldUpdateOperationsInput | string
     whatsappNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -277483,6 +279270,7 @@ export namespace Prisma {
     joiningDate?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutKarigarsInput
     jobs?: KarigarJobCreateNestedManyWithoutKarigarInput
     Order?: OrderCreateNestedManyWithoutKarigarInput
     capacity?: KarigarCapacityCreateNestedOneWithoutKarigarInput
@@ -277491,6 +279279,7 @@ export namespace Prisma {
 
   export type KarigarUncheckedCreateWithoutKarigarHeldMetalInput = {
     id?: string
+    tenantId?: string | null
     name: string
     phoneNumber: string
     whatsappNumber?: string | null
@@ -277586,6 +279375,7 @@ export namespace Prisma {
     joiningDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutKarigarsNestedInput
     jobs?: KarigarJobUpdateManyWithoutKarigarNestedInput
     Order?: OrderUpdateManyWithoutKarigarNestedInput
     capacity?: KarigarCapacityUpdateOneWithoutKarigarNestedInput
@@ -277594,6 +279384,7 @@ export namespace Prisma {
 
   export type KarigarUncheckedUpdateWithoutKarigarHeldMetalInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     phoneNumber?: StringFieldUpdateOperationsInput | string
     whatsappNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -278097,6 +279888,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -278118,6 +279910,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutMetalExchangeSessionInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -278578,6 +280371,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -278599,6 +280393,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutMetalExchangeSessionInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -278663,6 +280458,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -278684,6 +280480,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutMetalExchangeItemInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -278859,6 +280656,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -278880,6 +280678,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutMetalExchangeItemInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -279508,6 +281307,74 @@ export namespace Prisma {
     items?: MetalExchangeItemUncheckedUpdateManyWithoutSessionNestedInput
   }
 
+  export type TenantSubscriptionCreateWithoutWholesalersInput = {
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchCreateNestedManyWithoutTenantInput
+    users?: UserCreateNestedManyWithoutTenantInput
+    customers?: CustomerCreateNestedManyWithoutTenantInput
+    karigars?: KarigarCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierCreateNestedManyWithoutTenantInput
+    roles?: RoleCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionUncheckedCreateWithoutWholesalersInput = {
+    id?: number
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
+    users?: UserUncheckedCreateNestedManyWithoutTenantInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutTenantInput
+    karigars?: KarigarUncheckedCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierUncheckedCreateNestedManyWithoutTenantInput
+    roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsUncheckedCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionUncheckedCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadUncheckedCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionCreateOrConnectWithoutWholesalersInput = {
+    where: TenantSubscriptionWhereUniqueInput
+    create: XOR<TenantSubscriptionCreateWithoutWholesalersInput, TenantSubscriptionUncheckedCreateWithoutWholesalersInput>
+  }
+
   export type OrderCreateWithoutWholesalerInput = {
     id?: string
     orderNumber: string
@@ -279838,6 +281705,80 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type TenantSubscriptionUpsertWithoutWholesalersInput = {
+    update: XOR<TenantSubscriptionUpdateWithoutWholesalersInput, TenantSubscriptionUncheckedUpdateWithoutWholesalersInput>
+    create: XOR<TenantSubscriptionCreateWithoutWholesalersInput, TenantSubscriptionUncheckedCreateWithoutWholesalersInput>
+    where?: TenantSubscriptionWhereInput
+  }
+
+  export type TenantSubscriptionUpdateToOneWithWhereWithoutWholesalersInput = {
+    where?: TenantSubscriptionWhereInput
+    data: XOR<TenantSubscriptionUpdateWithoutWholesalersInput, TenantSubscriptionUncheckedUpdateWithoutWholesalersInput>
+  }
+
+  export type TenantSubscriptionUpdateWithoutWholesalersInput = {
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUpdateManyWithoutTenantNestedInput
+    users?: UserUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUpdateManyWithoutTenantNestedInput
+    roles?: RoleUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
+  export type TenantSubscriptionUncheckedUpdateWithoutWholesalersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
+    users?: UserUncheckedUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUncheckedUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUncheckedUpdateManyWithoutTenantNestedInput
+    roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUncheckedUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUncheckedUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUncheckedUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
   export type OrderUpsertWithWhereUniqueWithoutWholesalerInput = {
     where: OrderWhereUniqueInput
     update: XOR<OrderUpdateWithoutWholesalerInput, OrderUncheckedUpdateWithoutWholesalerInput>
@@ -280143,6 +282084,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutWholesalersInput
     orders?: OrderCreateNestedManyWithoutWholesalerInput
     branch: BranchCreateNestedOneWithoutWholesalersInput
     ledgerEntries?: WholesalerLedgerEntryCreateNestedManyWithoutWholesalerInput
@@ -280151,6 +282093,7 @@ export namespace Prisma {
 
   export type WholesalerUncheckedCreateWithoutTransactionsInput = {
     id?: string
+    tenantId?: string | null
     code: string
     name: string
     ownerName?: string | null
@@ -280255,6 +282198,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutWholesalersNestedInput
     orders?: OrderUpdateManyWithoutWholesalerNestedInput
     branch?: BranchUpdateOneRequiredWithoutWholesalersNestedInput
     ledgerEntries?: WholesalerLedgerEntryUpdateManyWithoutWholesalerNestedInput
@@ -280263,6 +282207,7 @@ export namespace Prisma {
 
   export type WholesalerUncheckedUpdateWithoutTransactionsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     ownerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -280426,6 +282371,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutWholesalersInput
     orders?: OrderCreateNestedManyWithoutWholesalerInput
     branch: BranchCreateNestedOneWithoutWholesalersInput
     transactions?: WholesalerTransactionCreateNestedManyWithoutWholesalerInput
@@ -280434,6 +282380,7 @@ export namespace Prisma {
 
   export type WholesalerUncheckedCreateWithoutLedgerEntriesInput = {
     id?: string
+    tenantId?: string | null
     code: string
     name: string
     ownerName?: string | null
@@ -280539,6 +282486,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutWholesalersNestedInput
     orders?: OrderUpdateManyWithoutWholesalerNestedInput
     branch?: BranchUpdateOneRequiredWithoutWholesalersNestedInput
     transactions?: WholesalerTransactionUpdateManyWithoutWholesalerNestedInput
@@ -280547,6 +282495,7 @@ export namespace Prisma {
 
   export type WholesalerUncheckedUpdateWithoutLedgerEntriesInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     ownerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -283598,6 +285547,148 @@ export namespace Prisma {
     returnExchangeItems?: ReturnExchangeItemUncheckedUpdateManyWithoutOriginalProductItemNestedInput
   }
 
+  export type TenantSubscriptionCreateWithoutCompanySettingsInput = {
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchCreateNestedManyWithoutTenantInput
+    users?: UserCreateNestedManyWithoutTenantInput
+    customers?: CustomerCreateNestedManyWithoutTenantInput
+    karigars?: KarigarCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierCreateNestedManyWithoutTenantInput
+    roles?: RoleCreateNestedManyWithoutTenantInput
+    tagDefinitions?: TagDefinitionCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionUncheckedCreateWithoutCompanySettingsInput = {
+    id?: number
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
+    users?: UserUncheckedCreateNestedManyWithoutTenantInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutTenantInput
+    karigars?: KarigarUncheckedCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerUncheckedCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierUncheckedCreateNestedManyWithoutTenantInput
+    roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
+    tagDefinitions?: TagDefinitionUncheckedCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadUncheckedCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionCreateOrConnectWithoutCompanySettingsInput = {
+    where: TenantSubscriptionWhereUniqueInput
+    create: XOR<TenantSubscriptionCreateWithoutCompanySettingsInput, TenantSubscriptionUncheckedCreateWithoutCompanySettingsInput>
+  }
+
+  export type TenantSubscriptionUpsertWithoutCompanySettingsInput = {
+    update: XOR<TenantSubscriptionUpdateWithoutCompanySettingsInput, TenantSubscriptionUncheckedUpdateWithoutCompanySettingsInput>
+    create: XOR<TenantSubscriptionCreateWithoutCompanySettingsInput, TenantSubscriptionUncheckedCreateWithoutCompanySettingsInput>
+    where?: TenantSubscriptionWhereInput
+  }
+
+  export type TenantSubscriptionUpdateToOneWithWhereWithoutCompanySettingsInput = {
+    where?: TenantSubscriptionWhereInput
+    data: XOR<TenantSubscriptionUpdateWithoutCompanySettingsInput, TenantSubscriptionUncheckedUpdateWithoutCompanySettingsInput>
+  }
+
+  export type TenantSubscriptionUpdateWithoutCompanySettingsInput = {
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUpdateManyWithoutTenantNestedInput
+    users?: UserUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUpdateManyWithoutTenantNestedInput
+    roles?: RoleUpdateManyWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
+  export type TenantSubscriptionUncheckedUpdateWithoutCompanySettingsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
+    users?: UserUncheckedUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUncheckedUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUncheckedUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUncheckedUpdateManyWithoutTenantNestedInput
+    roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUncheckedUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUncheckedUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
   export type BranchCreateWithoutBranchCostsInput = {
     name: string
     address: string
@@ -284462,6 +286553,74 @@ export namespace Prisma {
     returnExchangeItems?: ReturnExchangeItemUncheckedUpdateManyWithoutOriginalProductItemNestedInput
   }
 
+  export type TenantSubscriptionCreateWithoutTagDefinitionsInput = {
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchCreateNestedManyWithoutTenantInput
+    users?: UserCreateNestedManyWithoutTenantInput
+    customers?: CustomerCreateNestedManyWithoutTenantInput
+    karigars?: KarigarCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierCreateNestedManyWithoutTenantInput
+    roles?: RoleCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsCreateNestedOneWithoutTenantInput
+    demoLead?: DemoLeadCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionUncheckedCreateWithoutTagDefinitionsInput = {
+    id?: number
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
+    users?: UserUncheckedCreateNestedManyWithoutTenantInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutTenantInput
+    karigars?: KarigarUncheckedCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerUncheckedCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierUncheckedCreateNestedManyWithoutTenantInput
+    roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsUncheckedCreateNestedOneWithoutTenantInput
+    demoLead?: DemoLeadUncheckedCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionCreateOrConnectWithoutTagDefinitionsInput = {
+    where: TenantSubscriptionWhereUniqueInput
+    create: XOR<TenantSubscriptionCreateWithoutTagDefinitionsInput, TenantSubscriptionUncheckedCreateWithoutTagDefinitionsInput>
+  }
+
   export type CustomerTagCreateWithoutTagDefinitionInput = {
     id?: string
     assignedAt?: Date | string
@@ -284822,6 +286981,80 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutTagsCreatedInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutTagsCreatedInput, UserUncheckedCreateWithoutTagsCreatedInput>
+  }
+
+  export type TenantSubscriptionUpsertWithoutTagDefinitionsInput = {
+    update: XOR<TenantSubscriptionUpdateWithoutTagDefinitionsInput, TenantSubscriptionUncheckedUpdateWithoutTagDefinitionsInput>
+    create: XOR<TenantSubscriptionCreateWithoutTagDefinitionsInput, TenantSubscriptionUncheckedCreateWithoutTagDefinitionsInput>
+    where?: TenantSubscriptionWhereInput
+  }
+
+  export type TenantSubscriptionUpdateToOneWithWhereWithoutTagDefinitionsInput = {
+    where?: TenantSubscriptionWhereInput
+    data: XOR<TenantSubscriptionUpdateWithoutTagDefinitionsInput, TenantSubscriptionUncheckedUpdateWithoutTagDefinitionsInput>
+  }
+
+  export type TenantSubscriptionUpdateWithoutTagDefinitionsInput = {
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUpdateManyWithoutTenantNestedInput
+    users?: UserUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUpdateManyWithoutTenantNestedInput
+    roles?: RoleUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUpdateOneWithoutTenantNestedInput
+    demoLead?: DemoLeadUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
+  export type TenantSubscriptionUncheckedUpdateWithoutTagDefinitionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
+    users?: UserUncheckedUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUncheckedUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUncheckedUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUncheckedUpdateManyWithoutTenantNestedInput
+    roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUncheckedUpdateOneWithoutTenantNestedInput
+    demoLead?: DemoLeadUncheckedUpdateOneWithoutTenantSubscriptionNestedInput
   }
 
   export type CustomerTagUpsertWithWhereUniqueWithoutTagDefinitionInput = {
@@ -285417,6 +287650,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     CustomerWallet?: CustomerWalletCreateNestedOneWithoutCustomerInput
@@ -285438,6 +287672,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutTagsInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -285495,12 +287730,14 @@ export namespace Prisma {
     isDeleted?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutTagDefinitionsInput
     branch?: BranchCreateNestedOneWithoutTagDefinitionsInput
     createdBy?: UserCreateNestedOneWithoutTagsCreatedInput
   }
 
   export type TagDefinitionUncheckedCreateWithoutAssignmentsInput = {
     id?: string
+    tenantId?: string | null
     name: string
     label: string
     description?: string | null
@@ -285765,6 +288002,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     CustomerWallet?: CustomerWalletUpdateOneWithoutCustomerNestedInput
@@ -285786,6 +288024,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutTagsInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -285849,12 +288088,14 @@ export namespace Prisma {
     isDeleted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutTagDefinitionsNestedInput
     branch?: BranchUpdateOneWithoutTagDefinitionsNestedInput
     createdBy?: UserUpdateOneWithoutTagsCreatedNestedInput
   }
 
   export type TagDefinitionUncheckedUpdateWithoutAssignmentsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -285891,6 +288132,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
     CustomerWallet?: CustomerWalletCreateNestedOneWithoutCustomerInput
@@ -285912,6 +288154,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutCustomerDocumentInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -285992,6 +288235,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
     CustomerWallet?: CustomerWalletUpdateOneWithoutCustomerNestedInput
@@ -286013,6 +288257,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutCustomerDocumentInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -286077,6 +288322,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -286098,6 +288344,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutKycUploadTokenInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -286178,6 +288425,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -286199,6 +288447,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutKycUploadTokenInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -289819,6 +292068,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -289840,6 +292090,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutCustomerWalletInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -289952,6 +292203,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -289973,6 +292225,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutCustomerWalletInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -291270,6 +293523,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -291291,6 +293545,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutProductBookingInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -291846,6 +294101,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -291867,6 +294123,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutProductBookingInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -292207,6 +294464,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     walletBalance?: number
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -292229,6 +294487,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutDraftInvoiceInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -292444,6 +294703,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -292466,6 +294726,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutDraftInvoiceInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -292530,6 +294791,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -292551,6 +294813,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutSavingSchemesInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -293037,6 +295300,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -293058,6 +295322,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutSavingSchemesInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -293744,6 +296009,74 @@ export namespace Prisma {
     deposits?: SchemeDepositUncheckedUpdateManyWithoutSchemeNestedInput
   }
 
+  export type TenantSubscriptionCreateWithoutRolesInput = {
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchCreateNestedManyWithoutTenantInput
+    users?: UserCreateNestedManyWithoutTenantInput
+    customers?: CustomerCreateNestedManyWithoutTenantInput
+    karigars?: KarigarCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionUncheckedCreateWithoutRolesInput = {
+    id?: number
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
+    users?: UserUncheckedCreateNestedManyWithoutTenantInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutTenantInput
+    karigars?: KarigarUncheckedCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerUncheckedCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierUncheckedCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsUncheckedCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionUncheckedCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadUncheckedCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionCreateOrConnectWithoutRolesInput = {
+    where: TenantSubscriptionWhereUniqueInput
+    create: XOR<TenantSubscriptionCreateWithoutRolesInput, TenantSubscriptionUncheckedCreateWithoutRolesInput>
+  }
+
   export type UserCreateWithoutRoleInput = {
     image?: string | null
     name: string
@@ -293972,6 +296305,80 @@ export namespace Prisma {
   export type ApprovalMatrixCreateManyRoleInputEnvelope = {
     data: ApprovalMatrixCreateManyRoleInput | ApprovalMatrixCreateManyRoleInput[]
     skipDuplicates?: boolean
+  }
+
+  export type TenantSubscriptionUpsertWithoutRolesInput = {
+    update: XOR<TenantSubscriptionUpdateWithoutRolesInput, TenantSubscriptionUncheckedUpdateWithoutRolesInput>
+    create: XOR<TenantSubscriptionCreateWithoutRolesInput, TenantSubscriptionUncheckedCreateWithoutRolesInput>
+    where?: TenantSubscriptionWhereInput
+  }
+
+  export type TenantSubscriptionUpdateToOneWithWhereWithoutRolesInput = {
+    where?: TenantSubscriptionWhereInput
+    data: XOR<TenantSubscriptionUpdateWithoutRolesInput, TenantSubscriptionUncheckedUpdateWithoutRolesInput>
+  }
+
+  export type TenantSubscriptionUpdateWithoutRolesInput = {
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUpdateManyWithoutTenantNestedInput
+    users?: UserUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
+  export type TenantSubscriptionUncheckedUpdateWithoutRolesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
+    users?: UserUncheckedUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUncheckedUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUncheckedUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUncheckedUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUncheckedUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUncheckedUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUncheckedUpdateOneWithoutTenantSubscriptionNestedInput
   }
 
   export type UserUpsertWithWhereUniqueWithoutRoleInput = {
@@ -295124,11 +297531,13 @@ export namespace Prisma {
     isSystem?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutRolesInput
     users?: UserCreateNestedManyWithoutRoleInput
   }
 
   export type RoleUncheckedCreateWithoutApprovalMatrixInput = {
     id?: number
+    tenantId?: string | null
     name: string
     description?: string | null
     permissions: JsonNullValueInput | InputJsonValue
@@ -295161,11 +297570,13 @@ export namespace Prisma {
     isSystem?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutRolesNestedInput
     users?: UserUpdateManyWithoutRoleNestedInput
   }
 
   export type RoleUncheckedUpdateWithoutApprovalMatrixInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     permissions?: JsonNullValueInput | InputJsonValue
@@ -296616,6 +299027,7 @@ export namespace Prisma {
     joiningDate?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutKarigarsInput
     KarigarHeldMetal?: KarigarHeldMetalCreateNestedManyWithoutKarigarInput
     jobs?: KarigarJobCreateNestedManyWithoutKarigarInput
     Order?: OrderCreateNestedManyWithoutKarigarInput
@@ -296624,6 +299036,7 @@ export namespace Prisma {
 
   export type KarigarUncheckedCreateWithoutCapacityInput = {
     id?: string
+    tenantId?: string | null
     name: string
     phoneNumber: string
     whatsappNumber?: string | null
@@ -296674,6 +299087,7 @@ export namespace Prisma {
     joiningDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutKarigarsNestedInput
     KarigarHeldMetal?: KarigarHeldMetalUpdateManyWithoutKarigarNestedInput
     jobs?: KarigarJobUpdateManyWithoutKarigarNestedInput
     Order?: OrderUpdateManyWithoutKarigarNestedInput
@@ -296682,6 +299096,7 @@ export namespace Prisma {
 
   export type KarigarUncheckedUpdateWithoutCapacityInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     phoneNumber?: StringFieldUpdateOperationsInput | string
     whatsappNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -297076,6 +299491,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -297097,6 +299513,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutReturnRequestsInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -297298,6 +299715,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -297319,6 +299737,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutReturnRequestsInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -297504,6 +299923,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -297525,6 +299945,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutReplacementRequestsInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -297697,6 +300118,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -297718,6 +300140,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutReplacementRequestsInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -297868,6 +300291,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -297889,6 +300313,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutExchangeRequestsInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -298117,6 +300542,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -298138,6 +300564,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutExchangeRequestsInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -309940,6 +312367,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -309961,6 +312389,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutReturnExchangeTransactionsInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -311387,6 +313816,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -311408,6 +313838,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutReturnExchangeTransactionsInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -314256,6 +316687,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -314277,6 +316709,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutTaxDocumentsInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -314648,6 +317081,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -314669,6 +317103,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutTaxDocumentsInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -314969,6 +317404,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     walletBalance?: number
     DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    tenant?: TenantSubscriptionCreateNestedOneWithoutCustomersInput
     Advance?: AdvanceCreateNestedManyWithoutCustomerInput
     CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
     tags?: CustomerTagCreateNestedManyWithoutCustomerInput
@@ -314990,6 +317426,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedCreateWithoutRefundTransactionsInput = {
     id?: number
+    tenantId?: string | null
     name: string
     mobile: string
     email?: string | null
@@ -315763,6 +318200,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     walletBalance?: FloatFieldUpdateOperationsInput | number
     DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    tenant?: TenantSubscriptionUpdateOneWithoutCustomersNestedInput
     Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
     CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
     tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
@@ -315784,6 +318222,7 @@ export namespace Prisma {
 
   export type CustomerUncheckedUpdateWithoutRefundTransactionsInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     mobile?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
@@ -319589,6 +322028,74 @@ export namespace Prisma {
     purchaseDocumentsUploaded?: PurchaseDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
+  export type TenantSubscriptionCreateWithoutBullionSuppliersInput = {
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchCreateNestedManyWithoutTenantInput
+    users?: UserCreateNestedManyWithoutTenantInput
+    customers?: CustomerCreateNestedManyWithoutTenantInput
+    karigars?: KarigarCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerCreateNestedManyWithoutTenantInput
+    roles?: RoleCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionUncheckedCreateWithoutBullionSuppliersInput = {
+    id?: number
+    tenantId?: string
+    businessName: string
+    contactEmail: string
+    contactPhone?: string | null
+    tier?: $Enums.SubscriptionTier
+    status?: $Enums.SubscriptionStatus
+    isDemo?: boolean
+    trialStartedAt?: Date | string
+    trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
+    licensedUntil?: Date | string | null
+    licenseKey?: string | null
+    maxBranches?: number
+    maxInvoicesPerDay?: number | null
+    canExportData?: boolean
+    enableRFIDLive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
+    users?: UserUncheckedCreateNestedManyWithoutTenantInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutTenantInput
+    karigars?: KarigarUncheckedCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerUncheckedCreateNestedManyWithoutTenantInput
+    roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsUncheckedCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionUncheckedCreateNestedManyWithoutTenantInput
+    demoLead?: DemoLeadUncheckedCreateNestedOneWithoutTenantSubscriptionInput
+  }
+
+  export type TenantSubscriptionCreateOrConnectWithoutBullionSuppliersInput = {
+    where: TenantSubscriptionWhereUniqueInput
+    create: XOR<TenantSubscriptionCreateWithoutBullionSuppliersInput, TenantSubscriptionUncheckedCreateWithoutBullionSuppliersInput>
+  }
+
   export type BranchCreateWithoutBullionSuppliersInput = {
     name: string
     address: string
@@ -320427,6 +322934,80 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type TenantSubscriptionUpsertWithoutBullionSuppliersInput = {
+    update: XOR<TenantSubscriptionUpdateWithoutBullionSuppliersInput, TenantSubscriptionUncheckedUpdateWithoutBullionSuppliersInput>
+    create: XOR<TenantSubscriptionCreateWithoutBullionSuppliersInput, TenantSubscriptionUncheckedCreateWithoutBullionSuppliersInput>
+    where?: TenantSubscriptionWhereInput
+  }
+
+  export type TenantSubscriptionUpdateToOneWithWhereWithoutBullionSuppliersInput = {
+    where?: TenantSubscriptionWhereInput
+    data: XOR<TenantSubscriptionUpdateWithoutBullionSuppliersInput, TenantSubscriptionUncheckedUpdateWithoutBullionSuppliersInput>
+  }
+
+  export type TenantSubscriptionUpdateWithoutBullionSuppliersInput = {
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUpdateManyWithoutTenantNestedInput
+    users?: UserUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUpdateManyWithoutTenantNestedInput
+    roles?: RoleUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
+  export type TenantSubscriptionUncheckedUpdateWithoutBullionSuppliersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: StringFieldUpdateOperationsInput | string
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: EnumSubscriptionTierFieldUpdateOperationsInput | $Enums.SubscriptionTier
+    status?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxInvoicesPerDay?: NullableIntFieldUpdateOperationsInput | number | null
+    canExportData?: BoolFieldUpdateOperationsInput | boolean
+    enableRFIDLive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
+    users?: UserUncheckedUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUncheckedUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUncheckedUpdateManyWithoutTenantNestedInput
+    roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUncheckedUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUncheckedUpdateManyWithoutTenantNestedInput
+    demoLead?: DemoLeadUncheckedUpdateOneWithoutTenantSubscriptionNestedInput
+  }
+
   export type BranchUpsertWithoutBullionSuppliersInput = {
     update: XOR<BranchUpdateWithoutBullionSuppliersInput, BranchUncheckedUpdateWithoutBullionSuppliersInput>
     create: XOR<BranchCreateWithoutBullionSuppliersInput, BranchUncheckedCreateWithoutBullionSuppliersInput>
@@ -320757,6 +323338,7 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBullionSuppliersInput
     branch?: BranchCreateNestedOneWithoutBullionSuppliersInput
     bookings?: PurchaseBookingCreateNestedManyWithoutSupplierInput
     invoices?: PurchaseInvoiceCreateNestedManyWithoutSupplierInput
@@ -320771,6 +323353,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedCreateWithoutLedgerEntriesInput = {
     id?: string
+    tenantId?: string | null
     code: string
     businessName: string
     legalName?: string | null
@@ -321071,6 +323654,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutBullionSuppliersNestedInput
     branch?: BranchUpdateOneWithoutBullionSuppliersNestedInput
     bookings?: PurchaseBookingUpdateManyWithoutSupplierNestedInput
     invoices?: PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
@@ -321085,6 +323669,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedUpdateWithoutLedgerEntriesInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     businessName?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -321375,6 +323960,7 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBullionSuppliersInput
     branch?: BranchCreateNestedOneWithoutBullionSuppliersInput
     invoices?: PurchaseInvoiceCreateNestedManyWithoutSupplierInput
     payments?: PurchasePaymentCreateNestedManyWithoutSupplierInput
@@ -321389,6 +323975,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedCreateWithoutBookingsInput = {
     id?: string
+    tenantId?: string | null
     code: string
     businessName: string
     legalName?: string | null
@@ -322357,6 +324944,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutBullionSuppliersNestedInput
     branch?: BranchUpdateOneWithoutBullionSuppliersNestedInput
     invoices?: PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
     payments?: PurchasePaymentUpdateManyWithoutSupplierNestedInput
@@ -322371,6 +324959,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedUpdateWithoutBookingsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     businessName?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -323297,6 +325886,7 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBullionSuppliersInput
     branch?: BranchCreateNestedOneWithoutBullionSuppliersInput
     bookings?: PurchaseBookingCreateNestedManyWithoutSupplierInput
     payments?: PurchasePaymentCreateNestedManyWithoutSupplierInput
@@ -323311,6 +325901,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedCreateWithoutInvoicesInput = {
     id?: string
+    tenantId?: string | null
     code: string
     businessName: string
     legalName?: string | null
@@ -324348,6 +326939,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutBullionSuppliersNestedInput
     branch?: BranchUpdateOneWithoutBullionSuppliersNestedInput
     bookings?: PurchaseBookingUpdateManyWithoutSupplierNestedInput
     payments?: PurchasePaymentUpdateManyWithoutSupplierNestedInput
@@ -324362,6 +326954,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedUpdateWithoutInvoicesInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     businessName?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -325229,6 +327822,7 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBullionSuppliersInput
     branch?: BranchCreateNestedOneWithoutBullionSuppliersInput
     bookings?: PurchaseBookingCreateNestedManyWithoutSupplierInput
     invoices?: PurchaseInvoiceCreateNestedManyWithoutSupplierInput
@@ -325243,6 +327837,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedCreateWithoutPaymentsInput = {
     id?: string
+    tenantId?: string | null
     code: string
     businessName: string
     legalName?: string | null
@@ -326129,6 +328724,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutBullionSuppliersNestedInput
     branch?: BranchUpdateOneWithoutBullionSuppliersNestedInput
     bookings?: PurchaseBookingUpdateManyWithoutSupplierNestedInput
     invoices?: PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
@@ -326143,6 +328739,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedUpdateWithoutPaymentsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     businessName?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -326995,6 +329592,7 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBullionSuppliersInput
     branch?: BranchCreateNestedOneWithoutBullionSuppliersInput
     bookings?: PurchaseBookingCreateNestedManyWithoutSupplierInput
     invoices?: PurchaseInvoiceCreateNestedManyWithoutSupplierInput
@@ -327009,6 +329607,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedCreateWithoutMetalReceiptsInput = {
     id?: string
+    tenantId?: string | null
     code: string
     businessName: string
     legalName?: string | null
@@ -327895,6 +330494,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutBullionSuppliersNestedInput
     branch?: BranchUpdateOneWithoutBullionSuppliersNestedInput
     bookings?: PurchaseBookingUpdateManyWithoutSupplierNestedInput
     invoices?: PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
@@ -327909,6 +330509,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedUpdateWithoutMetalReceiptsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     businessName?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -328872,6 +331473,7 @@ export namespace Prisma {
     joiningDate?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutKarigarsInput
     KarigarHeldMetal?: KarigarHeldMetalCreateNestedManyWithoutKarigarInput
     jobs?: KarigarJobCreateNestedManyWithoutKarigarInput
     Order?: OrderCreateNestedManyWithoutKarigarInput
@@ -328880,6 +331482,7 @@ export namespace Prisma {
 
   export type KarigarUncheckedCreateWithoutPurchaseMetalTransfersInput = {
     id?: string
+    tenantId?: string | null
     name: string
     phoneNumber: string
     whatsappNumber?: string | null
@@ -328925,6 +331528,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutWholesalersInput
     orders?: OrderCreateNestedManyWithoutWholesalerInput
     branch: BranchCreateNestedOneWithoutWholesalersInput
     ledgerEntries?: WholesalerLedgerEntryCreateNestedManyWithoutWholesalerInput
@@ -328933,6 +331537,7 @@ export namespace Prisma {
 
   export type WholesalerUncheckedCreateWithoutPurchaseMetalTransfersInput = {
     id?: string
+    tenantId?: string | null
     code: string
     name: string
     ownerName?: string | null
@@ -329601,6 +332206,7 @@ export namespace Prisma {
     joiningDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutKarigarsNestedInput
     KarigarHeldMetal?: KarigarHeldMetalUpdateManyWithoutKarigarNestedInput
     jobs?: KarigarJobUpdateManyWithoutKarigarNestedInput
     Order?: OrderUpdateManyWithoutKarigarNestedInput
@@ -329609,6 +332215,7 @@ export namespace Prisma {
 
   export type KarigarUncheckedUpdateWithoutPurchaseMetalTransfersInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     phoneNumber?: StringFieldUpdateOperationsInput | string
     whatsappNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -329660,6 +332267,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutWholesalersNestedInput
     orders?: OrderUpdateManyWithoutWholesalerNestedInput
     branch?: BranchUpdateOneRequiredWithoutWholesalersNestedInput
     ledgerEntries?: WholesalerLedgerEntryUpdateManyWithoutWholesalerNestedInput
@@ -329668,6 +332276,7 @@ export namespace Prisma {
 
   export type WholesalerUncheckedUpdateWithoutPurchaseMetalTransfersInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     ownerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -330260,6 +332869,7 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBullionSuppliersInput
     branch?: BranchCreateNestedOneWithoutBullionSuppliersInput
     bookings?: PurchaseBookingCreateNestedManyWithoutSupplierInput
     invoices?: PurchaseInvoiceCreateNestedManyWithoutSupplierInput
@@ -330274,6 +332884,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedCreateWithoutReturnsInput = {
     id?: string
+    tenantId?: string | null
     code: string
     businessName: string
     legalName?: string | null
@@ -331138,6 +333749,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutBullionSuppliersNestedInput
     branch?: BranchUpdateOneWithoutBullionSuppliersNestedInput
     bookings?: PurchaseBookingUpdateManyWithoutSupplierNestedInput
     invoices?: PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
@@ -331152,6 +333764,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedUpdateWithoutReturnsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     businessName?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -332033,6 +334646,7 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBullionSuppliersInput
     branch?: BranchCreateNestedOneWithoutBullionSuppliersInput
     bookings?: PurchaseBookingCreateNestedManyWithoutSupplierInput
     invoices?: PurchaseInvoiceCreateNestedManyWithoutSupplierInput
@@ -332047,6 +334661,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedCreateWithoutCreditNotesInput = {
     id?: string
+    tenantId?: string | null
     code: string
     businessName: string
     legalName?: string | null
@@ -332777,6 +335392,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutBullionSuppliersNestedInput
     branch?: BranchUpdateOneWithoutBullionSuppliersNestedInput
     bookings?: PurchaseBookingUpdateManyWithoutSupplierNestedInput
     invoices?: PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
@@ -332791,6 +335407,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedUpdateWithoutCreditNotesInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     businessName?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -333342,6 +335959,7 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBullionSuppliersInput
     branch?: BranchCreateNestedOneWithoutBullionSuppliersInput
     bookings?: PurchaseBookingCreateNestedManyWithoutSupplierInput
     invoices?: PurchaseInvoiceCreateNestedManyWithoutSupplierInput
@@ -333356,6 +335974,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedCreateWithoutDebitNotesInput = {
     id?: string
+    tenantId?: string | null
     code: string
     businessName: string
     legalName?: string | null
@@ -334017,6 +336636,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutBullionSuppliersNestedInput
     branch?: BranchUpdateOneWithoutBullionSuppliersNestedInput
     bookings?: PurchaseBookingUpdateManyWithoutSupplierNestedInput
     invoices?: PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
@@ -334031,6 +336651,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedUpdateWithoutDebitNotesInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     businessName?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -334619,6 +337240,7 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBullionSuppliersInput
     branch?: BranchCreateNestedOneWithoutBullionSuppliersInput
     bookings?: PurchaseBookingCreateNestedManyWithoutSupplierInput
     invoices?: PurchaseInvoiceCreateNestedManyWithoutSupplierInput
@@ -334633,6 +337255,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedCreateWithoutGstRecordsInput = {
     id?: string
+    tenantId?: string | null
     code: string
     businessName: string
     legalName?: string | null
@@ -335078,6 +337701,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutBullionSuppliersNestedInput
     branch?: BranchUpdateOneWithoutBullionSuppliersNestedInput
     bookings?: PurchaseBookingUpdateManyWithoutSupplierNestedInput
     invoices?: PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
@@ -335092,6 +337716,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedUpdateWithoutGstRecordsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     businessName?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -336087,6 +338712,7 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tenant?: TenantSubscriptionCreateNestedOneWithoutBullionSuppliersInput
     branch?: BranchCreateNestedOneWithoutBullionSuppliersInput
     bookings?: PurchaseBookingCreateNestedManyWithoutSupplierInput
     invoices?: PurchaseInvoiceCreateNestedManyWithoutSupplierInput
@@ -336101,6 +338727,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedCreateWithoutDocumentsInput = {
     id?: string
+    tenantId?: string | null
     code: string
     businessName: string
     legalName?: string | null
@@ -336965,6 +339592,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutBullionSuppliersNestedInput
     branch?: BranchUpdateOneWithoutBullionSuppliersNestedInput
     bookings?: PurchaseBookingUpdateManyWithoutSupplierNestedInput
     invoices?: PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
@@ -336979,6 +339607,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedUpdateWithoutDocumentsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     businessName?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -338193,6 +340822,429 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type CustomerCreateWithoutTenantInput = {
+    name: string
+    mobile: string
+    email?: string | null
+    pan?: string | null
+    gstin?: string | null
+    aadhar?: string | null
+    address: string
+    city: string
+    state: string
+    pincode: string
+    gender: $Enums.Gender
+    dob?: Date | string | null
+    anniversary?: Date | string | null
+    customerGroup?: string | null
+    optInWhatsapp?: boolean
+    optInSms?: boolean
+    optInEmail?: boolean
+    optInPromotions?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    walletBalance?: number
+    DraftInvoice?: DraftInvoiceCreateNestedManyWithoutCustomerInput
+    Advance?: AdvanceCreateNestedManyWithoutCustomerInput
+    CustomerDocument?: CustomerDocumentCreateNestedManyWithoutCustomerInput
+    tags?: CustomerTagCreateNestedManyWithoutCustomerInput
+    CustomerWallet?: CustomerWalletCreateNestedOneWithoutCustomerInput
+    invoices?: InvoiceCreateNestedManyWithoutCustomerInput
+    KycUploadToken?: KycUploadTokenCreateNestedManyWithoutCustomerInput
+    MetalExchangeItem?: MetalExchangeItemCreateNestedManyWithoutCustomerInput
+    MetalExchangeSession?: MetalExchangeSessionCreateNestedManyWithoutCustomerInput
+    Order?: OrderCreateNestedManyWithoutCustomerInput
+    ProductBooking?: ProductBookingCreateNestedManyWithoutCustomerInput
+    purchases?: PurchaseCreateNestedManyWithoutCustomerInput
+    savingSchemes?: SavingSchemeCreateNestedManyWithoutCustomerInput
+    returnRequests?: ReturnRequestCreateNestedManyWithoutCustomerInput
+    replacementRequests?: ReplacementRequestCreateNestedManyWithoutCustomerInput
+    exchangeRequests?: ExchangeRequestCreateNestedManyWithoutCustomerInput
+    returnExchangeTransactions?: ReturnExchangeTransactionCreateNestedManyWithoutCustomerInput
+    refundTransactions?: RefundTransactionCreateNestedManyWithoutCustomerInput
+    taxDocuments?: TaxDocumentCreateNestedManyWithoutCustomerInput
+  }
+
+  export type CustomerUncheckedCreateWithoutTenantInput = {
+    id?: number
+    name: string
+    mobile: string
+    email?: string | null
+    pan?: string | null
+    gstin?: string | null
+    aadhar?: string | null
+    address: string
+    city: string
+    state: string
+    pincode: string
+    gender: $Enums.Gender
+    dob?: Date | string | null
+    anniversary?: Date | string | null
+    customerGroup?: string | null
+    optInWhatsapp?: boolean
+    optInSms?: boolean
+    optInEmail?: boolean
+    optInPromotions?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    walletBalance?: number
+    DraftInvoice?: DraftInvoiceUncheckedCreateNestedManyWithoutCustomerInput
+    Advance?: AdvanceUncheckedCreateNestedManyWithoutCustomerInput
+    CustomerDocument?: CustomerDocumentUncheckedCreateNestedManyWithoutCustomerInput
+    tags?: CustomerTagUncheckedCreateNestedManyWithoutCustomerInput
+    CustomerWallet?: CustomerWalletUncheckedCreateNestedOneWithoutCustomerInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCustomerInput
+    KycUploadToken?: KycUploadTokenUncheckedCreateNestedManyWithoutCustomerInput
+    MetalExchangeItem?: MetalExchangeItemUncheckedCreateNestedManyWithoutCustomerInput
+    MetalExchangeSession?: MetalExchangeSessionUncheckedCreateNestedManyWithoutCustomerInput
+    Order?: OrderUncheckedCreateNestedManyWithoutCustomerInput
+    ProductBooking?: ProductBookingUncheckedCreateNestedManyWithoutCustomerInput
+    purchases?: PurchaseUncheckedCreateNestedManyWithoutCustomerInput
+    savingSchemes?: SavingSchemeUncheckedCreateNestedManyWithoutCustomerInput
+    returnRequests?: ReturnRequestUncheckedCreateNestedManyWithoutCustomerInput
+    replacementRequests?: ReplacementRequestUncheckedCreateNestedManyWithoutCustomerInput
+    exchangeRequests?: ExchangeRequestUncheckedCreateNestedManyWithoutCustomerInput
+    returnExchangeTransactions?: ReturnExchangeTransactionUncheckedCreateNestedManyWithoutCustomerInput
+    refundTransactions?: RefundTransactionUncheckedCreateNestedManyWithoutCustomerInput
+    taxDocuments?: TaxDocumentUncheckedCreateNestedManyWithoutCustomerInput
+  }
+
+  export type CustomerCreateOrConnectWithoutTenantInput = {
+    where: CustomerWhereUniqueInput
+    create: XOR<CustomerCreateWithoutTenantInput, CustomerUncheckedCreateWithoutTenantInput>
+  }
+
+  export type CustomerCreateManyTenantInputEnvelope = {
+    data: CustomerCreateManyTenantInput | CustomerCreateManyTenantInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type KarigarCreateWithoutTenantInput = {
+    id?: string
+    name: string
+    phoneNumber: string
+    whatsappNumber?: string | null
+    address?: string | null
+    profilePhoto?: string | null
+    adharNumber?: string | null
+    panNumber?: string | null
+    department: $Enums.KarigarDepartment
+    speciality?: KarigarCreatespecialityInput | string[]
+    isActive?: boolean
+    joiningDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    KarigarHeldMetal?: KarigarHeldMetalCreateNestedManyWithoutKarigarInput
+    jobs?: KarigarJobCreateNestedManyWithoutKarigarInput
+    Order?: OrderCreateNestedManyWithoutKarigarInput
+    capacity?: KarigarCapacityCreateNestedOneWithoutKarigarInput
+    purchaseMetalTransfers?: PurchaseMetalTransferCreateNestedManyWithoutKarigarInput
+  }
+
+  export type KarigarUncheckedCreateWithoutTenantInput = {
+    id?: string
+    name: string
+    phoneNumber: string
+    whatsappNumber?: string | null
+    address?: string | null
+    profilePhoto?: string | null
+    adharNumber?: string | null
+    panNumber?: string | null
+    department: $Enums.KarigarDepartment
+    speciality?: KarigarCreatespecialityInput | string[]
+    isActive?: boolean
+    joiningDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    KarigarHeldMetal?: KarigarHeldMetalUncheckedCreateNestedManyWithoutKarigarInput
+    jobs?: KarigarJobUncheckedCreateNestedManyWithoutKarigarInput
+    Order?: OrderUncheckedCreateNestedManyWithoutKarigarInput
+    capacity?: KarigarCapacityUncheckedCreateNestedOneWithoutKarigarInput
+    purchaseMetalTransfers?: PurchaseMetalTransferUncheckedCreateNestedManyWithoutKarigarInput
+  }
+
+  export type KarigarCreateOrConnectWithoutTenantInput = {
+    where: KarigarWhereUniqueInput
+    create: XOR<KarigarCreateWithoutTenantInput, KarigarUncheckedCreateWithoutTenantInput>
+  }
+
+  export type KarigarCreateManyTenantInputEnvelope = {
+    data: KarigarCreateManyTenantInput | KarigarCreateManyTenantInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type WholesalerCreateWithoutTenantInput = {
+    id?: string
+    code: string
+    name: string
+    ownerName?: string | null
+    phone: string
+    whatsapp?: string | null
+    email?: string | null
+    gstNumber?: string | null
+    panNumber?: string | null
+    address: string
+    city: string
+    state: string
+    pincode: string
+    country?: string
+    goldBal?: number
+    silverBal?: number
+    moneyBal?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: OrderCreateNestedManyWithoutWholesalerInput
+    branch: BranchCreateNestedOneWithoutWholesalersInput
+    ledgerEntries?: WholesalerLedgerEntryCreateNestedManyWithoutWholesalerInput
+    transactions?: WholesalerTransactionCreateNestedManyWithoutWholesalerInput
+    purchaseMetalTransfers?: PurchaseMetalTransferCreateNestedManyWithoutWholesalerInput
+  }
+
+  export type WholesalerUncheckedCreateWithoutTenantInput = {
+    id?: string
+    code: string
+    name: string
+    ownerName?: string | null
+    phone: string
+    whatsapp?: string | null
+    email?: string | null
+    gstNumber?: string | null
+    panNumber?: string | null
+    address: string
+    city: string
+    state: string
+    pincode: string
+    country?: string
+    goldBal?: number
+    silverBal?: number
+    moneyBal?: number
+    isActive?: boolean
+    branchId: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: OrderUncheckedCreateNestedManyWithoutWholesalerInput
+    ledgerEntries?: WholesalerLedgerEntryUncheckedCreateNestedManyWithoutWholesalerInput
+    transactions?: WholesalerTransactionUncheckedCreateNestedManyWithoutWholesalerInput
+    purchaseMetalTransfers?: PurchaseMetalTransferUncheckedCreateNestedManyWithoutWholesalerInput
+  }
+
+  export type WholesalerCreateOrConnectWithoutTenantInput = {
+    where: WholesalerWhereUniqueInput
+    create: XOR<WholesalerCreateWithoutTenantInput, WholesalerUncheckedCreateWithoutTenantInput>
+  }
+
+  export type WholesalerCreateManyTenantInputEnvelope = {
+    data: WholesalerCreateManyTenantInput | WholesalerCreateManyTenantInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BullionSupplierCreateWithoutTenantInput = {
+    id?: string
+    code: string
+    businessName: string
+    legalName?: string | null
+    gstin?: string | null
+    pan?: string | null
+    supplierType?: $Enums.BullionSupplierType
+    contactPerson?: string | null
+    phone: string
+    email?: string | null
+    address: string
+    city: string
+    state: string
+    stateCode?: string
+    pincode: string
+    country?: string
+    bankName?: string | null
+    accountNumber?: string | null
+    ifscCode?: string | null
+    branchName?: string | null
+    paymentTermsDays?: number
+    creditLimit?: number
+    gstStatus?: $Enums.SupplierGSTStatus
+    defaultPlaceOfSupply?: string | null
+    isActive?: boolean
+    openingPayable?: number
+    currentPayable?: number
+    totalPurchasedValue?: number
+    totalGoldPurchasedGm?: number
+    totalSilverPurchasedGm?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branch?: BranchCreateNestedOneWithoutBullionSuppliersInput
+    bookings?: PurchaseBookingCreateNestedManyWithoutSupplierInput
+    invoices?: PurchaseInvoiceCreateNestedManyWithoutSupplierInput
+    payments?: PurchasePaymentCreateNestedManyWithoutSupplierInput
+    metalReceipts?: PurchaseMetalReceiptCreateNestedManyWithoutSupplierInput
+    returns?: PurchaseReturnCreateNestedManyWithoutSupplierInput
+    creditNotes?: PurchaseCreditNoteCreateNestedManyWithoutSupplierInput
+    debitNotes?: PurchaseDebitNoteCreateNestedManyWithoutSupplierInput
+    ledgerEntries?: SupplierLedgerEntryCreateNestedManyWithoutSupplierInput
+    documents?: PurchaseDocumentCreateNestedManyWithoutSupplierInput
+    gstRecords?: PurchaseGSTRecordCreateNestedManyWithoutSupplierInput
+  }
+
+  export type BullionSupplierUncheckedCreateWithoutTenantInput = {
+    id?: string
+    code: string
+    businessName: string
+    legalName?: string | null
+    gstin?: string | null
+    pan?: string | null
+    supplierType?: $Enums.BullionSupplierType
+    contactPerson?: string | null
+    phone: string
+    email?: string | null
+    address: string
+    city: string
+    state: string
+    stateCode?: string
+    pincode: string
+    country?: string
+    bankName?: string | null
+    accountNumber?: string | null
+    ifscCode?: string | null
+    branchName?: string | null
+    paymentTermsDays?: number
+    creditLimit?: number
+    gstStatus?: $Enums.SupplierGSTStatus
+    defaultPlaceOfSupply?: string | null
+    isActive?: boolean
+    openingPayable?: number
+    currentPayable?: number
+    totalPurchasedValue?: number
+    totalGoldPurchasedGm?: number
+    totalSilverPurchasedGm?: number
+    branchId?: number | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bookings?: PurchaseBookingUncheckedCreateNestedManyWithoutSupplierInput
+    invoices?: PurchaseInvoiceUncheckedCreateNestedManyWithoutSupplierInput
+    payments?: PurchasePaymentUncheckedCreateNestedManyWithoutSupplierInput
+    metalReceipts?: PurchaseMetalReceiptUncheckedCreateNestedManyWithoutSupplierInput
+    returns?: PurchaseReturnUncheckedCreateNestedManyWithoutSupplierInput
+    creditNotes?: PurchaseCreditNoteUncheckedCreateNestedManyWithoutSupplierInput
+    debitNotes?: PurchaseDebitNoteUncheckedCreateNestedManyWithoutSupplierInput
+    ledgerEntries?: SupplierLedgerEntryUncheckedCreateNestedManyWithoutSupplierInput
+    documents?: PurchaseDocumentUncheckedCreateNestedManyWithoutSupplierInput
+    gstRecords?: PurchaseGSTRecordUncheckedCreateNestedManyWithoutSupplierInput
+  }
+
+  export type BullionSupplierCreateOrConnectWithoutTenantInput = {
+    where: BullionSupplierWhereUniqueInput
+    create: XOR<BullionSupplierCreateWithoutTenantInput, BullionSupplierUncheckedCreateWithoutTenantInput>
+  }
+
+  export type BullionSupplierCreateManyTenantInputEnvelope = {
+    data: BullionSupplierCreateManyTenantInput | BullionSupplierCreateManyTenantInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type RoleCreateWithoutTenantInput = {
+    name: string
+    description?: string | null
+    permissions: JsonNullValueInput | InputJsonValue
+    isSystem?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserCreateNestedManyWithoutRoleInput
+    ApprovalMatrix?: ApprovalMatrixCreateNestedManyWithoutRoleInput
+  }
+
+  export type RoleUncheckedCreateWithoutTenantInput = {
+    id?: number
+    name: string
+    description?: string | null
+    permissions: JsonNullValueInput | InputJsonValue
+    isSystem?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    users?: UserUncheckedCreateNestedManyWithoutRoleInput
+    ApprovalMatrix?: ApprovalMatrixUncheckedCreateNestedManyWithoutRoleInput
+  }
+
+  export type RoleCreateOrConnectWithoutTenantInput = {
+    where: RoleWhereUniqueInput
+    create: XOR<RoleCreateWithoutTenantInput, RoleUncheckedCreateWithoutTenantInput>
+  }
+
+  export type RoleCreateManyTenantInputEnvelope = {
+    data: RoleCreateManyTenantInput | RoleCreateManyTenantInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CompanySettingsCreateWithoutTenantInput = {
+    id?: string
+    companyName?: string
+    costingMethod?: string
+    requireHuidForSales?: boolean
+    defaultLockDays?: number
+    financialYearStart?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CompanySettingsUncheckedCreateWithoutTenantInput = {
+    id?: string
+    companyName?: string
+    costingMethod?: string
+    requireHuidForSales?: boolean
+    defaultLockDays?: number
+    financialYearStart?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CompanySettingsCreateOrConnectWithoutTenantInput = {
+    where: CompanySettingsWhereUniqueInput
+    create: XOR<CompanySettingsCreateWithoutTenantInput, CompanySettingsUncheckedCreateWithoutTenantInput>
+  }
+
+  export type TagDefinitionCreateWithoutTenantInput = {
+    id?: string
+    name: string
+    label: string
+    description?: string | null
+    type: $Enums.TagType
+    color?: string
+    isActive?: boolean
+    isDeleted?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    assignments?: CustomerTagCreateNestedManyWithoutTagDefinitionInput
+    branch?: BranchCreateNestedOneWithoutTagDefinitionsInput
+    createdBy?: UserCreateNestedOneWithoutTagsCreatedInput
+  }
+
+  export type TagDefinitionUncheckedCreateWithoutTenantInput = {
+    id?: string
+    name: string
+    label: string
+    description?: string | null
+    type: $Enums.TagType
+    color?: string
+    isActive?: boolean
+    isDeleted?: boolean
+    branchId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdById?: number | null
+    assignments?: CustomerTagUncheckedCreateNestedManyWithoutTagDefinitionInput
+  }
+
+  export type TagDefinitionCreateOrConnectWithoutTenantInput = {
+    where: TagDefinitionWhereUniqueInput
+    create: XOR<TagDefinitionCreateWithoutTenantInput, TagDefinitionUncheckedCreateWithoutTenantInput>
+  }
+
+  export type TagDefinitionCreateManyTenantInputEnvelope = {
+    data: TagDefinitionCreateManyTenantInput | TagDefinitionCreateManyTenantInput[]
+    skipDuplicates?: boolean
+  }
+
   export type DemoLeadCreateWithoutTenantSubscriptionInput = {
     name: string
     email: string
@@ -338274,6 +341326,199 @@ export namespace Prisma {
     data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyWithoutTenantInput>
   }
 
+  export type CustomerUpsertWithWhereUniqueWithoutTenantInput = {
+    where: CustomerWhereUniqueInput
+    update: XOR<CustomerUpdateWithoutTenantInput, CustomerUncheckedUpdateWithoutTenantInput>
+    create: XOR<CustomerCreateWithoutTenantInput, CustomerUncheckedCreateWithoutTenantInput>
+  }
+
+  export type CustomerUpdateWithWhereUniqueWithoutTenantInput = {
+    where: CustomerWhereUniqueInput
+    data: XOR<CustomerUpdateWithoutTenantInput, CustomerUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type CustomerUpdateManyWithWhereWithoutTenantInput = {
+    where: CustomerScalarWhereInput
+    data: XOR<CustomerUpdateManyMutationInput, CustomerUncheckedUpdateManyWithoutTenantInput>
+  }
+
+  export type CustomerScalarWhereInput = {
+    AND?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
+    OR?: CustomerScalarWhereInput[]
+    NOT?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
+    id?: IntFilter<"Customer"> | number
+    tenantId?: StringNullableFilter<"Customer"> | string | null
+    name?: StringFilter<"Customer"> | string
+    mobile?: StringFilter<"Customer"> | string
+    email?: StringNullableFilter<"Customer"> | string | null
+    pan?: StringNullableFilter<"Customer"> | string | null
+    gstin?: StringNullableFilter<"Customer"> | string | null
+    aadhar?: StringNullableFilter<"Customer"> | string | null
+    address?: StringFilter<"Customer"> | string
+    city?: StringFilter<"Customer"> | string
+    state?: StringFilter<"Customer"> | string
+    pincode?: StringFilter<"Customer"> | string
+    gender?: EnumGenderFilter<"Customer"> | $Enums.Gender
+    dob?: DateTimeNullableFilter<"Customer"> | Date | string | null
+    anniversary?: DateTimeNullableFilter<"Customer"> | Date | string | null
+    customerGroup?: StringNullableFilter<"Customer"> | string | null
+    optInWhatsapp?: BoolFilter<"Customer"> | boolean
+    optInSms?: BoolFilter<"Customer"> | boolean
+    optInEmail?: BoolFilter<"Customer"> | boolean
+    optInPromotions?: BoolFilter<"Customer"> | boolean
+    createdAt?: DateTimeFilter<"Customer"> | Date | string
+    updatedAt?: DateTimeFilter<"Customer"> | Date | string
+    walletBalance?: FloatFilter<"Customer"> | number
+  }
+
+  export type KarigarUpsertWithWhereUniqueWithoutTenantInput = {
+    where: KarigarWhereUniqueInput
+    update: XOR<KarigarUpdateWithoutTenantInput, KarigarUncheckedUpdateWithoutTenantInput>
+    create: XOR<KarigarCreateWithoutTenantInput, KarigarUncheckedCreateWithoutTenantInput>
+  }
+
+  export type KarigarUpdateWithWhereUniqueWithoutTenantInput = {
+    where: KarigarWhereUniqueInput
+    data: XOR<KarigarUpdateWithoutTenantInput, KarigarUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type KarigarUpdateManyWithWhereWithoutTenantInput = {
+    where: KarigarScalarWhereInput
+    data: XOR<KarigarUpdateManyMutationInput, KarigarUncheckedUpdateManyWithoutTenantInput>
+  }
+
+  export type KarigarScalarWhereInput = {
+    AND?: KarigarScalarWhereInput | KarigarScalarWhereInput[]
+    OR?: KarigarScalarWhereInput[]
+    NOT?: KarigarScalarWhereInput | KarigarScalarWhereInput[]
+    id?: StringFilter<"Karigar"> | string
+    tenantId?: StringNullableFilter<"Karigar"> | string | null
+    name?: StringFilter<"Karigar"> | string
+    phoneNumber?: StringFilter<"Karigar"> | string
+    whatsappNumber?: StringNullableFilter<"Karigar"> | string | null
+    address?: StringNullableFilter<"Karigar"> | string | null
+    profilePhoto?: StringNullableFilter<"Karigar"> | string | null
+    adharNumber?: StringNullableFilter<"Karigar"> | string | null
+    panNumber?: StringNullableFilter<"Karigar"> | string | null
+    department?: EnumKarigarDepartmentFilter<"Karigar"> | $Enums.KarigarDepartment
+    speciality?: StringNullableListFilter<"Karigar">
+    isActive?: BoolFilter<"Karigar"> | boolean
+    joiningDate?: DateTimeFilter<"Karigar"> | Date | string
+    createdAt?: DateTimeFilter<"Karigar"> | Date | string
+    updatedAt?: DateTimeFilter<"Karigar"> | Date | string
+  }
+
+  export type WholesalerUpsertWithWhereUniqueWithoutTenantInput = {
+    where: WholesalerWhereUniqueInput
+    update: XOR<WholesalerUpdateWithoutTenantInput, WholesalerUncheckedUpdateWithoutTenantInput>
+    create: XOR<WholesalerCreateWithoutTenantInput, WholesalerUncheckedCreateWithoutTenantInput>
+  }
+
+  export type WholesalerUpdateWithWhereUniqueWithoutTenantInput = {
+    where: WholesalerWhereUniqueInput
+    data: XOR<WholesalerUpdateWithoutTenantInput, WholesalerUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type WholesalerUpdateManyWithWhereWithoutTenantInput = {
+    where: WholesalerScalarWhereInput
+    data: XOR<WholesalerUpdateManyMutationInput, WholesalerUncheckedUpdateManyWithoutTenantInput>
+  }
+
+  export type BullionSupplierUpsertWithWhereUniqueWithoutTenantInput = {
+    where: BullionSupplierWhereUniqueInput
+    update: XOR<BullionSupplierUpdateWithoutTenantInput, BullionSupplierUncheckedUpdateWithoutTenantInput>
+    create: XOR<BullionSupplierCreateWithoutTenantInput, BullionSupplierUncheckedCreateWithoutTenantInput>
+  }
+
+  export type BullionSupplierUpdateWithWhereUniqueWithoutTenantInput = {
+    where: BullionSupplierWhereUniqueInput
+    data: XOR<BullionSupplierUpdateWithoutTenantInput, BullionSupplierUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type BullionSupplierUpdateManyWithWhereWithoutTenantInput = {
+    where: BullionSupplierScalarWhereInput
+    data: XOR<BullionSupplierUpdateManyMutationInput, BullionSupplierUncheckedUpdateManyWithoutTenantInput>
+  }
+
+  export type RoleUpsertWithWhereUniqueWithoutTenantInput = {
+    where: RoleWhereUniqueInput
+    update: XOR<RoleUpdateWithoutTenantInput, RoleUncheckedUpdateWithoutTenantInput>
+    create: XOR<RoleCreateWithoutTenantInput, RoleUncheckedCreateWithoutTenantInput>
+  }
+
+  export type RoleUpdateWithWhereUniqueWithoutTenantInput = {
+    where: RoleWhereUniqueInput
+    data: XOR<RoleUpdateWithoutTenantInput, RoleUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type RoleUpdateManyWithWhereWithoutTenantInput = {
+    where: RoleScalarWhereInput
+    data: XOR<RoleUpdateManyMutationInput, RoleUncheckedUpdateManyWithoutTenantInput>
+  }
+
+  export type RoleScalarWhereInput = {
+    AND?: RoleScalarWhereInput | RoleScalarWhereInput[]
+    OR?: RoleScalarWhereInput[]
+    NOT?: RoleScalarWhereInput | RoleScalarWhereInput[]
+    id?: IntFilter<"Role"> | number
+    tenantId?: StringNullableFilter<"Role"> | string | null
+    name?: StringFilter<"Role"> | string
+    description?: StringNullableFilter<"Role"> | string | null
+    permissions?: JsonFilter<"Role">
+    isSystem?: BoolFilter<"Role"> | boolean
+    createdAt?: DateTimeFilter<"Role"> | Date | string
+    updatedAt?: DateTimeFilter<"Role"> | Date | string
+  }
+
+  export type CompanySettingsUpsertWithoutTenantInput = {
+    update: XOR<CompanySettingsUpdateWithoutTenantInput, CompanySettingsUncheckedUpdateWithoutTenantInput>
+    create: XOR<CompanySettingsCreateWithoutTenantInput, CompanySettingsUncheckedCreateWithoutTenantInput>
+    where?: CompanySettingsWhereInput
+  }
+
+  export type CompanySettingsUpdateToOneWithWhereWithoutTenantInput = {
+    where?: CompanySettingsWhereInput
+    data: XOR<CompanySettingsUpdateWithoutTenantInput, CompanySettingsUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type CompanySettingsUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    costingMethod?: StringFieldUpdateOperationsInput | string
+    requireHuidForSales?: BoolFieldUpdateOperationsInput | boolean
+    defaultLockDays?: IntFieldUpdateOperationsInput | number
+    financialYearStart?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompanySettingsUncheckedUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    costingMethod?: StringFieldUpdateOperationsInput | string
+    requireHuidForSales?: BoolFieldUpdateOperationsInput | boolean
+    defaultLockDays?: IntFieldUpdateOperationsInput | number
+    financialYearStart?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TagDefinitionUpsertWithWhereUniqueWithoutTenantInput = {
+    where: TagDefinitionWhereUniqueInput
+    update: XOR<TagDefinitionUpdateWithoutTenantInput, TagDefinitionUncheckedUpdateWithoutTenantInput>
+    create: XOR<TagDefinitionCreateWithoutTenantInput, TagDefinitionUncheckedCreateWithoutTenantInput>
+  }
+
+  export type TagDefinitionUpdateWithWhereUniqueWithoutTenantInput = {
+    where: TagDefinitionWhereUniqueInput
+    data: XOR<TagDefinitionUpdateWithoutTenantInput, TagDefinitionUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type TagDefinitionUpdateManyWithWhereWithoutTenantInput = {
+    where: TagDefinitionScalarWhereInput
+    data: XOR<TagDefinitionUpdateManyMutationInput, TagDefinitionUncheckedUpdateManyWithoutTenantInput>
+  }
+
   export type DemoLeadUpsertWithoutTenantSubscriptionInput = {
     update: XOR<DemoLeadUpdateWithoutTenantSubscriptionInput, DemoLeadUncheckedUpdateWithoutTenantSubscriptionInput>
     create: XOR<DemoLeadCreateWithoutTenantSubscriptionInput, DemoLeadUncheckedCreateWithoutTenantSubscriptionInput>
@@ -338320,6 +341565,8 @@ export namespace Prisma {
     isDemo?: boolean
     trialStartedAt?: Date | string
     trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
     licensedUntil?: Date | string | null
     licenseKey?: string | null
     maxBranches?: number
@@ -338330,6 +341577,13 @@ export namespace Prisma {
     updatedAt?: Date | string
     branches?: BranchCreateNestedManyWithoutTenantInput
     users?: UserCreateNestedManyWithoutTenantInput
+    customers?: CustomerCreateNestedManyWithoutTenantInput
+    karigars?: KarigarCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierCreateNestedManyWithoutTenantInput
+    roles?: RoleCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionCreateNestedManyWithoutTenantInput
   }
 
   export type TenantSubscriptionUncheckedCreateWithoutDemoLeadInput = {
@@ -338343,6 +341597,8 @@ export namespace Prisma {
     isDemo?: boolean
     trialStartedAt?: Date | string
     trialExpiresAt?: Date | string | null
+    purgeScheduledAt?: Date | string | null
+    purgedAt?: Date | string | null
     licensedUntil?: Date | string | null
     licenseKey?: string | null
     maxBranches?: number
@@ -338353,6 +341609,13 @@ export namespace Prisma {
     updatedAt?: Date | string
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     users?: UserUncheckedCreateNestedManyWithoutTenantInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutTenantInput
+    karigars?: KarigarUncheckedCreateNestedManyWithoutTenantInput
+    wholesalers?: WholesalerUncheckedCreateNestedManyWithoutTenantInput
+    bullionSuppliers?: BullionSupplierUncheckedCreateNestedManyWithoutTenantInput
+    roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
+    companySettings?: CompanySettingsUncheckedCreateNestedOneWithoutTenantInput
+    tagDefinitions?: TagDefinitionUncheckedCreateNestedManyWithoutTenantInput
   }
 
   export type TenantSubscriptionCreateOrConnectWithoutDemoLeadInput = {
@@ -338381,6 +341644,8 @@ export namespace Prisma {
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
     maxBranches?: IntFieldUpdateOperationsInput | number
@@ -338391,6 +341656,13 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branches?: BranchUpdateManyWithoutTenantNestedInput
     users?: UserUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUpdateManyWithoutTenantNestedInput
+    roles?: RoleUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUpdateManyWithoutTenantNestedInput
   }
 
   export type TenantSubscriptionUncheckedUpdateWithoutDemoLeadInput = {
@@ -338404,6 +341676,8 @@ export namespace Prisma {
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     trialStartedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     trialExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgeScheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    purgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licensedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     licenseKey?: NullableStringFieldUpdateOperationsInput | string | null
     maxBranches?: IntFieldUpdateOperationsInput | number
@@ -338414,6 +341688,13 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     users?: UserUncheckedUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutTenantNestedInput
+    karigars?: KarigarUncheckedUpdateManyWithoutTenantNestedInput
+    wholesalers?: WholesalerUncheckedUpdateManyWithoutTenantNestedInput
+    bullionSuppliers?: BullionSupplierUncheckedUpdateManyWithoutTenantNestedInput
+    roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
+    companySettings?: CompanySettingsUncheckedUpdateOneWithoutTenantNestedInput
+    tagDefinitions?: TagDefinitionUncheckedUpdateManyWithoutTenantNestedInput
   }
 
   export type DraftInvoiceCreateManyBranchInput = {
@@ -338693,6 +341974,7 @@ export namespace Prisma {
 
   export type TagDefinitionCreateManyBranchInput = {
     id?: string
+    tenantId?: string | null
     name: string
     label: string
     description?: string | null
@@ -338751,6 +342033,7 @@ export namespace Prisma {
 
   export type WholesalerCreateManyBranchInput = {
     id?: string
+    tenantId?: string | null
     code: string
     name: string
     ownerName?: string | null
@@ -338978,6 +342261,7 @@ export namespace Prisma {
 
   export type BullionSupplierCreateManyBranchInput = {
     id?: string
+    tenantId?: string | null
     code: string
     businessName: string
     legalName?: string | null
@@ -340236,12 +343520,14 @@ export namespace Prisma {
     isDeleted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutTagDefinitionsNestedInput
     assignments?: CustomerTagUpdateManyWithoutTagDefinitionNestedInput
     createdBy?: UserUpdateOneWithoutTagsCreatedNestedInput
   }
 
   export type TagDefinitionUncheckedUpdateWithoutBranchInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -340257,6 +343543,7 @@ export namespace Prisma {
 
   export type TagDefinitionUncheckedUpdateManyWithoutBranchInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -340546,6 +343833,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutWholesalersNestedInput
     orders?: OrderUpdateManyWithoutWholesalerNestedInput
     ledgerEntries?: WholesalerLedgerEntryUpdateManyWithoutWholesalerNestedInput
     transactions?: WholesalerTransactionUpdateManyWithoutWholesalerNestedInput
@@ -340554,6 +343842,7 @@ export namespace Prisma {
 
   export type WholesalerUncheckedUpdateWithoutBranchInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     ownerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -340581,6 +343870,7 @@ export namespace Prisma {
 
   export type WholesalerUncheckedUpdateManyWithoutBranchInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     ownerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -341294,6 +344584,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutBullionSuppliersNestedInput
     bookings?: PurchaseBookingUpdateManyWithoutSupplierNestedInput
     invoices?: PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
     payments?: PurchasePaymentUpdateManyWithoutSupplierNestedInput
@@ -341308,6 +344599,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedUpdateWithoutBranchInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     businessName?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -341354,6 +344646,7 @@ export namespace Prisma {
 
   export type BullionSupplierUncheckedUpdateManyWithoutBranchInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
     businessName?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -342648,6 +345941,7 @@ export namespace Prisma {
 
   export type TagDefinitionCreateManyCreatedByInput = {
     id?: string
+    tenantId?: string | null
     name: string
     label: string
     description?: string | null
@@ -344544,12 +347838,14 @@ export namespace Prisma {
     isDeleted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantSubscriptionUpdateOneWithoutTagDefinitionsNestedInput
     assignments?: CustomerTagUpdateManyWithoutTagDefinitionNestedInput
     branch?: BranchUpdateOneWithoutTagDefinitionsNestedInput
   }
 
   export type TagDefinitionUncheckedUpdateWithoutCreatedByInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -344565,6 +347861,7 @@ export namespace Prisma {
 
   export type TagDefinitionUncheckedUpdateManyWithoutCreatedByInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -358763,6 +362060,134 @@ export namespace Prisma {
     maxFailedAttempts?: number
   }
 
+  export type CustomerCreateManyTenantInput = {
+    id?: number
+    name: string
+    mobile: string
+    email?: string | null
+    pan?: string | null
+    gstin?: string | null
+    aadhar?: string | null
+    address: string
+    city: string
+    state: string
+    pincode: string
+    gender: $Enums.Gender
+    dob?: Date | string | null
+    anniversary?: Date | string | null
+    customerGroup?: string | null
+    optInWhatsapp?: boolean
+    optInSms?: boolean
+    optInEmail?: boolean
+    optInPromotions?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    walletBalance?: number
+  }
+
+  export type KarigarCreateManyTenantInput = {
+    id?: string
+    name: string
+    phoneNumber: string
+    whatsappNumber?: string | null
+    address?: string | null
+    profilePhoto?: string | null
+    adharNumber?: string | null
+    panNumber?: string | null
+    department: $Enums.KarigarDepartment
+    speciality?: KarigarCreatespecialityInput | string[]
+    isActive?: boolean
+    joiningDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WholesalerCreateManyTenantInput = {
+    id?: string
+    code: string
+    name: string
+    ownerName?: string | null
+    phone: string
+    whatsapp?: string | null
+    email?: string | null
+    gstNumber?: string | null
+    panNumber?: string | null
+    address: string
+    city: string
+    state: string
+    pincode: string
+    country?: string
+    goldBal?: number
+    silverBal?: number
+    moneyBal?: number
+    isActive?: boolean
+    branchId: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BullionSupplierCreateManyTenantInput = {
+    id?: string
+    code: string
+    businessName: string
+    legalName?: string | null
+    gstin?: string | null
+    pan?: string | null
+    supplierType?: $Enums.BullionSupplierType
+    contactPerson?: string | null
+    phone: string
+    email?: string | null
+    address: string
+    city: string
+    state: string
+    stateCode?: string
+    pincode: string
+    country?: string
+    bankName?: string | null
+    accountNumber?: string | null
+    ifscCode?: string | null
+    branchName?: string | null
+    paymentTermsDays?: number
+    creditLimit?: number
+    gstStatus?: $Enums.SupplierGSTStatus
+    defaultPlaceOfSupply?: string | null
+    isActive?: boolean
+    openingPayable?: number
+    currentPayable?: number
+    totalPurchasedValue?: number
+    totalGoldPurchasedGm?: number
+    totalSilverPurchasedGm?: number
+    branchId?: number | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RoleCreateManyTenantInput = {
+    id?: number
+    name: string
+    description?: string | null
+    permissions: JsonNullValueInput | InputJsonValue
+    isSystem?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TagDefinitionCreateManyTenantInput = {
+    id?: string
+    name: string
+    label: string
+    description?: string | null
+    type: $Enums.TagType
+    color?: string
+    isActive?: boolean
+    isDeleted?: boolean
+    branchId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdById?: number | null
+  }
+
   export type BranchUpdateWithoutTenantInput = {
     name?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -359140,6 +362565,470 @@ export namespace Prisma {
     loginTimeEnd?: NullableStringFieldUpdateOperationsInput | string | null
     allowedIps?: UserUpdateallowedIpsInput | string[]
     maxFailedAttempts?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CustomerUpdateWithoutTenantInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    mobile?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    pan?: NullableStringFieldUpdateOperationsInput | string | null
+    gstin?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhar?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    anniversary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    customerGroup?: NullableStringFieldUpdateOperationsInput | string | null
+    optInWhatsapp?: BoolFieldUpdateOperationsInput | boolean
+    optInSms?: BoolFieldUpdateOperationsInput | boolean
+    optInEmail?: BoolFieldUpdateOperationsInput | boolean
+    optInPromotions?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    walletBalance?: FloatFieldUpdateOperationsInput | number
+    DraftInvoice?: DraftInvoiceUpdateManyWithoutCustomerNestedInput
+    Advance?: AdvanceUpdateManyWithoutCustomerNestedInput
+    CustomerDocument?: CustomerDocumentUpdateManyWithoutCustomerNestedInput
+    tags?: CustomerTagUpdateManyWithoutCustomerNestedInput
+    CustomerWallet?: CustomerWalletUpdateOneWithoutCustomerNestedInput
+    invoices?: InvoiceUpdateManyWithoutCustomerNestedInput
+    KycUploadToken?: KycUploadTokenUpdateManyWithoutCustomerNestedInput
+    MetalExchangeItem?: MetalExchangeItemUpdateManyWithoutCustomerNestedInput
+    MetalExchangeSession?: MetalExchangeSessionUpdateManyWithoutCustomerNestedInput
+    Order?: OrderUpdateManyWithoutCustomerNestedInput
+    ProductBooking?: ProductBookingUpdateManyWithoutCustomerNestedInput
+    purchases?: PurchaseUpdateManyWithoutCustomerNestedInput
+    savingSchemes?: SavingSchemeUpdateManyWithoutCustomerNestedInput
+    returnRequests?: ReturnRequestUpdateManyWithoutCustomerNestedInput
+    replacementRequests?: ReplacementRequestUpdateManyWithoutCustomerNestedInput
+    exchangeRequests?: ExchangeRequestUpdateManyWithoutCustomerNestedInput
+    returnExchangeTransactions?: ReturnExchangeTransactionUpdateManyWithoutCustomerNestedInput
+    refundTransactions?: RefundTransactionUpdateManyWithoutCustomerNestedInput
+    taxDocuments?: TaxDocumentUpdateManyWithoutCustomerNestedInput
+  }
+
+  export type CustomerUncheckedUpdateWithoutTenantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    mobile?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    pan?: NullableStringFieldUpdateOperationsInput | string | null
+    gstin?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhar?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    anniversary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    customerGroup?: NullableStringFieldUpdateOperationsInput | string | null
+    optInWhatsapp?: BoolFieldUpdateOperationsInput | boolean
+    optInSms?: BoolFieldUpdateOperationsInput | boolean
+    optInEmail?: BoolFieldUpdateOperationsInput | boolean
+    optInPromotions?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    walletBalance?: FloatFieldUpdateOperationsInput | number
+    DraftInvoice?: DraftInvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+    Advance?: AdvanceUncheckedUpdateManyWithoutCustomerNestedInput
+    CustomerDocument?: CustomerDocumentUncheckedUpdateManyWithoutCustomerNestedInput
+    tags?: CustomerTagUncheckedUpdateManyWithoutCustomerNestedInput
+    CustomerWallet?: CustomerWalletUncheckedUpdateOneWithoutCustomerNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+    KycUploadToken?: KycUploadTokenUncheckedUpdateManyWithoutCustomerNestedInput
+    MetalExchangeItem?: MetalExchangeItemUncheckedUpdateManyWithoutCustomerNestedInput
+    MetalExchangeSession?: MetalExchangeSessionUncheckedUpdateManyWithoutCustomerNestedInput
+    Order?: OrderUncheckedUpdateManyWithoutCustomerNestedInput
+    ProductBooking?: ProductBookingUncheckedUpdateManyWithoutCustomerNestedInput
+    purchases?: PurchaseUncheckedUpdateManyWithoutCustomerNestedInput
+    savingSchemes?: SavingSchemeUncheckedUpdateManyWithoutCustomerNestedInput
+    returnRequests?: ReturnRequestUncheckedUpdateManyWithoutCustomerNestedInput
+    replacementRequests?: ReplacementRequestUncheckedUpdateManyWithoutCustomerNestedInput
+    exchangeRequests?: ExchangeRequestUncheckedUpdateManyWithoutCustomerNestedInput
+    returnExchangeTransactions?: ReturnExchangeTransactionUncheckedUpdateManyWithoutCustomerNestedInput
+    refundTransactions?: RefundTransactionUncheckedUpdateManyWithoutCustomerNestedInput
+    taxDocuments?: TaxDocumentUncheckedUpdateManyWithoutCustomerNestedInput
+  }
+
+  export type CustomerUncheckedUpdateManyWithoutTenantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    mobile?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    pan?: NullableStringFieldUpdateOperationsInput | string | null
+    gstin?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhar?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    anniversary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    customerGroup?: NullableStringFieldUpdateOperationsInput | string | null
+    optInWhatsapp?: BoolFieldUpdateOperationsInput | boolean
+    optInSms?: BoolFieldUpdateOperationsInput | boolean
+    optInEmail?: BoolFieldUpdateOperationsInput | boolean
+    optInPromotions?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    walletBalance?: FloatFieldUpdateOperationsInput | number
+  }
+
+  export type KarigarUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phoneNumber?: StringFieldUpdateOperationsInput | string
+    whatsappNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
+    adharNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    panNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: EnumKarigarDepartmentFieldUpdateOperationsInput | $Enums.KarigarDepartment
+    speciality?: KarigarUpdatespecialityInput | string[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    joiningDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    KarigarHeldMetal?: KarigarHeldMetalUpdateManyWithoutKarigarNestedInput
+    jobs?: KarigarJobUpdateManyWithoutKarigarNestedInput
+    Order?: OrderUpdateManyWithoutKarigarNestedInput
+    capacity?: KarigarCapacityUpdateOneWithoutKarigarNestedInput
+    purchaseMetalTransfers?: PurchaseMetalTransferUpdateManyWithoutKarigarNestedInput
+  }
+
+  export type KarigarUncheckedUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phoneNumber?: StringFieldUpdateOperationsInput | string
+    whatsappNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
+    adharNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    panNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: EnumKarigarDepartmentFieldUpdateOperationsInput | $Enums.KarigarDepartment
+    speciality?: KarigarUpdatespecialityInput | string[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    joiningDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    KarigarHeldMetal?: KarigarHeldMetalUncheckedUpdateManyWithoutKarigarNestedInput
+    jobs?: KarigarJobUncheckedUpdateManyWithoutKarigarNestedInput
+    Order?: OrderUncheckedUpdateManyWithoutKarigarNestedInput
+    capacity?: KarigarCapacityUncheckedUpdateOneWithoutKarigarNestedInput
+    purchaseMetalTransfers?: PurchaseMetalTransferUncheckedUpdateManyWithoutKarigarNestedInput
+  }
+
+  export type KarigarUncheckedUpdateManyWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phoneNumber?: StringFieldUpdateOperationsInput | string
+    whatsappNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
+    adharNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    panNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: EnumKarigarDepartmentFieldUpdateOperationsInput | $Enums.KarigarDepartment
+    speciality?: KarigarUpdatespecialityInput | string[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    joiningDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WholesalerUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    gstNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    panNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    goldBal?: FloatFieldUpdateOperationsInput | number
+    silverBal?: FloatFieldUpdateOperationsInput | number
+    moneyBal?: FloatFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: OrderUpdateManyWithoutWholesalerNestedInput
+    branch?: BranchUpdateOneRequiredWithoutWholesalersNestedInput
+    ledgerEntries?: WholesalerLedgerEntryUpdateManyWithoutWholesalerNestedInput
+    transactions?: WholesalerTransactionUpdateManyWithoutWholesalerNestedInput
+    purchaseMetalTransfers?: PurchaseMetalTransferUpdateManyWithoutWholesalerNestedInput
+  }
+
+  export type WholesalerUncheckedUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    gstNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    panNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    goldBal?: FloatFieldUpdateOperationsInput | number
+    silverBal?: FloatFieldUpdateOperationsInput | number
+    moneyBal?: FloatFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    branchId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: OrderUncheckedUpdateManyWithoutWholesalerNestedInput
+    ledgerEntries?: WholesalerLedgerEntryUncheckedUpdateManyWithoutWholesalerNestedInput
+    transactions?: WholesalerTransactionUncheckedUpdateManyWithoutWholesalerNestedInput
+    purchaseMetalTransfers?: PurchaseMetalTransferUncheckedUpdateManyWithoutWholesalerNestedInput
+  }
+
+  export type WholesalerUncheckedUpdateManyWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    gstNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    panNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    goldBal?: FloatFieldUpdateOperationsInput | number
+    silverBal?: FloatFieldUpdateOperationsInput | number
+    moneyBal?: FloatFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    branchId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BullionSupplierUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    legalName?: NullableStringFieldUpdateOperationsInput | string | null
+    gstin?: NullableStringFieldUpdateOperationsInput | string | null
+    pan?: NullableStringFieldUpdateOperationsInput | string | null
+    supplierType?: EnumBullionSupplierTypeFieldUpdateOperationsInput | $Enums.BullionSupplierType
+    contactPerson?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    stateCode?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    branchName?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentTermsDays?: IntFieldUpdateOperationsInput | number
+    creditLimit?: FloatFieldUpdateOperationsInput | number
+    gstStatus?: EnumSupplierGSTStatusFieldUpdateOperationsInput | $Enums.SupplierGSTStatus
+    defaultPlaceOfSupply?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    openingPayable?: FloatFieldUpdateOperationsInput | number
+    currentPayable?: FloatFieldUpdateOperationsInput | number
+    totalPurchasedValue?: FloatFieldUpdateOperationsInput | number
+    totalGoldPurchasedGm?: FloatFieldUpdateOperationsInput | number
+    totalSilverPurchasedGm?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branch?: BranchUpdateOneWithoutBullionSuppliersNestedInput
+    bookings?: PurchaseBookingUpdateManyWithoutSupplierNestedInput
+    invoices?: PurchaseInvoiceUpdateManyWithoutSupplierNestedInput
+    payments?: PurchasePaymentUpdateManyWithoutSupplierNestedInput
+    metalReceipts?: PurchaseMetalReceiptUpdateManyWithoutSupplierNestedInput
+    returns?: PurchaseReturnUpdateManyWithoutSupplierNestedInput
+    creditNotes?: PurchaseCreditNoteUpdateManyWithoutSupplierNestedInput
+    debitNotes?: PurchaseDebitNoteUpdateManyWithoutSupplierNestedInput
+    ledgerEntries?: SupplierLedgerEntryUpdateManyWithoutSupplierNestedInput
+    documents?: PurchaseDocumentUpdateManyWithoutSupplierNestedInput
+    gstRecords?: PurchaseGSTRecordUpdateManyWithoutSupplierNestedInput
+  }
+
+  export type BullionSupplierUncheckedUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    legalName?: NullableStringFieldUpdateOperationsInput | string | null
+    gstin?: NullableStringFieldUpdateOperationsInput | string | null
+    pan?: NullableStringFieldUpdateOperationsInput | string | null
+    supplierType?: EnumBullionSupplierTypeFieldUpdateOperationsInput | $Enums.BullionSupplierType
+    contactPerson?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    stateCode?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    branchName?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentTermsDays?: IntFieldUpdateOperationsInput | number
+    creditLimit?: FloatFieldUpdateOperationsInput | number
+    gstStatus?: EnumSupplierGSTStatusFieldUpdateOperationsInput | $Enums.SupplierGSTStatus
+    defaultPlaceOfSupply?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    openingPayable?: FloatFieldUpdateOperationsInput | number
+    currentPayable?: FloatFieldUpdateOperationsInput | number
+    totalPurchasedValue?: FloatFieldUpdateOperationsInput | number
+    totalGoldPurchasedGm?: FloatFieldUpdateOperationsInput | number
+    totalSilverPurchasedGm?: FloatFieldUpdateOperationsInput | number
+    branchId?: NullableIntFieldUpdateOperationsInput | number | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bookings?: PurchaseBookingUncheckedUpdateManyWithoutSupplierNestedInput
+    invoices?: PurchaseInvoiceUncheckedUpdateManyWithoutSupplierNestedInput
+    payments?: PurchasePaymentUncheckedUpdateManyWithoutSupplierNestedInput
+    metalReceipts?: PurchaseMetalReceiptUncheckedUpdateManyWithoutSupplierNestedInput
+    returns?: PurchaseReturnUncheckedUpdateManyWithoutSupplierNestedInput
+    creditNotes?: PurchaseCreditNoteUncheckedUpdateManyWithoutSupplierNestedInput
+    debitNotes?: PurchaseDebitNoteUncheckedUpdateManyWithoutSupplierNestedInput
+    ledgerEntries?: SupplierLedgerEntryUncheckedUpdateManyWithoutSupplierNestedInput
+    documents?: PurchaseDocumentUncheckedUpdateManyWithoutSupplierNestedInput
+    gstRecords?: PurchaseGSTRecordUncheckedUpdateManyWithoutSupplierNestedInput
+  }
+
+  export type BullionSupplierUncheckedUpdateManyWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    businessName?: StringFieldUpdateOperationsInput | string
+    legalName?: NullableStringFieldUpdateOperationsInput | string | null
+    gstin?: NullableStringFieldUpdateOperationsInput | string | null
+    pan?: NullableStringFieldUpdateOperationsInput | string | null
+    supplierType?: EnumBullionSupplierTypeFieldUpdateOperationsInput | $Enums.BullionSupplierType
+    contactPerson?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    stateCode?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    branchName?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentTermsDays?: IntFieldUpdateOperationsInput | number
+    creditLimit?: FloatFieldUpdateOperationsInput | number
+    gstStatus?: EnumSupplierGSTStatusFieldUpdateOperationsInput | $Enums.SupplierGSTStatus
+    defaultPlaceOfSupply?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    openingPayable?: FloatFieldUpdateOperationsInput | number
+    currentPayable?: FloatFieldUpdateOperationsInput | number
+    totalPurchasedValue?: FloatFieldUpdateOperationsInput | number
+    totalGoldPurchasedGm?: FloatFieldUpdateOperationsInput | number
+    totalSilverPurchasedGm?: FloatFieldUpdateOperationsInput | number
+    branchId?: NullableIntFieldUpdateOperationsInput | number | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RoleUpdateWithoutTenantInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: JsonNullValueInput | InputJsonValue
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUpdateManyWithoutRoleNestedInput
+    ApprovalMatrix?: ApprovalMatrixUpdateManyWithoutRoleNestedInput
+  }
+
+  export type RoleUncheckedUpdateWithoutTenantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: JsonNullValueInput | InputJsonValue
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUncheckedUpdateManyWithoutRoleNestedInput
+    ApprovalMatrix?: ApprovalMatrixUncheckedUpdateManyWithoutRoleNestedInput
+  }
+
+  export type RoleUncheckedUpdateManyWithoutTenantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: JsonNullValueInput | InputJsonValue
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TagDefinitionUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTagTypeFieldUpdateOperationsInput | $Enums.TagType
+    color?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isDeleted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignments?: CustomerTagUpdateManyWithoutTagDefinitionNestedInput
+    branch?: BranchUpdateOneWithoutTagDefinitionsNestedInput
+    createdBy?: UserUpdateOneWithoutTagsCreatedNestedInput
+  }
+
+  export type TagDefinitionUncheckedUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTagTypeFieldUpdateOperationsInput | $Enums.TagType
+    color?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isDeleted?: BoolFieldUpdateOperationsInput | boolean
+    branchId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
+    assignments?: CustomerTagUncheckedUpdateManyWithoutTagDefinitionNestedInput
+  }
+
+  export type TagDefinitionUncheckedUpdateManyWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTagTypeFieldUpdateOperationsInput | $Enums.TagType
+    color?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isDeleted?: BoolFieldUpdateOperationsInput | boolean
+    branchId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
 

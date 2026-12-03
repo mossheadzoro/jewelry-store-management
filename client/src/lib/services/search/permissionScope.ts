@@ -18,6 +18,8 @@ import {
 
 interface UserContext {
   userId: number;
+  tenantId: string;
+  tenantBranchIds: number[];
   systemRole: SystemRoleType;
   branchId: number | null;
   assignedBranchIds: number[];   // From UserBranch table
@@ -52,72 +54,83 @@ export function resolvePermissionScope(
   user: UserContext,
   requestedScope?: 'all' | number,
 ): SearchPermissionScope {
-  const { systemRole, userId, branchId, assignedBranchIds, rolePermissions } = user;
+  const { systemRole, userId, tenantId, tenantBranchIds, branchId, assignedBranchIds, rolePermissions } = user;
 
   switch (systemRole) {
     case 'ADMIN':
-      return resolveAdminScope(requestedScope);
+      return resolveAdminScope(tenantId, tenantBranchIds, requestedScope);
     case 'MANAGER':
-      return resolveManagerScope(branchId, assignedBranchIds);
+      return resolveManagerScope(tenantId, tenantBranchIds, branchId, assignedBranchIds);
     case 'SALESMAN':
-      return resolveSalesmanScope(userId, branchId);
+      return resolveSalesmanScope(tenantId, tenantBranchIds, userId, branchId);
     case 'VIEWER':
-      return resolveViewerScope(branchId, assignedBranchIds, rolePermissions);
+      return resolveViewerScope(tenantId, tenantBranchIds, branchId, assignedBranchIds, rolePermissions);
     default:
       // Fallback: no access
       return {
         allowedEntities: [],
-        branchIds: [],
+        tenantId,
+        branchIds: [-1],
         isGlobal: false,
       };
   }
 }
 
-function resolveAdminScope(requestedScope?: 'all' | number): SearchPermissionScope {
-  // Admin is global by default. Not tied to sidebar branch selector.
-  // Can optionally scope to a specific branch via the search UI.
+function resolveAdminScope(
+  tenantId: string,
+  tenantBranchIds: number[],
+  requestedScope?: 'all' | number,
+): SearchPermissionScope {
+  // Admin searches across all branches WITHIN their own tenant only.
   if (requestedScope && requestedScope !== 'all') {
+    const allowed = tenantBranchIds.includes(requestedScope as number) ? [requestedScope as number] : [-1];
     return {
       allowedEntities: ALL_ENTITIES,
-      branchIds: [requestedScope as number],
+      tenantId,
+      branchIds: allowed,
       isGlobal: false,
     };
   }
 
   return {
     allowedEntities: ALL_ENTITIES,
-    branchIds: [],    // empty = all branches
+    tenantId,
+    branchIds: tenantBranchIds.length > 0 ? tenantBranchIds : [-1],
     isGlobal: true,
   };
 }
 
 function resolveManagerScope(
+  tenantId: string,
+  tenantBranchIds: number[],
   primaryBranchId: number | null,
   assignedBranchIds: number[],
 ): SearchPermissionScope {
-  // Manager searches only their assigned branches
+  // Manager searches only their assigned branches within their tenant
   const branchIds = [...new Set([
     ...(primaryBranchId ? [primaryBranchId] : []),
     ...assignedBranchIds,
-  ])];
+  ])].filter((id) => tenantBranchIds.includes(id));
 
   return {
     allowedEntities: ALL_ENTITIES,
-    branchIds,
+    tenantId,
+    branchIds: branchIds.length > 0 ? branchIds : [-1],
     isGlobal: false,
   };
 }
 
 function resolveSalesmanScope(
+  tenantId: string,
+  tenantBranchIds: number[],
   userId: number,
   branchId: number | null,
 ): SearchPermissionScope {
-  // Salesman: only Products, Customers, Invoices within their branch
-  // Additionally, invoices are filtered to ones they created
-  // Customers are filtered to ones linked via their invoices/orders
+  const validBranch = branchId && tenantBranchIds.includes(branchId) ? [branchId] : [-1];
   return {
     allowedEntities: SALESMAN_ENTITIES,
-    branchIds: branchId ? [branchId] : [],
+    tenantId,
+    branchIds: validBranch,
     isGlobal: false,
     additionalFilters: {
       createdByUserId: userId,
@@ -127,6 +140,8 @@ function resolveSalesmanScope(
 }
 
 function resolveViewerScope(
+  tenantId: string,
+  tenantBranchIds: number[],
   branchId: number | null,
   assignedBranchIds: number[],
   rolePermissions?: any,
@@ -134,7 +149,7 @@ function resolveViewerScope(
   const branchIds = [...new Set([
     ...(branchId ? [branchId] : []),
     ...assignedBranchIds,
-  ])];
+  ])].filter((id) => tenantBranchIds.includes(id));
 
   // Determine allowed entities from role permissions
   let allowedEntities: SearchEntityType[] = [];
@@ -164,7 +179,8 @@ function resolveViewerScope(
 
   return {
     allowedEntities,
-    branchIds,
+    tenantId,
+    branchIds: branchIds.length > 0 ? branchIds : [-1],
     isGlobal: false,
   };
 }

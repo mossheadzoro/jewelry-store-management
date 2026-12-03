@@ -1,7 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAuth } from "@/lib/authGuard";
 
 export async function GET(req: NextRequest) {
+  const auth = await requireAuth(req, { module: "CUSTOMERS", requireBranch: false });
+  if ("error" in auth) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  }
+
   try {
     const { searchParams } = new URL(req.url);
     const page = parseInt(searchParams.get("page") || "1", 10);
@@ -17,8 +23,8 @@ export async function GET(req: NextRequest) {
       tagFilter = [tier];
     }
     
-    // 1. Fetch Customers with those tags
-    const whereClause: any = {};
+    // 1. Fetch Customers with those tags (scoped to tenant)
+    const whereClause: any = { tenantId: auth.tenantId };
     if (tier !== "WHOLESALE") {
       whereClause.tags = {
         some: {

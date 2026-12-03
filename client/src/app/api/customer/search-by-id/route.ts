@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAuth } from "@/lib/authGuard";
 
 export async function GET(req: Request) {
+  const auth = await requireAuth(req, { requireBranch: false });
+  if ("error" in auth) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  }
+
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");
 
@@ -10,8 +16,8 @@ export async function GET(req: Request) {
   }
 
   try {
-    const customerData = await prisma.customer.findUnique({
-      where: { id: parseInt(id, 10) },
+    const customerData = await prisma.customer.findFirst({
+      where: { id: parseInt(id, 10), tenantId: auth.tenantId },
       select: {
         id: true,
         name: true,

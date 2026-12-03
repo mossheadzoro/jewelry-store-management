@@ -56,8 +56,9 @@ export async function searchCustomers(
   scope: SearchPermissionScope,
   limit: number = 5,
 ): Promise<SearchResultDTO[]> {
-  // Build where clause
+  // Build where clause (strictly tenant-isolated)
   const where: any = {
+    tenantId: scope.tenantId,
     OR: [
       { name: { contains: query, mode: 'insensitive' } },
       { mobile: { contains: query } },
@@ -298,6 +299,7 @@ export async function searchKarigars(
 ): Promise<SearchResultDTO[]> {
   const results = await prisma.karigar.findMany({
     where: {
+      tenantId: scope.tenantId,
       OR: [
         { name: { contains: query, mode: 'insensitive' } },
         { phoneNumber: { contains: query } },
@@ -471,6 +473,7 @@ export async function searchAdvances(
 ): Promise<SearchResultDTO[]> {
   const results = await prisma.advance.findMany({
     where: {
+      customer: { tenantId: scope.tenantId },
       OR: [
         { advanceReceiptNumber: { contains: query, mode: 'insensitive' } },
         { customer: { name: { contains: query, mode: 'insensitive' } } },
@@ -515,7 +518,7 @@ export async function searchRfidTags(
     ],
   };
 
-  if (!scope.isGlobal && scope.branchIds.length > 0) {
+  if (scope.branchIds.length > 0) {
     where.branchId = { in: scope.branchIds };
   }
 
@@ -549,6 +552,7 @@ export async function searchPurchaseSuppliers(
   limit: number = 5,
 ): Promise<SearchResultDTO[]> {
   const where: any = {
+    tenantId: scope.tenantId,
     OR: [
       { businessName: { contains: query, mode: 'insensitive' } },
       { code: { contains: query, mode: 'insensitive' } },
@@ -589,7 +593,7 @@ export async function searchPurchaseBookings(
     ],
   };
 
-  if (!scope.isGlobal && scope.branchIds.length > 0) {
+  if (scope.branchIds.length > 0) {
     where.branchId = { in: scope.branchIds };
   }
 
@@ -624,7 +628,7 @@ export async function searchPurchaseInvoices(
     ],
   };
 
-  if (!scope.isGlobal && scope.branchIds.length > 0) {
+  if (scope.branchIds.length > 0) {
     where.branchId = { in: scope.branchIds };
   }
 
@@ -661,7 +665,7 @@ export async function searchPurchaseReceipts(
     ],
   };
 
-  if (!scope.isGlobal && scope.branchIds.length > 0) {
+  if (scope.branchIds.length > 0) {
     where.receivingBranchId = { in: scope.branchIds };
   }
 

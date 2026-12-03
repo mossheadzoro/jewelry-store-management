@@ -1,10 +1,21 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { sendDemoWelcomeEmail } from "@/lib/emailService";
+import { SecurityService } from "@/lib/security/SecurityService";
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   try {
+    // Rate-limit public demo creation per IP (max 10 demo signups per 15 mins per IP)
+    const clientIp = SecurityService.getClientIp(req);
+    const rateCheck = SecurityService.checkRateLimit(`demo_reg:${clientIp}`, 10, 900000);
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        { error: "Too many demo requests from this network. Please try again later." },
+        { status: 429 }
+      );
+    }
+
     const body = await req.json();
     const { name, email, shopName, phone, password: userPassword } = body;
 
@@ -18,11 +29,10 @@ export async function POST(req: Request) {
 
     const cleanEmail = email.trim().toLowerCase();
 
-    // Check for existing user, tenant, or branch
-    const [existingUser, existingTenant, existingBranchByEmail] = await Promise.all([
+    // Check for existing user or tenant
+    const [existingUser, existingTenant] = await Promise.all([
       prisma.user.findUnique({ where: { email: cleanEmail } }),
       prisma.tenantSubscription.findUnique({ where: { contactEmail: cleanEmail } }),
-      prisma.branch.findUnique({ where: { email: cleanEmail } }),
     ]);
 
     if (existingUser) {
@@ -32,30 +42,25 @@ export async function POST(req: Request) {
       );
     }
 
-    if (existingTenant || existingBranchByEmail) {
+    if (existingTenant) {
       return NextResponse.json(
         { error: "A subscription already exists for this email address." },
         { status: 409 }
       );
     }
 
-    // 2. Generate Credentials and 14-Day Trial Limits
+    // 2. Generate Credentials, 14-Day Trial Bounds & Permanent Purge Schedule
     const password = userPassword && userPassword.length >= 6 ? userPassword : `Demo@${Math.floor(1000 + Math.random() * 9000)}`;
     const hashedPassword = await bcrypt.hash(password, 10);
     const tenantId = `tenant_demo_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 6)}`;
     const trialStartedAt = new Date();
     const trialExpiresAt = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000); // 14 days
+    const graceDays = parseInt(process.env.DEMO_PURGE_GRACE_DAYS || "3", 10);
+    const purgeScheduledAt = new Date(trialExpiresAt.getTime() + Math.max(0, graceDays) * 24 * 60 * 60 * 1000);
 
-    // Resolve branch name & Admin role outside the transaction to minimize round trips inside tx
-    const baseBranchName = `${shopName} (Demo Branch)`;
-    const [existingBranchByName, existingAdminRole] = await Promise.all([
-      prisma.branch.findUnique({ where: { name: baseBranchName } }),
-      prisma.role.findFirst({ where: { name: "ADMIN" } }),
-    ]);
-
-    const branchName = existingBranchByName
-      ? `${shopName} (Demo-${Date.now().toString(36).slice(-4).toUpperCase()})`
-      : baseBranchName;
+    // Resolve Admin role outside the transaction to minimize round trips inside tx
+    const branchName = `${shopName} (Demo Branch)`;
+    const existingAdminRole = await prisma.role.findFirst({ where: { name: "ADMIN" } });
 
     const adminRole =
       existingAdminRole ||
@@ -83,6 +88,7 @@ export async function POST(req: Request) {
             isDemo: true,
             trialStartedAt,
             trialExpiresAt,
+            purgeScheduledAt,
             maxBranches: 1,
             maxInvoicesPerDay: 10,
             canExportData: false,

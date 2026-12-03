@@ -1,8 +1,15 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAuth } from "@/lib/authGuard";
 
 export async function POST(req: Request) {
   try {
+    const auth = await requireAuth(req, { requireBranch: false });
+    if ("error" in auth) {
+      return NextResponse.json({ message: auth.error }, { status: auth.status });
+    }
+    const { tenantId } = auth;
+
     const body = await req.json();
 
     const {
@@ -31,9 +38,9 @@ export async function POST(req: Request) {
       );
     }
 
-    // 🚨 Duplicate check (phone is unique)
-    const existing = await prisma.karigar.findUnique({
-      where: { phoneNumber: mobile },
+    // 🚨 Duplicate check (phone is unique within tenant)
+    const existing = await prisma.karigar.findFirst({
+      where: { tenantId, phoneNumber: mobile },
     });
 
     if (existing) {
@@ -45,6 +52,7 @@ export async function POST(req: Request) {
 
     const karigar = await prisma.karigar.create({
       data: {
+        tenantId,
         // Basic
         name: fullName,
         phoneNumber: mobile,

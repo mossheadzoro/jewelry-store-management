@@ -1,9 +1,15 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-
+import { requireAuth } from "@/lib/authGuard";
 
 export async function POST(req: Request) {
   try {
+    const auth = await requireAuth(req, { requireBranch: true });
+    if ("error" in auth) {
+      return NextResponse.json({ error: auth.error }, { status: auth.status });
+    }
+    const { tenantId, branchId } = auth;
+
     const body = await req.json();
 
     const {
@@ -18,7 +24,6 @@ export async function POST(req: Request) {
       city,
       state,
       pincode,
-      branchId,
     } = body;
 
     if (!name || !phone || !address || !city || !state || !pincode) {
@@ -28,11 +33,12 @@ export async function POST(req: Request) {
       );
     }
 
-    const count = await prisma.wholesaler.count();
+    const count = await prisma.wholesaler.count({ where: { tenantId } });
     const code = `WS-${String(count + 1).padStart(4, "0")}`;
 
     const wholesaler = await prisma.wholesaler.create({
       data: {
+        tenantId,
         code,
         name,
         ownerName,
@@ -45,7 +51,7 @@ export async function POST(req: Request) {
         city,
         state,
         pincode,
-        branchId: Number(branchId),
+        branchId: branchId!,
       },
     });
 
@@ -62,19 +68,17 @@ export async function POST(req: Request) {
 
 export async function GET(req: Request) {
   try {
+    const auth = await requireAuth(req, { requireBranch: true });
+    if ("error" in auth) {
+      return NextResponse.json({ error: auth.error }, { status: auth.status });
+    }
+    const { tenantId, branchId } = auth;
+
     const { searchParams } = new URL(req.url);
-    const branchId = searchParams.get("branchId");
     const search = searchParams.get("search");
     const filter = searchParams.get("filter");
 
-    if (!branchId) {
-      return NextResponse.json(
-        { error: "Branch ID required" },
-        { status: 400 }
-      );
-    }
-
-    const where: any = { branchId: Number(branchId), AND: [] };
+    const where: any = { tenantId, branchId: branchId!, AND: [] };
 
     if (search) {
       where.AND.push({

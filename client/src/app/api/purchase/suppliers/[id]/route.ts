@@ -22,8 +22,8 @@ export async function GET(
 
   try {
     const { id } = await params;
-    const supplier = await prisma.bullionSupplier.findUnique({
-      where: { id },
+    const supplier = await prisma.bullionSupplier.findFirst({
+      where: { id, tenantId: auth.tenantId },
       include: {
         bookings: {
           orderBy: { createdAt: "desc" },
@@ -84,7 +84,7 @@ export async function PUT(
     const { id } = await params;
     const body = await req.json();
 
-    const existing = await prisma.bullionSupplier.findUnique({ where: { id } });
+    const existing = await prisma.bullionSupplier.findFirst({ where: { id, tenantId: auth.tenantId } });
     if (!existing) {
       return NextResponse.json({ error: "Supplier not found" }, { status: 404 });
     }

@@ -182,10 +182,18 @@ export async function POST(req: Request) {
       itemAssets.push(currentAssets);
     }
 
-    /* ---------- CUSTOMER LOOKUP / CREATE ---------- */
+    /* ---------- AUTH ---------- */
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    const userId = Number(session.user.id);
+    const tenantId = (session.user as any)?.tenantId || "default-tenant";
+
+    /* ---------- CUSTOMER LOOKUP / CREATE (tenant-scoped) ---------- */
     let customerId: number | null = null;
-    const existingCustomer = await prisma.customer.findUnique({
-      where: { mobile: customerMobile },
+    const existingCustomer = await prisma.customer.findFirst({
+      where: { tenantId, mobile: customerMobile },
     });
 
     if (existingCustomer) {
@@ -193,6 +201,7 @@ export async function POST(req: Request) {
     } else {
       const newCustomer = await prisma.customer.create({
         data: {
+          tenantId,
           name: customerName || "Walk-in Customer",
           mobile: customerMobile,
           address: "",
@@ -204,13 +213,6 @@ export async function POST(req: Request) {
       });
       customerId = newCustomer.id;
     }
-
-    /* ---------- AUTH ---------- */
-    const session = await getServerSession(authOptions);
-    if (!session?.user?.id) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-    const userId = Number(session.user.id);
 
     /* ---------- GENERATE UNIQUE IDS ---------- */
     const orderNumber = await getNextOrderNumber();

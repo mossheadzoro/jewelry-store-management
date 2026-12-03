@@ -1,17 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/authOptions";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { StaffKycService } from "@/lib/services/StaffKycService";
 import { AuditLogService } from "@/lib/audit/AuditLogService";
 import { AuditActions, AuditModules } from "@/lib/audit/AuditRegistry";
+import { requireAuth } from "@/lib/authGuard";
 
 export async function GET(req: NextRequest) {
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireAuth(req, { requireBranch: false });
+  if ("error" in auth) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
   }
+  const { session, tenantId } = auth;
 
   const { searchParams } = new URL(req.url);
   const search = searchParams.get("search")?.toLowerCase().trim();
@@ -21,12 +21,14 @@ export async function GET(req: NextRequest) {
 
   try {
     const users = await prisma.user.findMany({
+      where: { tenantId },
       include: {
         role: true,
         userBranches: { include: { branch: true } },
         branch: true,
       },
       orderBy: { createdAt: "desc" },
+      take: 200,
     });
 
     let filteredUsers = users;
@@ -118,10 +120,11 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireAuth(req, { requireBranch: false });
+  if ("error" in auth) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
   }
+  const { session, tenantId } = auth;
 
   // RBAC: Only Admin or Manager can create staff profiles
   const actorRole = session.user.role;
@@ -169,7 +172,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const existing = await prisma.user.findUnique({ where: { email } });
+    const cleanEmail = email.trim().toLowerCase();
+    const existing = await prisma.user.findUnique({ where: { email: cleanEmail } });
     if (existing) {
       return NextResponse.json(
         { error: "User with this email already exists." },
@@ -177,19 +181,37 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Validate all supplied branches belong to this tenant
+    const parsedBranchIds = (branches || [])
+      .map((bId: string | number) => parseInt(bId as string, 10))
+      .filter((n: number) => !isNaN(n));
+
+    if (parsedBranchIds.length > 0) {
+      const validBranches = await prisma.branch.count({
+        where: { id: { in: parsedBranchIds }, tenantId },
+      });
+      if (validBranches !== parsedBranchIds.length) {
+        return NextResponse.json(
+          { error: "Forbidden: One or more branches do not belong to your organization." },
+          { status: 403 }
+        );
+      }
+    }
+
     const hashed = await bcrypt.hash(password, 10);
     const primaryBranchId =
-      branches && branches.length > 0 ? parseInt(branches[0], 10) : undefined;
+      parsedBranchIds.length > 0 ? parsedBranchIds[0] : (auth.user.branchId || undefined);
 
     const user = await prisma.user.create({
       data: {
         name,
-        email,
+        email: cleanEmail,
         password: hashed,
         systemRole: systemRole || "SALESMAN",
         roleId: roleId ? parseInt(roleId, 10) : undefined,
         status: status || "ACTIVE",
         branchId: primaryBranchId,
+        tenantId,
         gender,
         phone,
         address,
@@ -202,10 +224,10 @@ export async function POST(req: NextRequest) {
         emergencyContact,
         createdById: parseInt(session.user.id, 10),
         userBranches:
-          branches && branches.length > 0
+          parsedBranchIds.length > 0
             ? {
-                create: branches.map((bId: string | number) => ({
-                  branchId: parseInt(bId as string, 10),
+                create: parsedBranchIds.map((bId: number) => ({
+                  branchId: bId,
                 })),
               }
             : undefined,

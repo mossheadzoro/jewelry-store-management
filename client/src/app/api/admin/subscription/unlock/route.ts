@@ -15,7 +15,8 @@ export async function POST(req: Request) {
       authorized = true;
     } else {
       const auth = await requireAuth(req, { requireBranch: false });
-      if (!("error" in auth) && auth.user?.systemRole === "ADMIN") {
+      // Only Master-Tenant (default-tenant) Admins can unlock subscriptions from browser sessions
+      if (!("error" in auth) && auth.user?.systemRole === "ADMIN" && auth.tenantId === "default-tenant") {
         authorized = true;
       }
     }
@@ -74,6 +75,7 @@ export async function POST(req: Request) {
           status: "ACTIVE_PAID",
           isDemo: false,
           trialExpiresAt: null,
+          purgeScheduledAt: null,
           licensedUntil,
           licenseKey,
           maxBranches: Number(maxBranches),

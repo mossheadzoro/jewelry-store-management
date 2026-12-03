@@ -1,23 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
-import { authOptions } from "@/lib/authOptions";
-import { getServerSession } from "next-auth";
 import { prisma } from "@/lib/prisma";
+import { requireAuth } from "@/lib/authGuard";
 
 export async function GET(req: NextRequest) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session || (session.user.role !== "ADMIN" && session.user.role !== "MANAGER")) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const auth = await requireAuth(req, { requireBranch: true });
+    if ("error" in auth) {
+      return NextResponse.json({ error: auth.error }, { status: auth.status });
+    }
+    if (auth.user.systemRole !== "ADMIN" && auth.user.systemRole !== "MANAGER") {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
     }
 
-    const { searchParams } = new URL(req.url);
-    const branchId = searchParams.get("branchId");
-
-    if (!branchId) {
-      return NextResponse.json({ error: "branchId is required" }, { status: 400 });
-    }
-
-    const parsedBranchId = parseInt(branchId, 10);
+    const parsedBranchId = auth.branchId!;
 
     let settings = await prisma.branchSettings.findUnique({
       where: { branchId: parsedBranchId },
@@ -41,23 +36,21 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const session = await getServerSession(authOptions);
-    const userRole = session?.user?.role || (session?.user as any)?.systemRole;
-    if (!session || userRole !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized. Only ADMIN can edit settings." }, { status: 401 });
+    const auth = await requireAuth(req, { requireBranch: true });
+    if ("error" in auth) {
+      return NextResponse.json({ error: auth.error }, { status: auth.status });
+    }
+    if (auth.user.systemRole !== "ADMIN") {
+      return NextResponse.json({ error: "Unauthorized. Only ADMIN can edit settings." }, { status: 403 });
     }
 
     const body = await req.json();
-    const { 
-      branchId, 
+    const {
       name, city, state, pincode, country, // Branch specific
       shopName, gstNumber, pan, currency, address, phoneNumbers, email, website, invoiceHeaderText, termsAndConditions, logoUrl, qrCodeUrl,
       invoiceFormat, invoicePageSize, invoiceColor, termsPrintLocation, invoiceCustomizations
     } = body;
-
-    if (!branchId) {
-      return NextResponse.json({ error: "branchId is required" }, { status: 400 });
-    }
+    const branchId = auth.branchId!;
 
     const parsedBranchId = parseInt(branchId, 10);
 

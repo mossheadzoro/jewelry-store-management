@@ -1,15 +1,21 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAuth } from "@/lib/authGuard";
 
 export async function GET(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const auth = await requireAuth(req, { requireBranch: false });
+    if ("error" in auth) {
+      return NextResponse.json({ error: auth.error }, { status: auth.status });
+    }
+
     const { id } = await context.params;
 
-    const wholesaler = await prisma.wholesaler.findUnique({
-      where: { id },
+    const wholesaler = await prisma.wholesaler.findFirst({
+      where: { id, tenantId: auth.tenantId },
       include: {
         orders: {
           include: { items: { include: { category: true } } },

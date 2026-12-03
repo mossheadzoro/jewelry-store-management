@@ -272,6 +272,7 @@ exports.Prisma.StoneDetailScalarFieldEnum = {
 
 exports.Prisma.CustomerScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   name: 'name',
   mobile: 'mobile',
   email: 'email',
@@ -417,6 +418,7 @@ exports.Prisma.AdvanceScalarFieldEnum = {
 
 exports.Prisma.KarigarScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   name: 'name',
   phoneNumber: 'phoneNumber',
   whatsappNumber: 'whatsappNumber',
@@ -521,6 +523,7 @@ exports.Prisma.MetalExchangeAuditScalarFieldEnum = {
 
 exports.Prisma.WholesalerScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   code: 'code',
   name: 'name',
   ownerName: 'ownerName',
@@ -664,6 +667,7 @@ exports.Prisma.StockAuditItemScalarFieldEnum = {
 
 exports.Prisma.CompanySettingsScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   companyName: 'companyName',
   costingMethod: 'costingMethod',
   requireHuidForSales: 'requireHuidForSales',
@@ -720,6 +724,7 @@ exports.Prisma.BackupLogScalarFieldEnum = {
 
 exports.Prisma.TagDefinitionScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   name: 'name',
   label: 'label',
   description: 'description',
@@ -991,6 +996,7 @@ exports.Prisma.SchemeRedemptionScalarFieldEnum = {
 
 exports.Prisma.RoleScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   name: 'name',
   description: 'description',
   permissions: 'permissions',
@@ -2045,6 +2051,7 @@ exports.Prisma.VerificationAuditScalarFieldEnum = {
 
 exports.Prisma.BullionSupplierScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   code: 'code',
   businessName: 'businessName',
   legalName: 'legalName',
@@ -2474,6 +2481,8 @@ exports.Prisma.TenantSubscriptionScalarFieldEnum = {
   isDemo: 'isDemo',
   trialStartedAt: 'trialStartedAt',
   trialExpiresAt: 'trialExpiresAt',
+  purgeScheduledAt: 'purgeScheduledAt',
+  purgedAt: 'purgedAt',
   licensedUntil: 'licensedUntil',
   licenseKey: 'licenseKey',
   maxBranches: 'maxBranches',

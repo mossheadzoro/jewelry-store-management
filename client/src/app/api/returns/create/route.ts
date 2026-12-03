@@ -1,20 +1,26 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAuth } from "@/lib/authGuard";
 
 export async function POST(req: Request) {
   try {
-    const { invoiceNumber, huidNumber, reason, branchId } = await req.json();
+    const auth = await requireAuth(req, { requireBranch: true });
+    if ("error" in auth) {
+      return NextResponse.json({ error: auth.error }, { status: auth.status });
+    }
+    const { invoiceNumber, huidNumber, reason } = await req.json();
+    const branchId = auth.branchId!;
 
-    if (!invoiceNumber || !huidNumber || !branchId) {
+    if (!invoiceNumber || !huidNumber) {
       return NextResponse.json(
         { error: "Missing required fields: invoiceNumber, huidNumber, branchId" },
         { status: 400 }
       );
     }
 
-    // 1. Validate Original Invoice
-    const originalInvoice = await prisma.invoice.findUnique({
-      where: { invoiceNumber },
+    // 1. Validate Original Invoice within branch
+    const originalInvoice = await prisma.invoice.findFirst({
+      where: { branchId, invoiceNumber },
       include: {
         items: {
           include: { product: true }

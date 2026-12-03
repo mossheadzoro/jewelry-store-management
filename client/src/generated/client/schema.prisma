@@ -12,14 +12,14 @@ datasource db {
 model Branch {
   DraftInvoice                                         DraftInvoice[]
   id                                                   Int                           @id @default(autoincrement())
-  name                                                 String                        @unique
+  name                                                 String
   address                                              String
   city                                                 String
   state                                                String
   pincode                                              String
   country                                              String                        @default("India")
   phone                                                String
-  email                                                String                        @unique
+  email                                                String
   createdAt                                            DateTime                      @default(now())
   updatedAt                                            DateTime                      @updatedAt
   BookingAdvance                                       BookingAdvance[]
@@ -73,6 +73,8 @@ model Branch {
   tenantId                                             String?                       @default("default-tenant")
   tenant                                               TenantSubscription?           @relation(fields: [tenantId], references: [tenantId])
 
+  @@unique([tenantId, name])
+  @@unique([tenantId, email])
   @@index([tenantId])
 }
 
@@ -258,9 +260,9 @@ model SubCategory {
 model ProductItem {
   id                  Int                     @id @default(autoincrement())
   name                String
-  barcode             String                  @unique
-  productCode         String                  @unique
-  huidNumber          String?                 @unique
+  barcode             String
+  productCode         String
+  huidNumber          String?
   gsWeight            Float
   ntWeight            Float
   purity              Float
@@ -295,6 +297,9 @@ model ProductItem {
   rfidAssignments     RFIDAssignmentHistory[]
   returnExchangeItems ReturnExchangeItem[]
 
+  @@unique([branchId, barcode])
+  @@unique([branchId, productCode])
+  @@unique([branchId, huidNumber])
   @@index([branchId])
   @@index([subCategoryId])
   @@index([branchId, quantity])
@@ -331,12 +336,14 @@ model StoneDetail {
 model Customer {
   DraftInvoice               DraftInvoice[]
   id                         Int                         @id @default(autoincrement())
+  tenantId                   String?                     @default("default-tenant")
+  tenant                     TenantSubscription?         @relation(fields: [tenantId], references: [tenantId])
   name                       String
-  mobile                     String                      @unique
-  email                      String?                     @unique
-  pan                        String?                     @unique
-  gstin                      String?                     @unique
-  aadhar                     String?                     @unique
+  mobile                     String
+  email                      String?
+  pan                        String?
+  gstin                      String?
+  aadhar                     String?
   address                    String
   city                       String
   state                      String
@@ -371,6 +378,14 @@ model Customer {
   refundTransactions         RefundTransaction[]
   taxDocuments               TaxDocument[]
 
+  @@unique([tenantId, mobile])
+  @@unique([tenantId, email])
+  @@unique([tenantId, pan])
+  @@unique([tenantId, gstin])
+  @@unique([tenantId, aadhar])
+  @@index([tenantId])
+  @@index([tenantId, createdAt])
+  @@index([tenantId, name])
   @@index([name])
   @@index([createdAt])
 }
@@ -394,7 +409,7 @@ model Purchase {
 
 model Invoice {
   id                         Int                         @id @default(autoincrement())
-  invoiceNumber              String                      @unique
+  invoiceNumber              String
   customerId                 Int
   branchId                   Int
   createdById                Int?
@@ -436,6 +451,7 @@ model Invoice {
   replacementForExchanges    ReturnExchangeTransaction[] @relation("ReplacementInvoiceExchanges")
   taxDocuments               TaxDocument[]               @relation("InvoiceTaxDocuments")
 
+  @@unique([branchId, invoiceNumber])
   @@index([customerId])
   @@index([branchId])
   @@index([createdById])
@@ -483,7 +499,7 @@ model InvoicePayment {
 
 model Order {
   id             String             @id @default(cuid())
-  orderNumber    String             @unique
+  orderNumber    String
   customerId     Int?
   customerName   String
   customerMobile String
@@ -508,6 +524,7 @@ model Order {
   approvals      OrderApproval[]
   delayReasons   OrderDelayReason[]
 
+  @@unique([branchId, orderNumber])
   @@index([customerId])
   @@index([karigarId])
   @@index([userId])
@@ -562,8 +579,10 @@ model Advance {
 
 model Karigar {
   id                     String                  @id @default(cuid())
+  tenantId               String?                 @default("default-tenant")
+  tenant                 TenantSubscription?     @relation(fields: [tenantId], references: [tenantId])
   name                   String
-  phoneNumber            String                  @unique
+  phoneNumber            String
   whatsappNumber         String?
   address                String?
   profilePhoto           String?
@@ -580,6 +599,9 @@ model Karigar {
   Order                  Order[]
   capacity               KarigarCapacity?
   purchaseMetalTransfers PurchaseMetalTransfer[]
+
+  @@unique([tenantId, phoneNumber])
+  @@index([tenantId])
 }
 
 model KarigarJob {
@@ -705,10 +727,12 @@ model MetalExchangeAudit {
 
 model Wholesaler {
   id                     String                  @id @default(cuid())
-  code                   String                  @unique
+  tenantId               String?                 @default("default-tenant")
+  tenant                 TenantSubscription?     @relation(fields: [tenantId], references: [tenantId])
+  code                   String
   name                   String
   ownerName              String?
-  phone                  String                  @unique
+  phone                  String
   whatsapp               String?
   email                  String?
   gstNumber              String?
@@ -730,6 +754,10 @@ model Wholesaler {
   ledgerEntries          WholesalerLedgerEntry[]
   transactions           WholesalerTransaction[]
   purchaseMetalTransfers PurchaseMetalTransfer[]
+
+  @@unique([tenantId, code])
+  @@unique([tenantId, phone])
+  @@index([tenantId, branchId])
 }
 
 model WholesalerTransaction {
@@ -897,14 +925,16 @@ model StockAuditItem {
 }
 
 model CompanySettings {
-  id                  String   @id @default(cuid())
-  companyName         String   @default("My Jewelry Store")
-  costingMethod       String   @default("WAC")
-  requireHuidForSales Boolean  @default(false)
-  defaultLockDays     Int      @default(90)
-  financialYearStart  Int      @default(4)
-  createdAt           DateTime @default(now())
-  updatedAt           DateTime @updatedAt
+  id                  String              @id @default(cuid())
+  tenantId            String?             @unique @default("default-tenant")
+  tenant              TenantSubscription? @relation(fields: [tenantId], references: [tenantId])
+  companyName         String              @default("My Jewelry Store")
+  costingMethod       String              @default("WAC")
+  requireHuidForSales Boolean             @default(false)
+  defaultLockDays     Int                 @default(90)
+  financialYearStart  Int                 @default(4)
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
 }
 
 model MetalRateHistory {
@@ -967,22 +997,26 @@ model BackupLog {
 }
 
 model TagDefinition {
-  id          String        @id @default(cuid())
-  name        String        @unique
+  id          String              @id @default(cuid())
+  tenantId    String?             @default("default-tenant")
+  tenant      TenantSubscription? @relation(fields: [tenantId], references: [tenantId])
+  name        String
   label       String
   description String?
   type        TagType
-  color       String        @default("gray")
-  isActive    Boolean       @default(true)
-  isDeleted   Boolean       @default(false)
+  color       String              @default("gray")
+  isActive    Boolean             @default(true)
+  isDeleted   Boolean             @default(false)
   branchId    Int?
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
   createdById Int?
-  assignments CustomerTag[] @relation("TagDefinitionToCustomerTags")
-  branch      Branch?       @relation("BranchToTagDefinitions", fields: [branchId], references: [id])
-  createdBy   User?         @relation("UserToCreatedTagDefinitions", fields: [createdById], references: [id])
+  assignments CustomerTag[]       @relation("TagDefinitionToCustomerTags")
+  branch      Branch?             @relation("BranchToTagDefinitions", fields: [branchId], references: [id])
+  createdBy   User?               @relation("UserToCreatedTagDefinitions", fields: [createdById], references: [id])
 
+  @@unique([tenantId, name])
+  @@index([tenantId])
   @@index([branchId])
 }
 
@@ -1465,7 +1499,7 @@ enum TransferStatus {
 
 model DraftInvoice {
   id          String    @id @default(cuid())
-  draftNumber String    @unique
+  draftNumber String
   branchId    Int
   branch      Branch    @relation(fields: [branchId], references: [id])
   customerId  Int?
@@ -1476,6 +1510,9 @@ model DraftInvoice {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   expiresAt DateTime
+
+  @@unique([branchId, draftNumber])
+  @@index([branchId])
 }
 
 enum SavingSchemeType {
@@ -1571,15 +1608,20 @@ model SchemeRedemption {
 }
 
 model Role {
-  id             Int              @id @default(autoincrement())
-  name           String           @unique
+  id             Int                 @id @default(autoincrement())
+  tenantId       String?             @default("default-tenant")
+  tenant         TenantSubscription? @relation(fields: [tenantId], references: [tenantId])
+  name           String
   description    String?
   permissions    Json
-  isSystem       Boolean          @default(false)
-  createdAt      DateTime         @default(now())
-  updatedAt      DateTime         @updatedAt
+  isSystem       Boolean             @default(false)
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
   users          User[]
   ApprovalMatrix ApprovalMatrix[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
 }
 
 model UserBranch {
@@ -3406,7 +3448,9 @@ enum SupplierGSTStatus {
 
 model BullionSupplier {
   id            String              @id @default(cuid())
-  code          String              @unique // SUP-001
+  tenantId      String?             @default("default-tenant")
+  tenant        TenantSubscription? @relation(fields: [tenantId], references: [tenantId])
+  code          String // SUP-001
   businessName  String
   legalName     String?
   gstin         String?
@@ -3457,6 +3501,8 @@ model BullionSupplier {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@unique([tenantId, code])
+  @@index([tenantId])
   @@index([code])
   @@index([gstin])
   @@index([phone])
@@ -4322,11 +4368,13 @@ model TenantSubscription {
   status       SubscriptionStatus @default(TRIAL_ACTIVE)
 
   // Trial & License Bounds
-  isDemo         Boolean   @default(true)
-  trialStartedAt DateTime  @default(now())
-  trialExpiresAt DateTime? // Set to now() + 14 days for demos
-  licensedUntil  DateTime? // Populated upon full purchase
-  licenseKey     String?   @unique
+  isDemo           Boolean   @default(true)
+  trialStartedAt   DateTime  @default(now())
+  trialExpiresAt   DateTime? // Set to now() + 14 days for demos
+  purgeScheduledAt DateTime? // Scheduled permanent purge timestamp (trialExpiresAt + grace period)
+  purgedAt         DateTime?
+  licensedUntil    DateTime? // Populated upon full purchase
+  licenseKey       String?   @unique
 
   // Feature Limits (Gating)
   maxBranches       Int     @default(1) // 1 for demo, unlimited for enterprise
@@ -4337,13 +4385,21 @@ model TenantSubscription {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  branches Branch[]
-  users    User[]
-  demoLead DemoLead?
+  branches         Branch[]
+  users            User[]
+  customers        Customer[]
+  karigars         Karigar[]
+  wholesalers      Wholesaler[]
+  bullionSuppliers BullionSupplier[]
+  roles            Role[]
+  companySettings  CompanySettings?
+  tagDefinitions   TagDefinition[]
+  demoLead         DemoLead?
 
   @@index([tenantId])
   @@index([status])
   @@index([tier])
+  @@index([isDemo, status, purgeScheduledAt])
 }
 
 model DemoLead {

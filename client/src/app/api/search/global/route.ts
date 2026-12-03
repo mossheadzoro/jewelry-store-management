@@ -38,12 +38,13 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(req.nextUrl.searchParams.get('limit') || '5', 10);
     const offset = parseInt(req.nextUrl.searchParams.get('offset') || '0', 10);
 
-    // 3. Get user context for RBAC
+    // 3. Get user context for RBAC & Tenant Isolation
     const userId = parseInt(session.user.id, 10);
     const user = await prisma.user.findUnique({
       where: { id: userId },
       select: {
         id: true,
+        tenantId: true,
         systemRole: true,
         branchId: true,
         role: { select: { permissions: true } },
@@ -55,6 +56,13 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
+    const tenantId = user.tenantId || 'default-tenant';
+    const tenantBranches = await prisma.branch.findMany({
+      where: { tenantId },
+      select: { id: true },
+    });
+    const tenantBranchIds = tenantBranches.map((b) => b.id);
+
     // 4. Build search request
     const assignedBranchIds = user.userBranches.map((ub: { branchId: number }) => ub.branchId);
     const scope = scopeParam === 'all' ? 'all' : parseInt(scopeParam, 10);
@@ -62,6 +70,8 @@ export async function GET(req: NextRequest) {
     const searchResponse = await search({
       query: q,
       userId: user.id,
+      tenantId,
+      tenantBranchIds,
       systemRole: user.systemRole as any,
       branchId: user.branchId,
       assignedBranchIds,

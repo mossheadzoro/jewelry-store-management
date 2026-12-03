@@ -55,10 +55,10 @@ export const SYSTEM_TAGS = [
 /**
  * Ensures system tag definitions exist in the database.
  */
-export async function ensureSystemTagsExist() {
+export async function ensureSystemTagsExist(tenantId: string = "default-tenant") {
   for (const tag of SYSTEM_TAGS) {
     await prisma.tagDefinition.upsert({
-      where: { name: tag.name },
+      where: { tenantId_name: { tenantId, name: tag.name } },
       update: {
         label: tag.label,
         description: tag.description,
@@ -68,6 +68,7 @@ export async function ensureSystemTagsExist() {
         isDeleted: false,
       },
       create: {
+        tenantId,
         name: tag.name,
         label: tag.label,
         description: tag.description,
@@ -161,9 +162,10 @@ export async function evaluateCustomerTags(customerId: number) {
   };
 
   // 5. Update Assignments
+  const customerTenantId = customer.tenantId || "default-tenant";
   for (const tagName of Object.keys(tagEvaluations)) {
     const { shouldHave, reason } = tagEvaluations[tagName];
-    const def = await prisma.tagDefinition.findUnique({ where: { name: tagName } });
+    const def = await prisma.tagDefinition.findFirst({ where: { tenantId: customerTenantId, name: tagName } });
     if (!def) continue;
 
     const existingAssignment = customer.tags.find((t: any) => t.tagDefinition.name === tagName);

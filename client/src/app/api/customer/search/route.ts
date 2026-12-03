@@ -1,8 +1,15 @@
 
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAuth } from "@/lib/authGuard";
 
 export async function GET(req: Request) {
+  const auth = await requireAuth(req, { requireBranch: false });
+  if ("error" in auth) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  }
+  const { tenantId } = auth;
+
   const { searchParams } = new URL(req.url);
   const query = searchParams.get("query");
   const mobile = searchParams.get("mobile");
@@ -12,6 +19,7 @@ export async function GET(req: Request) {
     try {
       const customer = await prisma.customer.findFirst({
         where: {
+          tenantId,
           mobile: {
             equals: mobile,
           },
@@ -51,6 +59,7 @@ export async function GET(req: Request) {
 
     const customers = await prisma.customer.findMany({
       where: {
+        tenantId,
         OR: [
           { name: { contains: searchTerm, mode: "insensitive" } },
           { mobile: { contains: searchTerm } },

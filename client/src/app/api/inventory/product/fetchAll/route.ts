@@ -1,17 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-
 import { prisma } from "@/lib/prisma";
+import { requireAuth } from "@/lib/authGuard";
 
 export async function GET(req: NextRequest) {
-  const searchParams = req.nextUrl.searchParams;
-  const searchTerm = searchParams.get("search")?.toLowerCase();
-  const branchIdParam = searchParams.get("branchId");
-
-  if (!branchIdParam) {
-    return NextResponse.json({ error: "Missing branchId" }, { status: 400 });
+  const auth = await requireAuth(req, { module: "INVENTORY", requireBranch: true });
+  if ("error" in auth) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
   }
 
-  const branchId = parseInt(branchIdParam);
+  const searchParams = req.nextUrl.searchParams;
+  const searchTerm = searchParams.get("search")?.toLowerCase();
+  const limit = Math.min(200, Math.max(1, parseInt(searchParams.get("limit") || "100", 10)));
+  const branchId = auth.branchId!;
 
   try {
     const products = await prisma.productItem.findMany({
@@ -24,6 +24,8 @@ export async function GET(req: NextRequest) {
           },
         }),
       },
+      take: limit,
+      orderBy: { createdAt: "desc" },
       select: {
         id: true,
         name: true,
