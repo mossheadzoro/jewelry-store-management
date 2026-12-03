@@ -80,7 +80,13 @@ export async function POST(req: Request) {
       });
 
       // (c) Create Demo Branch
-      const branchName = `${shopName} (Demo Branch)`;
+      const baseBranchName = `${shopName} (Demo Branch)`;
+      const existingBranch = await tx.branch.findUnique({
+        where: { name: baseBranchName },
+      });
+      const branchName = existingBranch
+        ? `${shopName} (Demo-${Date.now().toString(36).slice(-4).toUpperCase()})`
+        : baseBranchName;
       const branch = await tx.branch.create({
         data: {
           name: branchName,

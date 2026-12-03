@@ -34,7 +34,10 @@ export async function sendDemoWelcomeEmail(params: {
   loginUrl?: string;
 }) {
   const { toEmail, recipientName, shopName, password, trialExpiresAt } = params;
-  const loginUrl = params.loginUrl || process.env.NEXTAUTH_URL || "https://your-domain.vercel.app/login";
+  const rawBaseUrl = params.loginUrl || process.env.NEXTAUTH_URL || "https://jewelry-store-management-three.vercel.app";
+  const loginUrl = rawBaseUrl.endsWith("/login")
+    ? rawBaseUrl
+    : `${rawBaseUrl.replace(/\/$/, "")}/login`;
   const expiryDateFormatted = trialExpiresAt.toLocaleDateString("en-IN", {
     day: "numeric",
     month: "short",
@@ -106,7 +109,10 @@ export async function sendLicenseUnlockedEmail(params: {
   licensedUntil?: Date | null;
 }) {
   const { toEmail, recipientName, shopName, licenseKey, tier, licensedUntil } = params;
-  const loginUrl = process.env.NEXTAUTH_URL || "https://your-domain.vercel.app/login";
+  const rawBaseUrl = process.env.NEXTAUTH_URL || "https://jewelry-store-management-three.vercel.app";
+  const loginUrl = rawBaseUrl.endsWith("/login")
+    ? rawBaseUrl
+    : `${rawBaseUrl.replace(/\/$/, "")}/login`;
   const validUntilFormatted = licensedUntil
     ? licensedUntil.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
     : "Lifetime / Perpetual";

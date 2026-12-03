@@ -8,6 +8,8 @@ const PUBLIC_PATHS = [
   "/unauthorized",
   "/public",
   "/api/auth",
+  "/api/demo/register",
+  "/api/admin/subscription/unlock",
   "/api/public",
   "/api/security/challenge",
   "/api/security/2fa/verify",
